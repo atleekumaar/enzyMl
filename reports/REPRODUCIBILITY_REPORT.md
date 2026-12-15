@@ -60,6 +60,34 @@ Frozen ESM-2 (35M) nearest-centroid retrieval achieves strong broad-class accura
 
 ---
 
+## 3. Phase B Completion — Fresh Baselines & Task 2 Agreement (`kaggle_phase_b_complete`)
+Executed `atulshukla2072/ec-bench-phase-b-complete` (Kaggle Tesla T4, `236.22s`, seed `42`) on 25,000 streamed `DanielHesslow/SwissProt-EC` sequences:
+
+| Method | `test_ec` L1 wF1 | `test_ec` L4 wF1 | `price_149` L1 wF1 | `price_149` L4 wF1 |
+|---|---:|---:|---:|---:|
+| **3-mer Homology (1-NN)** | 0.3033 | 0.0816 | 0.1884 | 0.0573 |
+| **Frozen ESM-2 (35M) Centroid** | **0.8262** | 0.0925 | 0.7983 | 0.0274 |
+| **Contrastive SupCon Proj (ESM-2)** | 0.8105 | **0.1035** | **0.8320** | **0.0439** |
+
+- **Task 2 Majority Agreement & Complete-EC Coverage:** Saved in `reports/phase_b_task2_completion_summary.csv` (top consensus models on `test_100`: `majority-voting-learnt` `278`, `enzbert-learnt` `258`, `stacked` `255`).
+- **RDKit Reaction Similarity Note:** The upstream `ECReact` raw CSV URL (`rxn4chemistry/ecreact/.../ecreact-1.0.csv`) returned `HTTP 404` and `ecreact_ec2smiles.json` is not bundled in `external/EC-Bench/data/`.
+
+---
+
+## 4. Documented Unavailable / Legacy-Blocked Original Models
+
+| Model | Status | Exact Technical Reason |
+|---|---|---|
+| **ECPred** | **Blocked** | Relies on deprecated/shut-down `https://goo.gl/g2tMJ4` archive URL + `sudo apt-get` Java setup |
+| **PRIAM** | **Blocked / Legacy** | Relies on `web.archive.org` `PRIAM_MAR13` + 2012 `blast-2.2.26` Linux binary |
+| **CatFam** | **Blocked / Legacy** | Relies on `http://www.bhsai.org/downloads/catfam.tar.gz` + Perl `catsearch.pl` |
+| **DeepEC** | **EOL Environment** | Pins Python 3.6 + `tensorflow==1.5.0` + `keras==2.1.6` + `numpy==1.16.2` |
+| **ECRECer** | **EOL Environment** | Pins Python 3.7.10 + RAPIDS `cudf=21.08` + `cuda 11.2` + `torch==1.9.1+cu111` |
+| **ProteinBERT** | **EOL Environment** | Depends on EOL `tensorflow_addons` + custom UniRef/GO H5 pretraining |
+| **DeepECtransformer** | **Legacy Env** | Pins Python 3.6 + `torch==1.7.0` + `transformers==3.5.1` |
+
+---
+
 ## 3. Step 1: ESM-2 650M Scaling & Bootstrap 95% Confidence Intervals
 Executed `atulshukla2072/ec-bench-step1-baselines` on **Kaggle Tesla T4 GPU** (`facebook/esm2_t33_650M_UR50D`, `fp16`, `4.86 GB` peak VRAM, `4279.81s` train embedding) streaming **80,000** non-overlapping enzymes from `DanielHesslow/SwissProt-EC` (3,548 EC classes), seed `42`:
 
