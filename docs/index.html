@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>enzyMl — EC-Bench Reproduction &amp; Interactive Research Explorer</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131a2e;
+      --border: #25304f;
+      --text: #e6ecf8;
+      --muted: #9aa7c7;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      padding: 2.2rem 1.5rem 1.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0 0 0.4rem; font-size: 1.85rem; }
+    .subtitle { color: var(--muted); margin: 0; max-width: 820px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .badge {
+      background: #1b2542;
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 1.5rem; display: grid; gap: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h2 { margin-top: 0; font-size: 1.15rem; color: #fff; }
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+    .kpi {
+      background: #0f1526;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    .kpi .val { font-size: 1.45rem; font-weight: 700; color: var(--accent); }
+    .kpi .lbl { font-size: 0.8rem; color: var(--muted); }
+    .diff-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .diff-table th, .diff-table td {
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .diff-table th { color: var(--muted); font-weight: 600; }
+    .tag-old { color: var(--red); font-weight: 600; }
+    .tag-new { color: var(--green); font-weight: 600; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; align-items: center; }
+    button {
+      background: #1b2542;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button.active { background: var(--accent); color: #06101f; font-weight: 600; border-color: var(--accent); }
+    #mol-viewer {
+      width: 100%;
+      height: 360px;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #090d1a;
+    }
+    .slider-box { margin-top: 0.75rem; background: #0f1526; padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.82rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>enzyMl: EC-Bench Reproduction &amp; Uncertainty-Aware Enzyme Discovery</h1>
+    <p class="subtitle">
+      Interactive research explorer comparing reproduced EC-Bench baselines (Davoudi et al., <em>Bioinformatics Advances</em> 2026)
+      with our calibrated enzyme/non-enzyme gate, selective abstention, AlphaFold 3D structure fusion, and PET-hydrolase screening.
+    </p>
+    <div class="badges">
+      <span class="badge">Upstream: dsaeedeh/EC-Bench (MIT)</span>
+      <span class="badge">Compute: Kaggle Tesla T4 GPU + HF Streaming</span>
+      <span class="badge">Backbone: ESM-2 (35M) + AlphaFold PDBs</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Highlights -->
+    <section class="kpi-row">
+      <div class="kpi"><div class="val">0.9829</div><div class="lbl">Enzyme Gate AUROC (C2)</div></div>
+      <div class="kpi"><div class="val">0.133 &rarr; 0.049</div><div class="lbl">ECE Drop via Temp Scaling (-63%)</div></div>
+      <div class="kpi"><div class="val">0.765 &rarr; 0.947</div><div class="lbl">test_ec L1 Acc (100% &rarr; 20% Cov)</div></div>
+      <div class="kpi"><div class="val">0.0296</div><div class="lbl">False Discovery Rate (@0.5)</div></div>
+      <div class="kpi"><div class="val">6 / 6</div><div class="lbl">PET &amp; Ctrl Panel Carry GxSxG</div></div>
+    </section>
+
+    <!-- What We Changed -->
+    <section class="card">
+      <h2>1. What We Built &amp; Changed (EC-Bench vs. This Research)</h2>
+      <table class="diff-table">
+        <thead>
+          <tr><th>Dimension</th><th>Original EC-Bench</th><th>Our Contribution (This Repo)</th><th>Verified Finding</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Data &amp; Splits</strong></td>
+            <td><span class="tag-old">Broken wrapper bugs</span> (<code>--threshod</code> typo, <code>clusterEns</code> mismatch) + 50GB+ tarballs</td>
+            <td><span class="tag-new">Bug-fixed <code>src/ecbench/</code></span> + Hugging Face streaming (<code>DanielHesslow/SwissProt-EC</code>)</td>
+            <td>Zero-overlap 25k stream in ~47s; 100% re-verified bundled tables</td>
+          </tr>
+          <tr>
+            <td><strong>Enzyme Screening (C2)</strong></td>
+            <td><span class="tag-old">Closed-world</span> (all non-enzymes dropped before evaluation)</td>
+            <td><span class="tag-new">Calibrated Gate</span> (<code>T=0.45</code>) against reviewed non-catalytic UniProt controls</td>
+            <td>AUROC <code>0.9829</code>, AUPRC <code>0.9908</code>, FDR <code>2.96%</code></td>
+          </tr>
+          <tr>
+            <td><strong>Abstention (C4)</strong></td>
+            <td><span class="tag-old">Forced <code>argmax</code></span> even on out-of-distribution inputs</td>
+            <td><span class="tag-new">Cosine-Margin Risk-Coverage</span> selective prediction</td>
+            <td><code>test_ec</code> L1 acc rises <code>0.765 &rarr; 0.947</code>; <code>price-149</code> <code>0.711 &rarr; 0.867</code></td>
+          </tr>
+          <tr>
+            <td><strong>3D Structure (C5)</strong></td>
+            <td><span class="tag-old">Filtered for AlphaFold PDBs</span>, but 0/10 models used 3D</td>
+            <td><span class="tag-new">14-D CA Contact + pLDDT</span> vs. ESM-2 vs. Fusion 5-fold CV</td>
+            <td>Structure-only <code>0.475</code> wF1; naive fusion (<code>0.687</code>) &le; Seq (<code>0.698</code>) &rarr; needs local pocket graphs</td>
+          </tr>
+          <tr>
+            <td><strong>Bioremediation (Phase E)</strong></td>
+            <td><span class="tag-old">EC-only annotation</span></td>
+            <td><span class="tag-new">PET-Hydrolase Panel</span> vs. non-PET-active controls</td>
+            <td>Both PETases &amp; controls carry <code>GxSxG</code> &rarr; EC/motif alone is insufficient</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Charts -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>2. EC-Bench Reproduced Level-4 Weighted F1</h2>
+        <div class="controls" id="split-buttons">
+          <button class="active" data-split="test_100">test_ec (100% ID)</button>
+          <button data-split="test_30">test_ec (30% ID)</button>
+          <button data-split="price149_100">price-149 (100%)</button>
+          <button data-split="price149_30">price-149 (30%)</button>
+        </div>
+        <canvas id="baselineChart" height="220"></canvas>
+      </div>
+
+      <div class="card">
+        <h2>3. Selective Abstention Risk-Coverage Explorer</h2>
+        <canvas id="rcChart" height="190"></canvas>
+        <div class="slider-box">
+          <label for="covSlider"><strong>Coverage Threshold: <span id="covLabel">100%</span></strong></label>
+          <input type="range" id="covSlider" min="0" max="4" step="1" value="0" />
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-top:0.35rem;">
+            <span><code>test_ec</code> L1 Acc: <strong id="rcTestVal">0.7650</strong></span>
+            <span><code>price-149</code> L1 Acc: <strong id="rcPriceVal">0.7114</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 3D Protein Structure Viewer -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>4. Interactive 3D PET-Hydrolase Structure Viewer (PDB / 3Dmol.js)</h2>
+        <div class="controls" id="pdb-buttons">
+          <button class="active" data-pdb="6EQE" data-triad="160,206,237" data-info="IsPETase (Ideonella sakaiensis, PDB 6EQE) — Catalytic triad Ser160-Asp206-His237 highlighted in red/amber sticks.">IsPETase (6EQE)</button>
+          <button data-pdb="4EB0" data-triad="165,210,242" data-info="LCC (Leaf-branch compost cutinase, PDB 4EB0) — Catalytic triad Ser165-Asp210-His242 highlighted.">LCC (4EB0)</button>
+          <button data-pdb="4CG1" data-triad="130,176,208" data-info="TfCut2 (Thermobifida fusca cutinase, PDB 4CG1) — Alpha/beta hydrolase fold with Ser-Asp-His triad.">TfCut2 (4CG1)</button>
+        </div>
+        <div id="mol-viewer"></div>
+        <p id="pdb-caption" style="font-size:0.85rem; color:var(--muted); margin-bottom:0;">
+          IsPETase (Ideonella sakaiensis, PDB 6EQE) — Catalytic triad Ser160-Asp206-His237 highlighted in red/amber sticks.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>5. Sequence vs. Global 3D Structure vs. Fusion (Ablation 3)</h2>
+        <canvas id="fusionChart" height="230"></canvas>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:0;">
+          5-fold CV on <code>test_ec</code> (n=99 with AlphaFold PDBs). Global 14-D CA contact features reduce variance
+          (<code>&sigma;=0.111</code> vs <code>0.130</code>) but do not exceed ESM-2 alone, motivating residue-level pocket graphs.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built from verified experiments in <a href="https://github.com/atleekumaar/enzyMl">atleekumaar/enzyMl</a> &middot;
+    Upstream benchmark: <a href="https://github.com/dsaeedeh/EC-Bench">dsaeedeh/EC-Bench</a> (MIT License).
+  </footer>
+
+  <script>
+    // Verified Level-4 Weighted F1 data from reports/bundled_level4_weighted_f1_summary.csv
+    const baselineData = {
+      labels: ["stacked", "maj-vote-learnt", "blastp", "enzbert-learnt", "proteinbert-learnt", "ecrecer", "clean-supcon", "deepectrans-learnt", "ecpred"],
+      test_100: [0.6390, 0.5147, 0.5023, 0.4745, 0.4142, 0.3592, 0.2508, 0.1152, 0.2728],
+      test_30: [0.5243, 0.4620, 0.4302, 0.4631, 0.3078, 0.3467, 0.1890, 0.1152, 0.2728],
+      price149_100: [0.3121, 0.3598, 0.2526, 0.2689, 0.3146, 0.0487, 0.4059, 0.4270, 0.0197],
+      price149_30: [0.1962, 0.3164, 0.2197, 0.3223, 0.2998, 0.0399, 0.3298, 0.4270, 0.0197]
+    };
+
+    const baseCtx = document.getElementById("baselineChart");
+    const baselineChart = new Chart(baseCtx, {
+      type: "bar",
+      data: {
+        labels: baselineData.labels,
+        datasets: [{ label: "Level-4 Weighted F1", data: baselineData.test_100, backgroundColor: "#38bdf8", borderRadius: 5 }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 0.7, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } },
+          x: { grid: { display: false }, ticks: { color: "#9aa7c7" } }
+        }
+      }
+    });
+
+    document.querySelectorAll("#split-buttons button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#split-buttons button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        baselineChart.data.datasets[0].data = baselineData[btn.dataset.split];
+        baselineChart.update();
+      });
+    });
+
+    // Verified Risk-Coverage data from reports/kaggle_extensions_v2/kaggle_extensions_registry.json
+    const rcCov = ["100%", "80%", "60%", "40%", "20%"];
+    const rcTest = [0.7650, 0.7888, 0.8505, 0.8663, 0.9468];
+    const rcPrice = [0.7114, 0.7899, 0.8202, 0.8500, 0.8667];
+
+    new Chart(document.getElementById("rcChart"), {
+      type: "line",
+      data: {
+        labels: rcCov,
+        datasets: [
+          { label: "test_ec (n=468)", data: rcTest, borderColor: "#38bdf8", backgroundColor: "#38bdf8", tension: 0.2 },
+          { label: "price-149 (n=149)", data: rcPrice, borderColor: "#f59e0b", backgroundColor: "#f59e0b", tension: 0.2 }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "#e6ecf8" } } },
+        scales: {
+          y: { min: 0.65, max: 1.0, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } },
+          x: { grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } }
+        }
+      }
+    });
+
+    const slider = document.getElementById("covSlider");
+    slider.addEventListener("input", () => {
+      const i = Number(slider.value);
+      document.getElementById("covLabel").textContent = rcCov[i];
+      document.getElementById("rcTestVal").textContent = rcTest[i].toFixed(4);
+      document.getElementById("rcPriceVal").textContent = rcPrice[i].toFixed(4);
+    });
+
+    // Fusion Chart (Ablation 3)
+    new Chart(document.getElementById("fusionChart"), {
+      type: "bar",
+      data: {
+        labels: ["Structure-Only (14-D CA)", "Sequence-Only (ESM-2)", "Concatenated Fusion"],
+        datasets: [{ label: "5-Fold CV Level-1 wF1", data: [0.4749, 0.6982, 0.6871], backgroundColor: ["#64748b", "#38bdf8", "#10b981"], borderRadius: 6 }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { min: 0, max: 0.85, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } },
+          x: { grid: { display: false }, ticks: { color: "#9aa7c7" } }
+        }
+      }
+    });
+
+    // 3Dmol.js Protein Viewer
+    const viewer = $3Dmol.createViewer("mol-viewer", { backgroundColor: "#090d1a" });
+    function loadPdb(pdbId, triadStr) {
+      viewer.clear();
+      $3Dmol.download(`pdb:${pdbId}`, viewer, { multimodel: true, frames: true }, function () {
+        viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.88 } });
+        const resi = triadStr.split(",").map(Number);
+        viewer.addStyle({ resi: resi }, { stick: { colorscheme: "redCarbon", radius: 0.35 } });
+        viewer.zoomTo();
+        viewer.render();
+      });
+    }
+    loadPdb("6EQE", "160,206,237");
+
+    document.querySelectorAll("#pdb-buttons button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#pdb-buttons button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("pdb-caption").textContent = btn.dataset.info;
+        loadPdb(btn.dataset.pdb, btn.dataset.triad);
+      });
+    });
+  </script>
+</body>
+</html>
