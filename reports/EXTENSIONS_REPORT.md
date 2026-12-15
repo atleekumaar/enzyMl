@@ -35,3 +35,15 @@ Using cosine-margin uncertainty (`top_sim - second_sim`) on frozen ESM-2 centroi
 
 ## 4. Ablation 4 — PET-Hydrolase Panel Guardrail (Phase E)
 All 4 experimentally verified PETases (`A0A0K8P6T7` *Is*PETase, `G9BY57` LCC, `Q6A0I4` TfCut2, `E5BBQ3` Thc_Cut1) and both non-PET-active negative controls (`P00590` Lipase, `P22088` Esterase) carry the `GxSxG` nucleophilic elbow—confirming that catalytic motif or EC class alone is insufficient for PET-degradation screening.
+
+## 5. Phase 2 (AITHYRA Alignment) — PETase Mutation Prioritization (`ESM-2 650M`)
+**Kernel:** `atulshukla2072/ec-bench-petase-mutation-benchmark` (v1, Kaggle Tesla T4, `29.63s`, `facebook/esm2_t33_650M_UR50D`)  
+**Raw Registry:** `reports/kaggle_petase_mutation_v1/petase_mutation_registry.json`
+
+- **Overall Ranking (`n = 12` curated *Is*PETase & LCC variants):**
+  - Raw `ESM-2 650M` PLL: Spearman $\rho = 0.5141$, Precision@5 = `0.80`
+  - Catalytic-Site + 3D Pocket Constrained: Spearman $\rho = 0.5141$, Precision@5 = `0.80`
+- **Key Findings:**
+  1. **100% Catalytic Triad Knockout Rejection:** All 6 triad knockouts (`IsPETase` `S160A`, `D206A`, `H237A`; `LCC` `S165A`, `D210A`, `H242A`) were flagged and abstained (`-19.27` to `-22.12`).
+  2. **Second-Shell Pocket Boost:** `IsPETase_ThermoPETase` (`-2.8594 -> -1.8594`), `IsPETase_FastPETase` (`-4.2854 -> -2.7854`), and `LCC_ICCG` (`-23.1851 -> -21.6851`) received consistent second-shell (`5–15 Å`, pLDDT $\ge 70$) boosts.
+  3. **Flanking-Residue Lesson (`IsPETase_DoubleMut` `W159H;S238F`):** A hard 5-residue `GxSxG` motif gate falsely abstained on `W159H` (the `X` flanking position used to tune substrate cleft geometry), demonstrating that **only exact catalytic triad residues** (e.g., via `Squidly` per-residue probabilities) should be strictly gated rather than the full 5-mer motif.

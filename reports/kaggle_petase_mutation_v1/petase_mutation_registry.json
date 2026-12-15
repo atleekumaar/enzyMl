@@ -1,0 +1,107 @@
+{
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "gpu": "Tesla T4",
+  "runtime_sec": 29.63,
+  "raw_spearman_rho": 0.5141358422981853,
+  "constrained_spearman_rho": 0.5141358422981853,
+  "raw_precision_at_5": 0.8,
+  "constrained_precision_at_5": 0.8,
+  "variants": [
+    {
+      "variant_id": "IsPETase_ThermoPETase",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": 1,
+      "raw_esm2_650m_pll": -2.8594,
+      "constrained_score": -1.8594,
+      "abstained": false
+    },
+    {
+      "variant_id": "IsPETase_FastPETase",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": 1,
+      "raw_esm2_650m_pll": -4.2854,
+      "constrained_score": -2.7854,
+      "abstained": false
+    },
+    {
+      "variant_id": "IsPETase_DoubleMut",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": 1,
+      "raw_esm2_650m_pll": -1.3867,
+      "constrained_score": -11.3867,
+      "abstained": true
+    },
+    {
+      "variant_id": "IsPETase_R280A",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": 1,
+      "raw_esm2_650m_pll": 1.4123,
+      "constrained_score": 1.4123,
+      "abstained": false
+    },
+    {
+      "variant_id": "IsPETase_S160A_KO",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": -1,
+      "raw_esm2_650m_pll": -9.4014,
+      "constrained_score": -19.4014,
+      "abstained": true
+    },
+    {
+      "variant_id": "IsPETase_D206A_KO",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": -1,
+      "raw_esm2_650m_pll": -11.0903,
+      "constrained_score": -21.0903,
+      "abstained": true
+    },
+    {
+      "variant_id": "IsPETase_H237A_KO",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": -1,
+      "raw_esm2_650m_pll": -10.6875,
+      "constrained_score": -20.6875,
+      "abstained": true
+    },
+    {
+      "variant_id": "IsPETase_W185A_KO",
+      "scaffold": "A0A0K8P6T7",
+      "effect_label": -1,
+      "raw_esm2_650m_pll": -6.8833,
+      "constrained_score": -6.8833,
+      "abstained": false
+    },
+    {
+      "variant_id": "LCC_ICCG",
+      "scaffold": "G9BY57",
+      "effect_label": 1,
+      "raw_esm2_650m_pll": -23.1851,
+      "constrained_score": -21.6851,
+      "abstained": false
+    },
+    {
+      "variant_id": "LCC_S165A_KO",
+      "scaffold": "G9BY57",
+      "effect_label": -1,
+      "raw_esm2_650m_pll": -9.2719,
+      "constrained_score": -19.2719,
+      "abstained": true
+    },
+    {
+      "variant_id": "LCC_D210A_KO",
+      "scaffold": "G9BY57",
+      "effect_label": -1,
+      "raw_esm2_650m_pll": -10.8411,
+      "constrained_score": -20.8411,
+      "abstained": true
+    },
+    {
+      "variant_id": "LCC_H242A_KO",
+      "scaffold": "G9BY57",
+      "effect_label": -1,
+      "raw_esm2_650m_pll": -12.1162,
+      "constrained_score": -22.1162,
+      "abstained": true
+    }
+  ]
+}
