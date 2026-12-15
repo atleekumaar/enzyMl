@@ -1,0 +1,14 @@
+{
+  "id": "atulshukla2072/ec-bench-step1-baselines",
+  "title": "EC-Bench Step1 Baselines",
+  "code_file": "step1_baselines.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
