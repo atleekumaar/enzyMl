@@ -1,0 +1,116 @@
+{
+  "seed": 42,
+  "hardware": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 15.64
+  },
+  "train_size": 25000,
+  "test_ec_size": 468,
+  "price_149_size": 149,
+  "experiments": [
+    {
+      "split": "test_ec",
+      "train_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 310.97,
+        "peak_ram_mb": 72.2,
+        "peak_vram_gb": 1.53,
+        "n_ec_classes": 2811
+      },
+      "eval_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 7.88,
+        "peak_ram_mb": 3.29,
+        "peak_vram_gb": 1.55
+      },
+      "metrics": [
+        {
+          "level": 1,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 2,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 3,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 4,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        }
+      ]
+    },
+    {
+      "split": "price_149",
+      "train_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 310.97,
+        "peak_ram_mb": 72.2,
+        "peak_vram_gb": 1.53,
+        "n_ec_classes": 2811
+      },
+      "eval_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 2.54,
+        "peak_ram_mb": 1.83,
+        "peak_vram_gb": 0.923
+      },
+      "metrics": [
+        {
+          "level": 1,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 2,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 3,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 4,
+          "average": "weighted",
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "coverage_pct": 100.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+[{"stream_name":"stderr","time":9.383027866,"data":"Cloning into '/tmp/ec_ext_cache/EC-Bench'...\n"}
+,{"stream_name":"stderr","time":23.709677273,"data":"Updating files:  25% (160/616)\rUpdating files:  26% (161/616)\rUpdating files:  26% (162/616)\rUpdating files:  26% (165/616)\rUpdating files:  27% (167/616)\rUpdating files:  28% (173/616)\rUpdating files:  29% (179/616)\rUpdating files:  30% (185/616)\rUpdating files:  31% (191/616)\rUpdating files:  32% (198/616)\rUpdating files:  33% (204/616)\rUpdating files:  34% (210/616)\rUpdating files:  35% (216/616)\rUpdating files:  36% (222/616)\rUpdating files:  37% (228/616)\rUpdating files:  38% (235/616)\rUpdating files:  39% (241/616)\rUpdating files:  40% (247/616)\rUpdating files:  41% (253/616)\rUpdating files:  42% (259/616)\rUpdating files:  43% (265/616)\rUpdating files:  44% (272/616)\rUpdating files:  45% (278/616)\rUpdating files:  46% (284/616)\rUpdating files:  47% (290/616)\rUpdating files:  48% (296/616)\rUpdating files:  49% (302/616)\rUpdating files:  50% (308/616)\rUpdating files:  51% (315/616)\rUpdating files:  52% (321/616)\rUpdating files:  53% (327/616)\rUpdating files:  54% (333/616)\rUpdating files:  55% (339/616)\rUpdating files:  56% (345/616)\rUpdating files:  57% (352/616)\rUpdating files:  58% (358/616)\rUpdating files:  59% (364/616)\rUpdating files:  60% (370/616)\rUpdating files:  61% (376/616)\rUpdating files:  62% (382/616)\rUpdating files:  63% (389/616)\rUpdating files:  64% (395/616)\rUpdating files:  65% (401/616)\rUpdating files:  66% (407/616)\rUpdating files:  67% (413/616)\rUpdating files:  68% (419/616)\rUpdating files:  69% (426/616)\rUpdating files:  70% (432/616)\rUpdating files:  71% (438/616)\rUpdating files:  72% (444/616)\rUpdating files:  73% (450/616)\rUpdating files:  74% (456/616)\rUpdating files:  75% (462/616)\rUpdating files:  76% (469/616)\rUpdating files:  77% (475/616)\rUpdating files:  78% (481/616)\rUpdating files:  79% (487/616)\rUpdating files:  80% (493/616)\rUpdating files:  81% (499/616)\rUpdating files:  82% (506/616)\rUpdating files:  83% (512/616)\rUpdating files:  84% (518/616)\rUpdating files:  85% (524/616)\rUpdating files:  86% (530/616)\rUpdating files:  87% (536/616)\rUpdating files:  88% (543/616)\rUpdating files:  89% (549/616)\rUpdating files:  90% (555/616)\rUpdating files:  91% (561/616)\rUpdating files:  92% (567/616)\rUpdating files:  93% (573/616)\rUpdating files:  94% (580/616)\rUpdating files:  95% (586/616)\rUpdating files:  96% (592/616)\rUpdating files:  97% (598/616)\rUpdating files:  98% (604/616)\rUpdating files:  99% (610/616)\rUpdating files: 100% (616/616)\rUpdating files: 100% (616/616), done.\n"}
+,{"stream_name":"stderr","time":26.762281994,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":31.764027066,"data":"UniProt non-enzyme fetch warning: HTTP Error 400: Bad Request\n"}
+,{"stream_name":"stdout","time":31.765274274,"data":"Enzymes: 12000, Non-enzymes: 0\n"}
+,{"stream_name":"stderr","time":49.057772511,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":52.018167028,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 2512.24it/s]\n"}
+,{"stream_name":"stderr","time":52.050624475,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":52.050652151,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":52.05065871,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":52.050663098,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":52.050667308,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":52.050688671,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":52.050691596,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":52.050693866,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":52.050696121,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":52.050698373,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":52.050700741,"data":"\n"}
+,{"stream_name":"stderr","time":52.05070299,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":52.050705289,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":52.050707795,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":128.334325337,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 2491.04it/s]\n"}
+,{"stream_name":"stderr","time":128.350665112,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":128.350691424,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":128.350698135,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":128.350703713,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":128.350709077,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":128.35071435,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":128.350719532,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":128.35072472,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":128.350730021,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":128.350735265,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":128.350740449,"data":"\n"}
+,{"stream_name":"stderr","time":128.35074544,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":128.350750614,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":128.350756324,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":132.787692388,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 2257.90it/s]\n"}
+,{"stream_name":"stderr","time":132.802714413,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":132.802738418,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":132.80274453,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":132.802750132,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":132.80275534,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":132.802760533,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":132.80276582,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":132.802794511,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":132.802799331,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":132.802803435,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":132.802807731,"data":"\n"}
+,{"stream_name":"stderr","time":132.802811675,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":132.802816134,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":132.802820852,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":140.57001619,"data":"{\n"}
+,{"stream_name":"stdout","time":140.570043153,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":140.570047579,"data":"  \"gpu\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":140.570051188,"data":"  \"model\": \"facebook/esm2_t12_35M_UR50D\",\n"}
+,{"stream_name":"stdout","time":140.570054661,"data":"  \"ablation2_abstention\": {\n"}
+,{"stream_name":"stdout","time":140.570058022,"data":"    \"test_ec\": [\n"}
+,{"stream_name":"stdout","time":140.570061441,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570064928,"data":"        \"quantile\": 0.0,\n"}
+,{"stream_name":"stdout","time":140.570068365,"data":"        \"coverage\": 1.0,\n"}
+,{"stream_name":"stdout","time":140.570071708,"data":"        \"l1_selective_acc\": 0.7649572649572649\n"}
+,{"stream_name":"stdout","time":140.570075258,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570078489,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570082068,"data":"        \"quantile\": 0.2,\n"}
+,{"stream_name":"stdout","time":140.570085352,"data":"        \"coverage\": 0.7991452991452992,\n"}
+,{"stream_name":"stdout","time":140.570088926,"data":"        \"l1_selective_acc\": 0.7887700534759359\n"}
+,{"stream_name":"stdout","time":140.570092379,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570095524,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570098777,"data":"        \"quantile\": 0.4,\n"}
+,{"stream_name":"stdout","time":140.570102514,"data":"        \"coverage\": 0.6004273504273504,\n"}
+,{"stream_name":"stdout","time":140.570106185,"data":"        \"l1_selective_acc\": 0.8505338078291815\n"}
+,{"stream_name":"stdout","time":140.570109578,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570112579,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570115924,"data":"        \"quantile\": 0.6,\n"}
+,{"stream_name":"stdout","time":140.570119548,"data":"        \"coverage\": 0.3995726495726496,\n"}
+,{"stream_name":"stdout","time":140.570123208,"data":"        \"l1_selective_acc\": 0.8663101604278075\n"}
+,{"stream_name":"stdout","time":140.570126812,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570130168,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570133616,"data":"        \"quantile\": 0.8,\n"}
+,{"stream_name":"stdout","time":140.570136662,"data":"        \"coverage\": 0.20085470085470086,\n"}
+,{"stream_name":"stdout","time":140.570140164,"data":"        \"l1_selective_acc\": 0.9468085106382979\n"}
+,{"stream_name":"stdout","time":140.570143444,"data":"      }\n"}
+,{"stream_name":"stdout","time":140.570146533,"data":"    ],\n"}
+,{"stream_name":"stdout","time":140.570150216,"data":"    \"price_149\": [\n"}
+,{"stream_name":"stdout","time":140.570153659,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570165601,"data":"        \"quantile\": 0.0,\n"}
+,{"stream_name":"stdout","time":140.570169317,"data":"        \"coverage\": 1.0,\n"}
+,{"stream_name":"stdout","time":140.570172784,"data":"        \"l1_selective_acc\": 0.7114093959731543\n"}
+,{"stream_name":"stdout","time":140.570175988,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570179433,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570182594,"data":"        \"quantile\": 0.2,\n"}
+,{"stream_name":"stdout","time":140.570185578,"data":"        \"coverage\": 0.7986577181208053,\n"}
+,{"stream_name":"stdout","time":140.570188741,"data":"        \"l1_selective_acc\": 0.7899159663865546\n"}
+,{"stream_name":"stdout","time":140.570192153,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570195344,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570198386,"data":"        \"quantile\": 0.4,\n"}
+,{"stream_name":"stdout","time":140.570201661,"data":"        \"coverage\": 0.5973154362416108,\n"}
+,{"stream_name":"stdout","time":140.570205086,"data":"        \"l1_selective_acc\": 0.8202247191011236\n"}
+,{"stream_name":"stdout","time":140.570211601,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570214884,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570218079,"data":"        \"quantile\": 0.6,\n"}
+,{"stream_name":"stdout","time":140.570221504,"data":"        \"coverage\": 0.40268456375838924,\n"}
+,{"stream_name":"stdout","time":140.570225044,"data":"        \"l1_selective_acc\": 0.85\n"}
+,{"stream_name":"stdout","time":140.570228311,"data":"      },\n"}
+,{"stream_name":"stdout","time":140.570231598,"data":"      {\n"}
+,{"stream_name":"stdout","time":140.570234996,"data":"        \"quantile\": 0.8,\n"}
+,{"stream_name":"stdout","time":140.5702384,"data":"        \"coverage\": 0.20134228187919462,\n"}
+,{"stream_name":"stdout","time":140.570242038,"data":"        \"l1_selective_acc\": 0.8666666666666667\n"}
+,{"stream_name":"stdout","time":140.570245342,"data":"      }\n"}
+,{"stream_name":"stdout","time":140.570248596,"data":"    ]\n"}
+,{"stream_name":"stdout","time":140.570251886,"data":"  },\n"}
+,{"stream_name":"stdout","time":140.570255024,"data":"  \"ablation4_pet_panel\": [\n"}
+,{"stream_name":"stdout","time":140.570258531,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.570261894,"data":"      \"id\": \"A0A0K8P6T7\",\n"}
+,{"stream_name":"stdout","time":140.570265338,"data":"      \"name\": \"IsPETase\",\n"}
+,{"stream_name":"stdout","time":140.570268795,"data":"      \"is_pet_active\": 1,\n"}
+,{"stream_name":"stdout","time":140.570272206,"data":"      \"seq_len\": 290,\n"}
+,{"stream_name":"stdout","time":140.570275652,"data":"      \"has_gxsxg\": true\n"}
+,{"stream_name":"stdout","time":140.570279146,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.570282301,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.570285629,"data":"      \"id\": \"G9BY57\",\n"}
+,{"stream_name":"stdout","time":140.570289595,"data":"      \"name\": \"LCC\",\n"}
+,{"stream_name":"stdout","time":140.570292894,"data":"      \"is_pet_active\": 1,\n"}
+,{"stream_name":"stdout","time":140.570296311,"data":"      \"seq_len\": 293,\n"}
+,{"stream_name":"stdout","time":140.570299613,"data":"      \"has_gxsxg\": true\n"}
+,{"stream_name":"stdout","time":140.570303013,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.570306435,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.570309629,"data":"      \"id\": \"Q6A0I4\",\n"}
+,{"stream_name":"stdout","time":140.570313029,"data":"      \"name\": \"TfCut2\",\n"}
+,{"stream_name":"stdout","time":140.570320026,"data":"      \"is_pet_active\": 1,\n"}
+,{"stream_name":"stdout","time":140.570323546,"data":"      \"seq_len\": 301,\n"}
+,{"stream_name":"stdout","time":140.570326843,"data":"      \"has_gxsxg\": true\n"}
+,{"stream_name":"stdout","time":140.570330231,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.570341269,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.570344752,"data":"      \"id\": \"E5BBQ3\",\n"}
+,{"stream_name":"stdout","time":140.570348214,"data":"      \"name\": \"Thc_Cut1\",\n"}
+,{"stream_name":"stdout","time":140.570352024,"data":"      \"is_pet_active\": 1,\n"}
+,{"stream_name":"stdout","time":140.57035534,"data":"      \"seq_len\": 301,\n"}
+,{"stream_name":"stdout","time":140.570358785,"data":"      \"has_gxsxg\": true\n"}
+,{"stream_name":"stdout","time":140.570361996,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.57036531,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.570368638,"data":"      \"id\": \"P00590\",\n"}
+,{"stream_name":"stdout","time":140.570371977,"data":"      \"name\": \"Lipase_ctrl\",\n"}
+,{"stream_name":"stdout","time":140.570375509,"data":"      \"is_pet_active\": 0,\n"}
+,{"stream_name":"stdout","time":140.570381068,"data":"      \"seq_len\": 230,\n"}
+,{"stream_name":"stdout","time":140.570384643,"data":"      \"has_gxsxg\": true\n"}
+,{"stream_name":"stdout","time":140.570387828,"data":"    },\n"}
+,{"stream_name":"stdout","time":140.570391171,"data":"    {\n"}
+,{"stream_name":"stdout","time":140.570394439,"data":"      \"id\": \"P22088\",\n"}
+,{"stream_name":"stdout","time":140.570397751,"data":"      \"name\": \"Esterase_ctrl\",\n"}
+,{"stream_name":"stdout","time":140.570401234,"data":"      \"is_pet_active\": 0,\n"}
+,{"stream_name":"stdout","time":140.570404553,"data":"      \"seq_len\": 364,\n"}
+,{"stream_name":"stdout","time":140.570408003,"data":"      \"has_gxsxg\": true\n"}
+,{"stream_name":"stdout","time":140.570411349,"data":"    }\n"}
+,{"stream_name":"stdout","time":140.570414612,"data":"  ],\n"}
+,{"stream_name":"stdout","time":140.570417744,"data":"  \"total_runtime_sec\": 131.21\n"}
+,{"stream_name":"stdout","time":140.570421344,"data":"}\n"}
+,{"stream_name":"stderr","time":145.654297435,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":145.654340176,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":145.853686478,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":145.853710155,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":146.57445805,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":147.516525536,"data":"[NbConvertApp] Writing 356264 bytes to __results__.html\n"}
+]

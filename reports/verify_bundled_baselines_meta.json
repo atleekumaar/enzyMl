@@ -1,0 +1,13 @@
+{
+  "script": "scripts/verify_bundled_baselines.py",
+  "ec_bench_commit": "5e98a2c632c6644f06975229ededbd09f4866809",
+  "python": "3.14.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "runtime_sec": 17.483,
+  "datasets": {
+    "test_100": "external\\EC-Bench\\data\\results_test_100_go_3.csv",
+    "test_30": "external\\EC-Bench\\data\\results_test_30_go_3.csv",
+    "price149_100": "external\\EC-Bench\\data\\results_price_149_100_go_3.csv",
+    "price149_30": "external\\EC-Bench\\data\\results_price_149_30_go_3.csv"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "seed": 42,
+  "hardware": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "cpu_count": 4,
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 15.64
+  },
+  "train_size": 25000,
+  "test_ec_size": 468,
+  "price_149_size": 149,
+  "experiments": [
+    {
+      "split": "test_ec",
+      "train_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 330.37,
+        "peak_ram_mb": 72.2,
+        "peak_vram_gb": 1.53,
+        "n_ec_classes": 2332
+      },
+      "eval_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 8.6,
+        "peak_ram_mb": 3.29,
+        "peak_vram_gb": 1.55
+      },
+      "metrics": [
+        {
+          "level": 1,
+          "average": "weighted",
+          "f1": 0.8261688319243614,
+          "precision": 0.8328107443066443,
+          "recall": 0.8227848101265823,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 2,
+          "average": "weighted",
+          "f1": 0.5582850972188537,
+          "precision": 0.5587681107479866,
+          "recall": 0.5831578947368421,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 3,
+          "average": "weighted",
+          "f1": 0.5025661151096642,
+          "precision": 0.5240066414757784,
+          "recall": 0.5084033613445378,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 4,
+          "average": "weighted",
+          "f1": 0.09254373655159509,
+          "precision": 0.10033679483581251,
+          "recall": 0.09037328094302555,
+          "coverage_pct": 100.0
+        }
+      ]
+    },
+    {
+      "split": "price_149",
+      "train_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 330.37,
+        "peak_ram_mb": 72.2,
+        "peak_vram_gb": 1.53,
+        "n_ec_classes": 2332
+      },
+      "eval_stats": {
+        "model_checkpoint": "facebook/esm2_t12_35M_UR50D",
+        "runtime_sec": 3.13,
+        "peak_ram_mb": 1.83,
+        "peak_vram_gb": 0.856
+      },
+      "metrics": [
+        {
+          "level": 1,
+          "average": "weighted",
+          "f1": 0.7983440476651027,
+          "precision": 0.8110722555830291,
+          "recall": 0.7986577181208053,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 2,
+          "average": "weighted",
+          "f1": 0.6787612566290211,
+          "precision": 0.7756515855509144,
+          "recall": 0.6711409395973155,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 3,
+          "average": "weighted",
+          "f1": 0.6524761069597614,
+          "precision": 0.7293064876957495,
+          "recall": 0.6308724832214765,
+          "coverage_pct": 100.0
+        },
+        {
+          "level": 4,
+          "average": "weighted",
+          "f1": 0.02741228070175438,
+          "precision": 0.03618421052631579,
+          "recall": 0.02631578947368421,
+          "coverage_pct": 100.0
+        }
+      ]
+    }
+  ]
+}

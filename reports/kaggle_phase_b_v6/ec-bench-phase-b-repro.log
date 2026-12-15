@@ -1,0 +1,90 @@
+[{"stream_name":"stdout","time":12.155751922,"data":"Hardware: {\n"}
+,{"stream_name":"stdout","time":12.155816365,"data":"  \"python\": \"3.13.16\",\n"}
+,{"stream_name":"stdout","time":12.155825222,"data":"  \"platform\": \"Linux-6.18.55+-x86_64-with-glibc2.39\",\n"}
+,{"stream_name":"stdout","time":12.155829893,"data":"  \"cpu_count\": 4,\n"}
+,{"stream_name":"stdout","time":12.155833889,"data":"  \"cuda_available\": true,\n"}
+,{"stream_name":"stdout","time":12.155837691,"data":"  \"gpu_name\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":12.155841699,"data":"  \"gpu_vram_gb\": 15.64\n"}
+,{"stream_name":"stdout","time":12.155845536,"data":"}\n"}
+,{"stream_name":"stderr","time":12.194439072,"data":"Cloning into '/tmp/ec_bench_cache/EC-Bench'...\n"}
+,{"stream_name":"stderr","time":32.440038713,"data":"Updating files:  24% (150/616)\rUpdating files:  25% (154/616)\rUpdating files:  26% (161/616)\rUpdating files:  26% (164/616)\rUpdating files:  27% (167/616)\rUpdating files:  28% (173/616)\rUpdating files:  29% (179/616)\rUpdating files:  29% (182/616)\rUpdating files:  30% (185/616)\rUpdating files:  31% (191/616)\rUpdating files:  32% (198/616)\rUpdating files:  33% (204/616)\rUpdating files:  34% (210/616)\rUpdating files:  35% (216/616)\rUpdating files:  36% (222/616)\rUpdating files:  37% (228/616)\rUpdating files:  38% (235/616)\rUpdating files:  39% (241/616)\rUpdating files:  40% (247/616)\rUpdating files:  41% (253/616)\rUpdating files:  42% (259/616)\rUpdating files:  43% (265/616)\rUpdating files:  44% (272/616)\rUpdating files:  45% (278/616)\rUpdating files:  46% (284/616)\rUpdating files:  47% (290/616)\rUpdating files:  48% (296/616)\rUpdating files:  49% (302/616)\rUpdating files:  50% (308/616)\rUpdating files:  51% (315/616)\rUpdating files:  52% (321/616)\rUpdating files:  53% (327/616)\rUpdating files:  54% (333/616)\rUpdating files:  55% (339/616)\rUpdating files:  56% (345/616)\rUpdating files:  57% (352/616)\rUpdating files:  58% (358/616)\rUpdating files:  59% (364/616)\rUpdating files:  60% (370/616)\rUpdating files:  61% (376/616)\rUpdating files:  62% (382/616)\rUpdating files:  63% (389/616)\rUpdating files:  64% (395/616)\rUpdating files:  65% (401/616)\rUpdating files:  66% (407/616)\rUpdating files:  67% (413/616)\rUpdating files:  68% (419/616)\rUpdating files:  69% (426/616)\rUpdating files:  70% (432/616)\rUpdating files:  71% (438/616)\rUpdating files:  72% (444/616)\rUpdating files:  73% (450/616)\rUpdating files:  74% (456/616)\rUpdating files:  75% (462/616)\rUpdating files:  76% (469/616)\rUpdating files:  77% (475/616)\rUpdating files:  78% (481/616)\rUpdating files:  79% (487/616)\rUpdating files:  80% (493/616)\rUpdating files:  81% (499/616)\rUpdating files:  82% (506/616)\rUpdating files:  83% (512/616)\rUpdating files:  84% (518/616)\rUpdating files:  85% (524/616)\rUpdating files:  86% (530/616)\rUpdating files:  87% (536/616)\rUpdating files:  88% (543/616)\rUpdating files:  89% (549/616)\rUpdating files:  90% (555/616)\rUpdating files:  91% (561/616)\rUpdating files:  92% (567/616)\rUpdating files:  93% (573/616)\rUpdating files:  94% (580/616)\rUpdating files:  95% (586/616)\rUpdating files:  96% (592/616)\rUpdating files:  97% (598/616)\rUpdating files:  98% (604/616)\rUpdating files:  99% (610/616)\rUpdating files: 100% (616/616)\rUpdating files: 100% (616/616), done.\n"}
+,{"stream_name":"stdout","time":32.453585312,"data":"EC-Bench commit: 5e98a2c632c6644f06975229ededbd09f4866809\n"}
+,{"stream_name":"stdout","time":35.978770708,"data":"Streaming up to 25000 records from Hugging Face (DanielHesslow/SwissProt-EC)...\n"}
+,{"stream_name":"stderr","time":36.189515969,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":38.892813194,"data":"Sample HF item keys: ['seq', 'labels', 'labels_str', 'id']\n"}
+,{"stream_name":"stdout","time":38.892877814,"data":"Sample 0 raw labels_str: \"['EC:6.-.-.-', 'EC:6.1.-.-', 'EC:6.1.1.-', 'EC:6.1.1.20']\"\n"}
+,{"stream_name":"stdout","time":38.892885439,"data":"Sample 1 raw labels_str: \"['EC:6.-.-.-', 'EC:6.1.-.-', 'EC:6.1.1.-', 'EC:6.1.1.22']\"\n"}
+,{"stream_name":"stdout","time":38.893179289,"data":"Sample 2 raw labels_str: \"['EC:2.-.-.-', 'EC:2.8.-.-', 'EC:2.8.1.-', 'EC:2.8.1.13']\"\n"}
+,{"stream_name":"stdout","time":46.135976528,"data":"Streamed 25000 non-overlapping enzyme sequences.\n"}
+,{"stream_name":"stderr","time":71.605167219,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":77.825251433,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights:   8%|▊         | 16/198 [00:00\u003c00:01, 159.26it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 1494.68it/s]\n"}
+,{"stream_name":"stderr","time":77.884822689,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":77.884862591,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":77.88486966,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":77.884874724,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":77.884879837,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":77.884884704,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":77.884889455,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":77.884894289,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":77.884900798,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":77.884909977,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":77.884913298,"data":"\n"}
+,{"stream_name":"stderr","time":77.884916558,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":77.884919787,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":77.884923481,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":396.788707008,"data":"Train embedding stats: {\"model_checkpoint\": \"facebook/esm2_t12_35M_UR50D\", \"runtime_sec\": 330.37, \"peak_ram_mb\": 72.2, \"peak_vram_gb\": 1.53, \"n_ec_classes\": 2332}\n"}
+,{"stream_name":"stderr","time":397.698791759,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights:   8%|▊         | 16/198 [00:00\u003c00:01, 152.96it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 1495.83it/s]\n"}
+,{"stream_name":"stderr","time":397.735126102,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":397.7351567,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":397.735162472,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":397.735184217,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":397.735190172,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":397.735195535,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":397.735201208,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":397.735226885,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":397.7352329,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":397.735246414,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":397.735249179,"data":"\n"}
+,{"stream_name":"stderr","time":397.735251676,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":397.735254321,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":397.735257167,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":405.410444853,"data":"Sample test_ec pred vs true: [('1.2.1.19', '1.2.99.10'), ('1.4.3.24', '1.2.99.10'), ('3.5.4.34', '3.4.24.-')]\n"}
+,{"stream_name":"stdout","time":405.520995423,"data":"\n"}
+,{"stream_name":"stdout","time":405.521028131,"data":"=== test_ec (ESM-2 Centroid) ===\n"}
+,{"stream_name":"stdout","time":405.533005847,"data":" level  average       f1  precision   recall  coverage_pct\n"}
+,{"stream_name":"stdout","time":405.533022333,"data":"     1 weighted 0.826169   0.832811 0.822785         100.0\n"}
+,{"stream_name":"stdout","time":405.533027393,"data":"     2 weighted 0.558285   0.558768 0.583158         100.0\n"}
+,{"stream_name":"stdout","time":405.533031909,"data":"     3 weighted 0.502566   0.524007 0.508403         100.0\n"}
+,{"stream_name":"stdout","time":405.533062333,"data":"     4 weighted 0.092544   0.100337 0.090373         100.0\n"}
+,{"stream_name":"stderr","time":406.498804268,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights:  21%|██        | 42/198 [00:00\u003c00:00, 419.51it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 1408.24it/s]\n"}
+,{"stream_name":"stderr","time":406.534177583,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":406.534215804,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":406.534221523,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":406.534225823,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":406.534229644,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":406.534233575,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":406.534237853,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":406.534242215,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":406.534246173,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":406.534250305,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":406.534254282,"data":"\n"}
+,{"stream_name":"stderr","time":406.534258225,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":406.534262338,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":406.534266864,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":408.668871741,"data":"Sample price_149 pred vs true: [('5.1.3.8', '5.3.1.7'), ('4.2.1.41', '4.2.1.43'), ('1.3.1.56', '1.1.1.48')]\n"}
+,{"stream_name":"stdout","time":408.718933565,"data":"\n"}
+,{"stream_name":"stdout","time":408.719005493,"data":"=== price_149 (ESM-2 Centroid) ===\n"}
+,{"stream_name":"stdout","time":408.722558975,"data":" level  average       f1  precision   recall  coverage_pct\n"}
+,{"stream_name":"stdout","time":408.722592751,"data":"     1 weighted 0.798344   0.811072 0.798658         100.0\n"}
+,{"stream_name":"stdout","time":408.72259872,"data":"     2 weighted 0.678761   0.775652 0.671141         100.0\n"}
+,{"stream_name":"stdout","time":408.722603268,"data":"     3 weighted 0.652476   0.729306 0.630872         100.0\n"}
+,{"stream_name":"stdout","time":408.722607978,"data":"     4 weighted 0.027412   0.036184 0.026316         100.0\n"}
+,{"stream_name":"stdout","time":408.723091755,"data":"\n"}
+,{"stream_name":"stdout","time":408.723108845,"data":"Saved experiment registry to /kaggle/working/kaggle_repro_registry.json\n"}
+,{"stream_name":"stderr","time":415.180684277,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":415.180723278,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":415.418443052,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":415.418471279,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":416.310281889,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":417.430599598,"data":"[NbConvertApp] Writing 324022 bytes to __results__.html\n"}
+]

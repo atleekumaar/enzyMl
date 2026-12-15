@@ -1,0 +1,14 @@
+{
+  "id": "atulshukla2072/ec-bench-phase-c-f-extensions",
+  "title": "EC-Bench Phase C F Extensions",
+  "code_file": "ec_bench_extensions_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

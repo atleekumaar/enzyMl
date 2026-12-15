@@ -1,0 +1,133 @@
+{
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "model": "facebook/esm2_t12_35M_UR50D",
+  "ablation1_gating": {
+    "n_test": 225,
+    "temperature": 0.45,
+    "auroc": 0.9828586048098243,
+    "auprc": 0.9907907225370959,
+    "ece_uncalibrated": 0.13246218987278577,
+    "ece_calibrated": 0.048690191634323046,
+    "brier_calibrated": 0.05303448332770394,
+    "fdr_at_0.5": 0.02962962962962963
+  },
+  "ablation2_abstention": {
+    "test_ec": [
+      {
+        "quantile": 0.0,
+        "coverage": 1.0,
+        "l1_selective_acc": 0.7649572649572649
+      },
+      {
+        "quantile": 0.2,
+        "coverage": 0.7991452991452992,
+        "l1_selective_acc": 0.7887700534759359
+      },
+      {
+        "quantile": 0.4,
+        "coverage": 0.6004273504273504,
+        "l1_selective_acc": 0.8505338078291815
+      },
+      {
+        "quantile": 0.6,
+        "coverage": 0.3995726495726496,
+        "l1_selective_acc": 0.8663101604278075
+      },
+      {
+        "quantile": 0.8,
+        "coverage": 0.20085470085470086,
+        "l1_selective_acc": 0.9468085106382979
+      }
+    ],
+    "price_149": [
+      {
+        "quantile": 0.0,
+        "coverage": 1.0,
+        "l1_selective_acc": 0.7114093959731543
+      },
+      {
+        "quantile": 0.2,
+        "coverage": 0.7986577181208053,
+        "l1_selective_acc": 0.7899159663865546
+      },
+      {
+        "quantile": 0.4,
+        "coverage": 0.5973154362416108,
+        "l1_selective_acc": 0.8202247191011236
+      },
+      {
+        "quantile": 0.6,
+        "coverage": 0.40268456375838924,
+        "l1_selective_acc": 0.85
+      },
+      {
+        "quantile": 0.8,
+        "coverage": 0.20134228187919462,
+        "l1_selective_acc": 0.8666666666666667
+      }
+    ]
+  },
+  "ablation3_seq_struct_fusion": {
+    "sequence": {
+      "n_samples": 99,
+      "cv5_l1_wf1_mean": 0.6981932988751874,
+      "cv5_l1_wf1_std": 0.13011126126491865
+    },
+    "structure": {
+      "n_samples": 99,
+      "cv5_l1_wf1_mean": 0.47488596491228063,
+      "cv5_l1_wf1_std": 0.14123608467083024
+    },
+    "fused": {
+      "n_samples": 99,
+      "cv5_l1_wf1_mean": 0.6871156046395985,
+      "cv5_l1_wf1_std": 0.11095942384337432
+    }
+  },
+  "ablation4_pet_panel": [
+    {
+      "id": "A0A0K8P6T7",
+      "name": "IsPETase",
+      "is_pet_active": 1,
+      "seq_len": 290,
+      "has_gxsxg": true
+    },
+    {
+      "id": "G9BY57",
+      "name": "LCC",
+      "is_pet_active": 1,
+      "seq_len": 293,
+      "has_gxsxg": true
+    },
+    {
+      "id": "Q6A0I4",
+      "name": "TfCut2",
+      "is_pet_active": 1,
+      "seq_len": 301,
+      "has_gxsxg": true
+    },
+    {
+      "id": "E5BBQ3",
+      "name": "Thc_Cut1",
+      "is_pet_active": 1,
+      "seq_len": 301,
+      "has_gxsxg": true
+    },
+    {
+      "id": "P00590",
+      "name": "Lipase_ctrl",
+      "is_pet_active": 0,
+      "seq_len": 230,
+      "has_gxsxg": true
+    },
+    {
+      "id": "P22088",
+      "name": "Esterase_ctrl",
+      "is_pet_active": 0,
+      "seq_len": 364,
+      "has_gxsxg": true
+    }
+  ],
+  "total_runtime_sec": 149.9
+}
