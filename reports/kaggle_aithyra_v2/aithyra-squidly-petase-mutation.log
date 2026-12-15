@@ -1,0 +1,45 @@
+[{"stream_name":"stdout","time":62.137799002,"data":"Squidly status: {\n"}
+,{"stream_name":"stdout","time":62.137852452,"data":"  \"installed\": true,\n"}
+,{"stream_name":"stdout","time":62.137856894,"data":"  \"error\": null,\n"}
+,{"stream_name":"stdout","time":62.137859516,"data":"  \"predictions\": {},\n"}
+,{"stream_name":"stdout","time":62.137870319,"data":"  \"help_stdout\": \"amed 'docko'\\nVina: Needs docko package. Install with: pip install docko. Error: {e}\\nEmbedESM3: Needs esm3 package. Install with: pip install esm.\\n                                                                                \\n Usage: squidly [OPTIONS] COMMAND [ARGS]...                                     \\n                                                                                \\n\\u256d\\u2500 Options \\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u256e\\n\\u2502 --install-completion          Install completion for the current shell.      \\u2502\\n\\u2502 --show-completion             Show completion for the current shell, to copy \\u2502\\n\\u2502                               it or customize the installation.              \\u2502\\n\\u2502 --help                        Show this message and exit.                    \\u2502\\n\\u2570\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u256f\\n\\u256d\\u2500 Commands \\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u256e\\n\\u2502 install   Install the models for the package.                                \\u2502\\n\\u2502 run       Find catalytic residues using Squidly and BLAST.                   \\u2502\\n\\u2570\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u256f\\n\\n\",\n"}
+,{"stream_name":"stdout","time":62.137891332,"data":"  \"subcommand_used\": \"run\",\n"}
+,{"stream_name":"stdout","time":62.137893873,"data":"  \"cli_returncode\": 0,\n"}
+,{"stream_name":"stdout","time":62.13789645,"data":"  \"cli_stdout_tail\": \"---------------------------------------------\\u001b[0m\\n\\u001b[94m                             Starting squidly... \\t                              \\u001b[0m\\n\\u001b[94m--------------------------------------------------------------------------------\\u001b[0m\\n\\u001b[91m--------------------------------------------------------------------------------\\u001b[0m\\n\\u001b[91m   ERROR: your ESM model must be one of\\tesm2_t36_3B_UR50D\\tesm2_t48_15B_UR50D\\t   \\u001b[0m\\n\\u001b[91m--------------------------------------------------------------------------------\\u001b[0m\\n\",\n"}
+,{"stream_name":"stdout","time":62.137905526,"data":"  \"cli_stderr_tail\": \"\"\n"}
+,{"stream_name":"stdout","time":62.137908346,"data":"}\n"}
+,{"stream_name":"stderr","time":67.470358247,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":69.623274796,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":89.21464165,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:17, 29.73it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 917.18it/s]\n"}
+,{"stream_name":"stderr","time":93.481779096,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:12, 41.65it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 1250.60it/s]\n"}
+,{"stream_name":"stdout","time":94.267182865,"data":"EnzEngDB V6 eval: {\n"}
+,{"stream_name":"stdout","time":94.267217813,"data":"  \"n_variants\": 36,\n"}
+,{"stream_name":"stdout","time":94.26722482,"data":"  \"n_scaffolds\": 15,\n"}
+,{"stream_name":"stdout","time":94.26723006,"data":"  \"spearman_rho\": -0.17586815821331053,\n"}
+,{"stream_name":"stdout","time":94.267235076,"data":"  \"scaffolds_top5\": {\n"}
+,{"stream_name":"stdout","time":94.267240059,"data":"    \"Pf(NMB)\": 5,\n"}
+,{"stream_name":"stdout","time":94.26724524,"data":"    \"Tm9D8*-E105G\": 5,\n"}
+,{"stream_name":"stdout","time":94.267249812,"data":"    \"Pf2B9-E104G\": 5,\n"}
+,{"stream_name":"stdout","time":94.267254571,"data":"    \"Rma-cyt-c-M100D\": 3,\n"}
+,{"stream_name":"stdout","time":94.267259585,"data":"    \"Pf(\\u03b2-Me)_L161S\": 2\n"}
+,{"stream_name":"stdout","time":94.267264915,"data":"  }\n"}
+,{"stream_name":"stdout","time":94.267269638,"data":"}\n"}
+,{"stream_name":"stdout","time":94.287789426,"data":"mutation  label  is_catalytic  dist_to_cat_a  local_plddt  esm2_pll  constrained_score\n"}
+,{"stream_name":"stdout","time":94.28781228,"data":"   S238F    1.0         False           3.88        98.69    0.2812             0.3192\n"}
+,{"stream_name":"stdout","time":94.28781784,"data":"   W159H    1.0         False           3.85        98.94   -1.6680            -1.8978\n"}
+,{"stream_name":"stdout","time":94.287822588,"data":"   S121E    1.0         False          12.44        98.75   -3.8385            -3.7905\n"}
+,{"stream_name":"stdout","time":94.287827171,"data":"   D186H    1.0         False           7.98        98.81   -0.4331            -0.4921\n"}
+,{"stream_name":"stdout","time":94.287831873,"data":"   R280A    1.0         False          15.02        98.44    1.4123             1.3902\n"}
+,{"stream_name":"stdout","time":94.287836187,"data":"   N233K    1.0         False          10.42        98.69   -0.9446            -1.0720\n"}
+,{"stream_name":"stdout","time":94.287840457,"data":"   R224Q    1.0         False          23.06        98.25   -0.4814            -0.4730\n"}
+,{"stream_name":"stdout","time":94.28784488,"data":"   S160A   -1.0          True           0.00        98.81   -9.4014           -10.0000\n"}
+,{"stream_name":"stdout","time":94.287849333,"data":"   D206A   -1.0          True           0.00        98.75  -11.0903           -10.0000\n"}
+,{"stream_name":"stdout","time":94.287863459,"data":"   H237A   -1.0          True           0.00        98.75  -10.6875           -10.0000\n"}
+,{"stream_name":"stdout","time":94.287867377,"data":"AUROC unconstrained vs constrained: 1.0 -\u003e 1.0\n"}
+,{"stream_name":"stderr","time":97.796034679,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":97.796067704,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":98.024439977,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":98.024467106,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":98.813168035,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":99.780524733,"data":"[NbConvertApp] Writing 337126 bytes to __results__.html\n"}
+]

@@ -57,3 +57,19 @@ Executed `atulshukla2072/ec-bench-phase-b-repro` (v6) on **Kaggle Tesla T4 GPU**
 
 ### Scientific Takeaway
 Frozen ESM-2 (35M) nearest-centroid retrieval achieves strong broad-class accuracy (Levels 1–3: `0.50–0.83` wF1) but collapses at Level 4 (`0.0925` / `0.0274`), confirming that **fine-grained 4th-digit substrate/catalytic specificity requires contrastive/task-specific fine-tuning and 3D active-site/structure awareness** (motivating Phases C–F).
+
+---
+
+## 3. Step 1: ESM-2 650M Scaling & Bootstrap 95% Confidence Intervals
+Executed `atulshukla2072/ec-bench-step1-baselines` on **Kaggle Tesla T4 GPU** (`facebook/esm2_t33_650M_UR50D`, `fp16`, `4.86 GB` peak VRAM, `4279.81s` train embedding) streaming **80,000** non-overlapping enzymes from `DanielHesslow/SwissProt-EC` (3,548 EC classes), seed `42`:
+
+- **Artifacts:** `reports/kaggle_step1_650m/step1_baselines_registry.json`, `reports/step1_bootstrap_ci_level4.csv`, `reports/step1_mcnemar_vs_blastp.csv`
+
+| Split | Model | Level 1 wF1 [95% CI] | Level 2 wF1 [95% CI] | Level 3 wF1 [95% CI] | Level 4 wF1 [95% CI] |
+|---|---|---:|---:|---:|---:|
+| **`test_ec` (n=468)** | ESM-2 650M Centroid | 0.7939 [0.7541, 0.8323] | 0.5229 [0.4772, 0.5729] | 0.4710 [0.4268, 0.5192] | 0.1009 [0.0775, 0.1271] |
+| **`test_ec` (n=468)** | ESM-2 650M Linear L1 | 0.6633 [0.6211, 0.7035] | — | — | — |
+| **`price_149` (n=149)** | ESM-2 650M Centroid | 0.8532 [0.7934, 0.9081] | 0.7478 [0.6626, 0.8241] | 0.7456 [0.6702, 0.8193] | **0.2461 [0.1756, 0.3146]** |
+| **`price_149` (n=149)** | ESM-2 650M Linear L1 | 0.8234 [0.7578, 0.8792] | — | — | — |
+
+On `price-149`, scaling from `35M` (25k) to `650M` (80k) yields a **9× Level-4 F1 jump** (`0.0274` → `0.2461`), surpassing unsupervised/homology baselines (`blastp`: `0.2148`, `ecrecer`: `0.0419`, `stacked`: `0.1916`) without any task-specific fine-tuning.

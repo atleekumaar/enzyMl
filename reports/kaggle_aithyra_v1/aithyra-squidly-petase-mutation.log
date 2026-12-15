@@ -1,0 +1,30 @@
+[{"stream_name":"stdout","time":48.583511821,"data":"Squidly status: {\n"}
+,{"stream_name":"stdout","time":48.583552527,"data":"  \"installed\": true,\n"}
+,{"stream_name":"stdout","time":48.583556561,"data":"  \"error\": null,\n"}
+,{"stream_name":"stdout","time":48.583559028,"data":"  \"predictions\": {},\n"}
+,{"stream_name":"stdout","time":48.583561284,"data":"  \"cli_returncode\": 2,\n"}
+,{"stream_name":"stdout","time":48.583564238,"data":"  \"cli_stdout_tail\": \"Boltz: Needs docko package.Install with: pip install docko. Error: {e}\\nChai: Needs docko package. Install with: pip install docko. Error: No module named 'docko'\\nVina: Needs docko package. Install with: pip install docko. Error: {e}\\nEmbedESM3: Needs esm3 package. Install with: pip install esm.\\n\",\n"}
+,{"stream_name":"stdout","time":48.583571251,"data":"  \"cli_stderr_tail\": \"Usage: squidly [OPTIONS] COMMAND [ARGS]...\\nTry 'squidly --help' for help.\\n\\u256d\\u2500 Error \\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u256e\\n\\u2502 No such command '/tmp/aithyra_exp/scaffolds.fasta'.                          \\u2502\\n\\u2570\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u256f\\n\"\n"}
+,{"stream_name":"stdout","time":48.583579206,"data":"}\n"}
+,{"stream_name":"stderr","time":53.834389902,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":56.532298788,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":74.992739047,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:16, 31.50it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 970.50it/s]\n"}
+,{"stream_name":"stdout","time":77.468225638,"data":"mutation  label  is_catalytic  dist_to_cat_a  local_plddt  esm2_pll  constrained_score\n"}
+,{"stream_name":"stdout","time":77.46826192,"data":"   S238F    1.0         False           3.88        98.69    0.2812             0.3192\n"}
+,{"stream_name":"stdout","time":77.468267738,"data":"   W159H    1.0         False           3.85        98.94   -1.6680            -1.8978\n"}
+,{"stream_name":"stdout","time":77.468271977,"data":"   S121E    1.0         False          12.44        98.75   -3.8385            -3.7905\n"}
+,{"stream_name":"stdout","time":77.468275832,"data":"   D186H    1.0         False           7.98        98.81   -0.4331            -0.4921\n"}
+,{"stream_name":"stdout","time":77.468279826,"data":"   R280A    1.0         False          15.02        98.44    1.4123             1.3902\n"}
+,{"stream_name":"stdout","time":77.468283268,"data":"   N233K    1.0         False          10.42        98.69   -0.9446            -1.0720\n"}
+,{"stream_name":"stdout","time":77.468286708,"data":"   R224Q    1.0         False          23.06        98.25   -0.4814            -0.4730\n"}
+,{"stream_name":"stdout","time":77.468302142,"data":"   S160A   -1.0          True           0.00        98.81   -9.4014           -10.0000\n"}
+,{"stream_name":"stdout","time":77.468310869,"data":"   D206A   -1.0          True           0.00        98.75  -11.0903           -10.0000\n"}
+,{"stream_name":"stdout","time":77.46831385,"data":"   H237A   -1.0          True           0.00        98.75  -10.6875           -10.0000\n"}
+,{"stream_name":"stdout","time":77.46831616,"data":"AUROC unconstrained vs constrained: 1.0 -\u003e 1.0\n"}
+,{"stream_name":"stderr","time":80.724646011,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":80.724688798,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":80.934491793,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":80.934516575,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":81.809664863,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":82.715958948,"data":"[NbConvertApp] Writing 315647 bytes to __results__.html\n"}
+]

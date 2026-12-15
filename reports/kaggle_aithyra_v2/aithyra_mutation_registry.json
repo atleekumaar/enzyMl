@@ -1,0 +1,127 @@
+{
+  "seed": 42,
+  "runtime_sec": 82.78,
+  "squidly_status": {
+    "installed": true,
+    "error": null,
+    "predictions": {},
+    "help_stdout": "amed 'docko'\nVina: Needs docko package. Install with: pip install docko. Error: {e}\nEmbedESM3: Needs esm3 package. Install with: pip install esm.\n                                                                                \n Usage: squidly [OPTIONS] COMMAND [ARGS]...                                     \n                                                                                \n\u256d\u2500 Options \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 --install-completion          Install completion for the current shell.      \u2502\n\u2502 --show-completion             Show completion for the current shell, to copy \u2502\n\u2502                               it or customize the installation.              \u2502\n\u2502 --help                        Show this message and exit.                    \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\u256d\u2500 Commands \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 install   Install the models for the package.                                \u2502\n\u2502 run       Find catalytic residues using Squidly and BLAST.                   \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n\n",
+    "subcommand_used": "run",
+    "cli_returncode": 0,
+    "cli_stdout_tail": "---------------------------------------------\u001b[0m\n\u001b[94m                             Starting squidly... \t                              \u001b[0m\n\u001b[94m--------------------------------------------------------------------------------\u001b[0m\n\u001b[91m--------------------------------------------------------------------------------\u001b[0m\n\u001b[91m   ERROR: your ESM model must be one of\tesm2_t36_3B_UR50D\tesm2_t48_15B_UR50D\t   \u001b[0m\n\u001b[91m--------------------------------------------------------------------------------\u001b[0m\n",
+    "cli_stderr_tail": ""
+  },
+  "enzengdb_v6_eval": {
+    "n_variants": 36,
+    "n_scaffolds": 15,
+    "spearman_rho": -0.17586815821331053,
+    "scaffolds_top5": {
+      "Pf(NMB)": 5,
+      "Tm9D8*-E105G": 5,
+      "Pf2B9-E104G": 5,
+      "Rma-cyt-c-M100D": 3,
+      "Pf(\u03b2-Me)_L161S": 2
+    }
+  },
+  "ispetase_active_sites_uniprot": [
+    160,
+    206,
+    237
+  ],
+  "unconstrained_auroc": 1.0,
+  "constrained_auroc": 1.0,
+  "unconstrained_spearman": 0.7977240352174656,
+  "constrained_spearman": 0.8075728530872482,
+  "variants": [
+    {
+      "mutation": "S238F",
+      "label": 1.0,
+      "is_catalytic": false,
+      "dist_to_cat_a": 3.88,
+      "local_plddt": 98.69,
+      "esm2_pll": 0.2812,
+      "constrained_score": 0.3192
+    },
+    {
+      "mutation": "W159H",
+      "label": 1.0,
+      "is_catalytic": false,
+      "dist_to_cat_a": 3.85,
+      "local_plddt": 98.94,
+      "esm2_pll": -1.668,
+      "constrained_score": -1.8978
+    },
+    {
+      "mutation": "S121E",
+      "label": 1.0,
+      "is_catalytic": false,
+      "dist_to_cat_a": 12.44,
+      "local_plddt": 98.75,
+      "esm2_pll": -3.8385,
+      "constrained_score": -3.7905
+    },
+    {
+      "mutation": "D186H",
+      "label": 1.0,
+      "is_catalytic": false,
+      "dist_to_cat_a": 7.98,
+      "local_plddt": 98.81,
+      "esm2_pll": -0.4331,
+      "constrained_score": -0.4921
+    },
+    {
+      "mutation": "R280A",
+      "label": 1.0,
+      "is_catalytic": false,
+      "dist_to_cat_a": 15.02,
+      "local_plddt": 98.44,
+      "esm2_pll": 1.4123,
+      "constrained_score": 1.3902
+    },
+    {
+      "mutation": "N233K",
+      "label": 1.0,
+      "is_catalytic": false,
+      "dist_to_cat_a": 10.42,
+      "local_plddt": 98.69,
+      "esm2_pll": -0.9446,
+      "constrained_score": -1.072
+    },
+    {
+      "mutation": "R224Q",
+      "label": 1.0,
+      "is_catalytic": false,
+      "dist_to_cat_a": 23.06,
+      "local_plddt": 98.25,
+      "esm2_pll": -0.4814,
+      "constrained_score": -0.473
+    },
+    {
+      "mutation": "S160A",
+      "label": -1.0,
+      "is_catalytic": true,
+      "dist_to_cat_a": 0.0,
+      "local_plddt": 98.81,
+      "esm2_pll": -9.4014,
+      "constrained_score": -10.0
+    },
+    {
+      "mutation": "D206A",
+      "label": -1.0,
+      "is_catalytic": true,
+      "dist_to_cat_a": 0.0,
+      "local_plddt": 98.75,
+      "esm2_pll": -11.0903,
+      "constrained_score": -10.0
+    },
+    {
+      "mutation": "H237A",
+      "label": -1.0,
+      "is_catalytic": true,
+      "dist_to_cat_a": 0.0,
+      "local_plddt": 98.75,
+      "esm2_pll": -10.6875,
+      "constrained_score": -10.0
+    }
+  ]
+}

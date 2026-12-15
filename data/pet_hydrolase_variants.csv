@@ -1,0 +1,15 @@
+scaffold_id,scaffold_name,mutation,measured_effect,property_type,label_score,doi
+A0A0K8P6T7,IsPETase,S238F,beneficial,activity,1.0,10.1073/pnas.1718804115
+A0A0K8P6T7,IsPETase,W159H,beneficial,activity,1.0,10.1073/pnas.1718804115
+A0A0K8P6T7,IsPETase,S121E,beneficial,thermostability,1.0,10.1021/acscatal.9b00568
+A0A0K8P6T7,IsPETase,D186H,beneficial,thermostability,1.0,10.1021/acscatal.9b00568
+A0A0K8P6T7,IsPETase,R280A,beneficial,thermostability,1.0,10.1021/acscatal.9b00568
+A0A0K8P6T7,IsPETase,N233K,beneficial,thermostability,1.0,10.1038/s41586-022-04599-z
+A0A0K8P6T7,IsPETase,R224Q,beneficial,activity,1.0,10.1038/s41586-022-04599-z
+A0A0K8P6T7,IsPETase,S160A,detrimental,catalytic_knockout,-1.0,10.1038/s41467-018-02881-1
+A0A0K8P6T7,IsPETase,D206A,detrimental,catalytic_knockout,-1.0,10.1038/s41467-018-02881-1
+A0A0K8P6T7,IsPETase,H237A,detrimental,catalytic_knockout,-1.0,10.1038/s41467-018-02881-1
+G9BY57,LCC,F243I,beneficial,activity,1.0,10.1038/s41586-020-2149-4
+G9BY57,LCC,D238C,beneficial,thermostability,1.0,10.1038/s41586-020-2149-4
+G9BY57,LCC,S283C,beneficial,thermostability,1.0,10.1038/s41586-020-2149-4
+G9BY57,LCC,Y127G,beneficial,thermostability,1.0,10.1038/s41586-020-2149-4
