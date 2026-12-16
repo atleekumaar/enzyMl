@@ -1,0 +1,14 @@
+{
+  "id": "atulshukla2072/ec-bench-phase-c-complete",
+  "title": "EC-Bench Phase C Complete",
+  "code_file": "phase_c_complete_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

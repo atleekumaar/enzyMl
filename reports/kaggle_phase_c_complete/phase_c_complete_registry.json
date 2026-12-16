@@ -1,0 +1,147 @@
+{
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "runtime_sec": 222.85,
+  "c1_homology_bins": {
+    "<30%": {
+      "n": 451,
+      "L1_wf1": 0.8237906120738773,
+      "L4_wf1": 0.07354095370594653
+    },
+    "30-50%": {
+      "n": 5,
+      "L1_wf1": 0.75,
+      "L4_wf1": 0.75
+    },
+    "50-70%": {
+      "n": 7,
+      "L1_wf1": 1.0,
+      "L4_wf1": 0.8571428571428571
+    },
+    "70-90%": {
+      "n": 5,
+      "L1_wf1": 1.0,
+      "L4_wf1": 1.0
+    }
+  },
+  "c1_taxonomic_breakdown": {
+    "Bacteria": {
+      "n": 34,
+      "L1_wf1": 0.7863525793092356,
+      "L4_wf1": 0.10810810810810811
+    },
+    "Eukaryota": {
+      "n": 434,
+      "L1_wf1": 0.8280414089697515,
+      "L4_wf1": 0.10479285897718102
+    }
+  },
+  "c3_flat_vs_hierarchical": {
+    "flat": {
+      "L1": 0.7549358604909205,
+      "L2": 0.5188432611058172,
+      "L3": 0.47383300942569345,
+      "L4": 0.09362272741447596
+    },
+    "hierarchical": {
+      "L1": 0.8253294573352876,
+      "L2": 0.5671436977712148,
+      "L3": 0.5116753275908879,
+      "L4": 0.1045023045832014
+    }
+  },
+  "c6_substrate_compatibility": {
+    "n_pairs": 24,
+    "holdout_auroc": NaN
+  },
+  "c7_triad_only_fix": {
+    "raw_rho": 0.5141358422981853,
+    "triad_gated_rho": 0.5141358422981853,
+    "variants": [
+      {
+        "variant_id": "IsPETase_ThermoPETase",
+        "label": 1,
+        "raw_pll": -2.8594,
+        "triad_gated_score": -2.8594,
+        "triad_abstained": false
+      },
+      {
+        "variant_id": "IsPETase_FastPETase",
+        "label": 1,
+        "raw_pll": -4.2854,
+        "triad_gated_score": -4.2854,
+        "triad_abstained": false
+      },
+      {
+        "variant_id": "IsPETase_DoubleMut",
+        "label": 1,
+        "raw_pll": -1.3867,
+        "triad_gated_score": -1.3867,
+        "triad_abstained": false
+      },
+      {
+        "variant_id": "IsPETase_R280A",
+        "label": 1,
+        "raw_pll": 1.4123,
+        "triad_gated_score": 1.4123,
+        "triad_abstained": false
+      },
+      {
+        "variant_id": "IsPETase_S160A_KO",
+        "label": -1,
+        "raw_pll": -9.4014,
+        "triad_gated_score": -19.4014,
+        "triad_abstained": true
+      },
+      {
+        "variant_id": "IsPETase_D206A_KO",
+        "label": -1,
+        "raw_pll": -11.0903,
+        "triad_gated_score": -21.0903,
+        "triad_abstained": true
+      },
+      {
+        "variant_id": "IsPETase_H237A_KO",
+        "label": -1,
+        "raw_pll": -10.6875,
+        "triad_gated_score": -20.6875,
+        "triad_abstained": true
+      },
+      {
+        "variant_id": "IsPETase_W185A_KO",
+        "label": -1,
+        "raw_pll": -6.8833,
+        "triad_gated_score": -6.8833,
+        "triad_abstained": false
+      },
+      {
+        "variant_id": "LCC_ICCG",
+        "label": 1,
+        "raw_pll": -23.1851,
+        "triad_gated_score": -23.1851,
+        "triad_abstained": false
+      },
+      {
+        "variant_id": "LCC_S165A_KO",
+        "label": -1,
+        "raw_pll": -9.2719,
+        "triad_gated_score": -19.2719,
+        "triad_abstained": true
+      },
+      {
+        "variant_id": "LCC_D210A_KO",
+        "label": -1,
+        "raw_pll": -10.8411,
+        "triad_gated_score": -20.8411,
+        "triad_abstained": true
+      },
+      {
+        "variant_id": "LCC_H242A_KO",
+        "label": -1,
+        "raw_pll": -12.1162,
+        "triad_gated_score": -22.1162,
+        "triad_abstained": true
+      }
+    ]
+  }
+}

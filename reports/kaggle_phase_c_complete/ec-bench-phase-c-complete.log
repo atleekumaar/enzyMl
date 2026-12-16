@@ -1,0 +1,137 @@
+[{"stream_name":"stderr","time":12.219193947,"data":"Cloning into '/tmp/ec_phase_c/EC-Bench'...\n"}
+,{"stream_name":"stderr","time":27.836656922,"data":"Updating files:  25% (160/616)\rUpdating files:  26% (161/616)\rUpdating files:  26% (162/616)\rUpdating files:  26% (165/616)\rUpdating files:  27% (167/616)\rUpdating files:  28% (173/616)\rUpdating files:  29% (179/616)\rUpdating files:  30% (185/616)\rUpdating files:  31% (191/616)\rUpdating files:  32% (198/616)\rUpdating files:  33% (204/616)\rUpdating files:  34% (210/616)\rUpdating files:  35% (216/616)\rUpdating files:  36% (222/616)\rUpdating files:  37% (228/616)\rUpdating files:  38% (235/616)\rUpdating files:  39% (241/616)\rUpdating files:  40% (247/616)\rUpdating files:  41% (253/616)\rUpdating files:  42% (259/616)\rUpdating files:  43% (265/616)\rUpdating files:  44% (272/616)\rUpdating files:  45% (278/616)\rUpdating files:  46% (284/616)\rUpdating files:  47% (290/616)\rUpdating files:  48% (296/616)\rUpdating files:  49% (302/616)\rUpdating files:  50% (308/616)\rUpdating files:  51% (315/616)\rUpdating files:  52% (321/616)\rUpdating files:  53% (327/616)\rUpdating files:  54% (333/616)\rUpdating files:  55% (339/616)\rUpdating files:  56% (345/616)\rUpdating files:  57% (352/616)\rUpdating files:  58% (358/616)\rUpdating files:  59% (364/616)\rUpdating files:  60% (370/616)\rUpdating files:  61% (376/616)\rUpdating files:  62% (382/616)\rUpdating files:  63% (389/616)\rUpdating files:  64% (395/616)\rUpdating files:  65% (401/616)\rUpdating files:  66% (407/616)\rUpdating files:  67% (413/616)\rUpdating files:  68% (419/616)\rUpdating files:  69% (426/616)\rUpdating files:  70% (432/616)\rUpdating files:  71% (438/616)\rUpdating files:  72% (444/616)\rUpdating files:  73% (450/616)\rUpdating files:  74% (456/616)\rUpdating files:  75% (462/616)\rUpdating files:  76% (469/616)\rUpdating files:  77% (475/616)\rUpdating files:  78% (481/616)\rUpdating files:  79% (487/616)\rUpdating files:  80% (493/616)\rUpdating files:  81% (499/616)\rUpdating files:  82% (506/616)\rUpdating files:  83% (512/616)\rUpdating files:  84% (518/616)\rUpdating files:  85% (524/616)\rUpdating files:  86% (530/616)\rUpdating files:  87% (536/616)\rUpdating files:  88% (543/616)\rUpdating files:  89% (549/616)\rUpdating files:  90% (555/616)\rUpdating files:  91% (561/616)\rUpdating files:  92% (567/616)\rUpdating files:  93% (573/616)\rUpdating files:  94% (580/616)\rUpdating files:  95% (586/616)\rUpdating files:  96% (592/616)\rUpdating files:  97% (598/616)\rUpdating files:  98% (604/616)\rUpdating files:  99% (610/616)\rUpdating files: 100% (616/616)\rUpdating files: 100% (616/616), done.\n"}
+,{"stream_name":"stderr","time":31.259297115,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":62.468230711,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":66.057785446,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 2218.56it/s]\n"}
+,{"stream_name":"stderr","time":66.102709381,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":66.102739249,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":66.1027449,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":66.102749716,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.102754494,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.102759142,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.102783937,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.102805308,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.102809418,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":66.102813267,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":66.102816962,"data":"\n"}
+,{"stream_name":"stderr","time":66.102820595,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":66.102824503,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":66.10282864,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":191.367664037,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 2509.43it/s]\n"}
+,{"stream_name":"stderr","time":191.383909886,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":191.383935132,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":191.383941278,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":191.383946649,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":191.383951927,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":191.383957186,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":191.383962544,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":191.383967703,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":191.3839729,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":191.383978095,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":191.383983207,"data":"\n"}
+,{"stream_name":"stderr","time":191.383988285,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":191.383993382,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":191.383999039,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":213.883310541,"data":"\rLoading weights:   0%|          | 0/198 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 198/198 [00:00\u003c00:00, 2386.46it/s]\n"}
+,{"stream_name":"stderr","time":213.898747206,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t12_35M_UR50D\n"}
+,{"stream_name":"stderr","time":213.898775472,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":213.898798748,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":213.898803307,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":213.898812785,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":213.898816131,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":213.898819023,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":213.898821821,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":213.89882466,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":213.89883824,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":213.898840759,"data":"\n"}
+,{"stream_name":"stderr","time":213.898842931,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":213.898845231,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":213.89884769,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":213.981802677,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.98421585,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.984702995,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.985120216,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.985604803,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.986155101,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.986655667,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.987117819,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.987652313,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.988170131,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.988660259,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.989118503,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.989608994,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.990201105,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.990690201,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.99115847,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.991637298,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.992162256,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.992678823,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.993148949,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.99366506,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.99420814,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.994717919,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":213.995204164,"data":"[22:03:27] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":214.018843019,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/metrics/_ranking.py:379: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.\n"}
+,{"stream_name":"stderr","time":214.018863292,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":233.614323579,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:17, 30.69it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 955.42it/s]\n"}
+,{"stream_name":"stdout","time":235.034590654,"data":"{\n"}
+,{"stream_name":"stdout","time":235.03462477,"data":"  \"c1_homology_bins\": {\n"}
+,{"stream_name":"stdout","time":235.034628465,"data":"    \"\u003c30%\": {\n"}
+,{"stream_name":"stdout","time":235.034632561,"data":"      \"n\": 451,\n"}
+,{"stream_name":"stdout","time":235.034651298,"data":"      \"L1_wf1\": 0.8237906120738773,\n"}
+,{"stream_name":"stdout","time":235.034655859,"data":"      \"L4_wf1\": 0.07354095370594653\n"}
+,{"stream_name":"stdout","time":235.034660506,"data":"    },\n"}
+,{"stream_name":"stdout","time":235.034664957,"data":"    \"30-50%\": {\n"}
+,{"stream_name":"stdout","time":235.034669223,"data":"      \"n\": 5,\n"}
+,{"stream_name":"stdout","time":235.034672723,"data":"      \"L1_wf1\": 0.75,\n"}
+,{"stream_name":"stdout","time":235.034676402,"data":"      \"L4_wf1\": 0.75\n"}
+,{"stream_name":"stdout","time":235.034679935,"data":"    },\n"}
+,{"stream_name":"stdout","time":235.034683384,"data":"    \"50-70%\": {\n"}
+,{"stream_name":"stdout","time":235.034686807,"data":"      \"n\": 7,\n"}
+,{"stream_name":"stdout","time":235.034690328,"data":"      \"L1_wf1\": 1.0,\n"}
+,{"stream_name":"stdout","time":235.034695697,"data":"      \"L4_wf1\": 0.8571428571428571\n"}
+,{"stream_name":"stdout","time":235.034703474,"data":"    },\n"}
+,{"stream_name":"stdout","time":235.034705844,"data":"    \"70-90%\": {\n"}
+,{"stream_name":"stdout","time":235.034708169,"data":"      \"n\": 5,\n"}
+,{"stream_name":"stdout","time":235.034710489,"data":"      \"L1_wf1\": 1.0,\n"}
+,{"stream_name":"stdout","time":235.034712819,"data":"      \"L4_wf1\": 1.0\n"}
+,{"stream_name":"stdout","time":235.034715146,"data":"    }\n"}
+,{"stream_name":"stdout","time":235.034717422,"data":"  },\n"}
+,{"stream_name":"stdout","time":235.034719717,"data":"  \"c1_taxonomic_breakdown\": {\n"}
+,{"stream_name":"stdout","time":235.034722177,"data":"    \"Bacteria\": {\n"}
+,{"stream_name":"stdout","time":235.034725051,"data":"      \"n\": 34,\n"}
+,{"stream_name":"stdout","time":235.034727712,"data":"      \"L1_wf1\": 0.7863525793092356,\n"}
+,{"stream_name":"stdout","time":235.03473022,"data":"      \"L4_wf1\": 0.10810810810810811\n"}
+,{"stream_name":"stdout","time":235.034732896,"data":"    },\n"}
+,{"stream_name":"stdout","time":235.034736171,"data":"    \"Eukaryota\": {\n"}
+,{"stream_name":"stdout","time":235.034754029,"data":"      \"n\": 434,\n"}
+,{"stream_name":"stdout","time":235.034758119,"data":"      \"L1_wf1\": 0.8280414089697515,\n"}
+,{"stream_name":"stdout","time":235.03476214,"data":"      \"L4_wf1\": 0.10479285897718102\n"}
+,{"stream_name":"stdout","time":235.034766036,"data":"    }\n"}
+,{"stream_name":"stdout","time":235.034769814,"data":"  },\n"}
+,{"stream_name":"stdout","time":235.034788565,"data":"  \"c3_flat_vs_hierarchical\": {\n"}
+,{"stream_name":"stdout","time":235.034792776,"data":"    \"flat\": {\n"}
+,{"stream_name":"stdout","time":235.034796296,"data":"      \"L1\": 0.7549358604909205,\n"}
+,{"stream_name":"stdout","time":235.034799865,"data":"      \"L2\": 0.5188432611058172,\n"}
+,{"stream_name":"stdout","time":235.034803497,"data":"      \"L3\": 0.47383300942569345,\n"}
+,{"stream_name":"stdout","time":235.034807033,"data":"      \"L4\": 0.09362272741447596\n"}
+,{"stream_name":"stdout","time":235.034810645,"data":"    },\n"}
+,{"stream_name":"stdout","time":235.034825953,"data":"    \"hierarchical\": {\n"}
+,{"stream_name":"stdout","time":235.034829757,"data":"      \"L1\": 0.8253294573352876,\n"}
+,{"stream_name":"stdout","time":235.034833335,"data":"      \"L2\": 0.5671436977712148,\n"}
+,{"stream_name":"stdout","time":235.034838609,"data":"      \"L3\": 0.5116753275908879,\n"}
+,{"stream_name":"stdout","time":235.034845655,"data":"      \"L4\": 0.1045023045832014\n"}
+,{"stream_name":"stdout","time":235.034848283,"data":"    }\n"}
+,{"stream_name":"stdout","time":235.03485061,"data":"  },\n"}
+,{"stream_name":"stdout","time":235.034852981,"data":"  \"c6_substrate_compatibility\": {\n"}
+,{"stream_name":"stdout","time":235.034855957,"data":"    \"n_pairs\": 24,\n"}
+,{"stream_name":"stdout","time":235.03487239,"data":"    \"holdout_auroc\": NaN\n"}
+,{"stream_name":"stdout","time":235.034876403,"data":"  }\n"}
+,{"stream_name":"stdout","time":235.034880329,"data":"}\n"}
+,{"stream_name":"stderr","time":240.82031704,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":240.820364067,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":241.055101703,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":241.055132443,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":241.843559149,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":242.896116574,"data":"[NbConvertApp] Writing 368404 bytes to __results__.html\n"}
+]
