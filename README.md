@@ -1,20 +1,21 @@
-# EC-Bench Reproduction & Uncertainty-Aware Enzyme Discovery
+# enzyMl: Mutation-Aware AI Enzyme Discovery & Engineering
 
-A reproducible research codebase auditing and reproducing [EC-Bench](https://github.com/dsaeedeh/EC-Bench) (Davoudi et al., *Bioinformatics Advances*, 2026; MIT License), extended with **calibrated enzyme/non-enzyme gating**, **selective abstention**, **AlphaFold 3D structure fusion**, and **PET-hydrolase bioremediation screening**.
+A reproducible research codebase auditing and reproducing [EC-Bench](https://github.com/dsaeedeh/EC-Bench) (Davoudi et al., *Bioinformatics Advances*, 2026; MIT License), extended into an **AITHYRA-aligned, mutation-aware enzyme engineering framework** integrating **Squidly 3B**, **AlphaFold 3D pocket geometry**, **ESM-2 650M**, **ProteinMPNN**, and **EnzymeEngineeringDB (EnzEngDB V6)** for PET hydrolase bioremediation.
 
-> **Interactive Research Explorer & 3D Protein Viewer:** Enable GitHub Pages on `/docs` (`https://atleekumaar.github.io/enzyMl/`) or open [docs/index.html](docs/index.html) to explore live charts, risk-coverage sliders, and interactive 3D PET-hydrolase structures (*Is*PETase `6EQE`, LCC `4EB0`, TfCut2 `4CG1`).
+> **Live Interactive 3D Simulator & Research Explorer:** Enable GitHub Pages on `/docs` (`https://atleekumaar.github.io/enzyMl/`) or open [docs/index.html](docs/index.html) to interactively inspect *Is*PETase (`6EQE`), LCC (`4EB0`), and TfCut2 (`4CG1`) in 3D, click mutations to zoom onto active-site pockets, and test the live **Module E Catalytic-Gated Iterative Optimization Loop**.
 
 ---
 
-## Key Findings & What We Changed
+## Key Verified Findings (Kaggle Tesla T4 GPU & CPU)
 
-| Dimension | Original EC-Bench | Our Contribution | Verified Result |
+| Component / Experiment | Baseline / Method | Verified Result | Report |
 |---|---|---|---|
-| **Pipeline & Reproducibility** | Bugs in `create_train_test_data.py` (`--threshod`, `clusterEns`, `sequence`) + 50 GB+ tarballs | Bug-fixed `src/ecbench/` + Hugging Face streaming (`DanielHesslow/SwissProt-EC`) | 25k stream in ~47s; 100% re-verified bundled tables |
-| **Enzyme Screening (C2)** | Closed-world (all non-enzymes dropped) | Temperature-scaled gate (`T=0.45`) vs. reviewed non-catalytic UniProt controls | **AUROC `0.9829`**, **ECE `0.1325 -> 0.0487`** (-63%), **FDR `2.96%`** |
-| **Abstention (C4)** | Forced `argmax` on low-confidence/OOD sequences | Cosine-margin Risk-Coverage abstention | `test_ec` L1 Acc: **`0.765 -> 0.947`**; `price-149`: **`0.711 -> 0.867`** |
-| **3D Structure (C5)** | Filtered for AlphaFold PDBs, 0/10 models used 3D | 14-D CA contact/pLDDT vs. ESM-2 vs. Fusion (5-fold CV) | Structure-only `0.475` wF1; naive fusion `0.687` &le; Seq `0.698` &rarr; motivates local pocket graphs |
-| **Bioremediation (Phase E)** | EC-only annotation | Curated PETase vs. non-PET-active controls | Both PETases &amp; controls carry `GxSxG` &rarr; motif/EC alone is insufficient |
+| **EC-Bench 650M Scaling** | `ESM-2 650M` Centroid (80k HF stream) | `price-149` L4 wF1: `0.0274` (`35M`) &rarr; **`0.2461 [0.1756, 0.3146]`** | [REPRODUCIBILITY_REPORT.md](reports/REPRODUCIBILITY_REPORT.md) |
+| **Enzyme Screening & Abstention** | Calibrated Gate (`T=0.45`) + Cosine-Margin | Gate **AUROC `0.9829`**, ECE `-63%`; `test_ec` L1 **`0.765 -> 0.947`** | [EXTENSIONS_REPORT.md](reports/EXTENSIONS_REPORT.md) |
+| **Catalytic Triad Recovery** | `WRiegs/Squidly` (`esm2_t36_3B_UR50D`) | **9 / 9** exact catalytic triad matches vs. UniProt (`170.2s`) | [PART4_5_COMPLETION_REPORT.md](reports/PART4_5_COMPLETION_REPORT.md) |
+| **PETase Cross-Family Holdout** | Leave-One-Family-Out (`ESM-2` + 3D) | **AUROC `0.96–1.00`** (`Brier 0.0878` with 3D structure) | [PART4_5_COMPLETION_REPORT.md](reports/PART4_5_COMPLETION_REPORT.md) |
+| **New-to-Nature Evolution** | `EnzEngDB V6` (`n=36`, 15 scaffolds) | `ESM-2 650M PLL` **`Spearman ρ = -0.1759 [-0.4399, +0.1443]`** | [PART9_EVALUATION_REPORT.md](reports/PART9_EVALUATION_REPORT.md) |
+| **Active-Site-Preserving Design** | `ProteinMPNN` (`53` pocket, `237` fixed) | **100%** triad-preserved designs; pocket NLL `1.4309` &rarr; **`0.6913`** | [PART6_8_COMPLETION_REPORT.md](reports/PART6_8_COMPLETION_REPORT.md) |
 
 ---
 
