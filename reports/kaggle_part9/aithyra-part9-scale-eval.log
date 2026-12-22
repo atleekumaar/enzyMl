@@ -1,0 +1,30 @@
+[{"stream_name":"stderr","time":34.991320419,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":36.799992175,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":55.616044123,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:17, 30.00it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 914.51it/s]\n"}
+,{"stream_name":"stdout","time":59.882449509,"data":"{\n"}
+,{"stream_name":"stdout","time":59.882509469,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":59.882519535,"data":"  \"runtime_sec\": 46.3,\n"}
+,{"stream_name":"stdout","time":59.882523745,"data":"  \"n_total_variants\": 36,\n"}
+,{"stream_name":"stdout","time":59.882527717,"data":"  \"n_single_point\": 36,\n"}
+,{"stream_name":"stdout","time":59.882531494,"data":"  \"n_multi_point\": 0,\n"}
+,{"stream_name":"stdout","time":59.882535427,"data":"  \"n_scaffolds\": 15,\n"}
+,{"stream_name":"stdout","time":59.882539208,"data":"  \"pooled_spearman_ci\": {\n"}
+,{"stream_name":"stdout","time":59.882542929,"data":"    \"rho\": -0.1759,\n"}
+,{"stream_name":"stdout","time":59.882571989,"data":"    \"ci_95_low\": -0.4399,\n"}
+,{"stream_name":"stdout","time":59.882575993,"data":"    \"ci_95_high\": 0.1443\n"}
+,{"stream_name":"stdout","time":59.882579527,"data":"  },\n"}
+,{"stream_name":"stdout","time":59.882583226,"data":"  \"single_point_ci\": {\n"}
+,{"stream_name":"stdout","time":59.882587502,"data":"    \"rho\": -0.1759,\n"}
+,{"stream_name":"stdout","time":59.882591242,"data":"    \"ci_95_low\": -0.4399,\n"}
+,{"stream_name":"stdout","time":59.882594665,"data":"    \"ci_95_high\": 0.1443\n"}
+,{"stream_name":"stdout","time":59.882598785,"data":"  },\n"}
+,{"stream_name":"stdout","time":59.88260237,"data":"  \"multi_point_ci\": null,\n"}
+,{"stream_name":"stdout","time":59.882606312,"data":"  \"within_scaffold_evals\": []\n"}
+,{"stream_name":"stdout","time":59.882610135,"data":"}\n"}
+,{"stream_name":"stderr","time":66.5298844,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":66.529920751,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":66.783937639,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":66.783969061,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":67.583766699,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":68.66868929,"data":"[NbConvertApp] Writing 311941 bytes to __results__.html\n"}
+]
