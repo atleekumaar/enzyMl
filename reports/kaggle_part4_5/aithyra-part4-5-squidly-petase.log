@@ -1,0 +1,32 @@
+[{"stream_name":"stderr","time":81.544768224,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":84.09370695,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":103.47397813,"data":"\rLoading weights:   0%|          | 0/534 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/534 [00:00\u003c00:16, 31.51it/s]\rLoading weights: 100%|██████████| 534/534 [00:00\u003c00:00, 953.36it/s]\n"}
+,{"stream_name":"stderr","time":103.577816158,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: facebook/esm2_t33_650M_UR50D\n"}
+,{"stream_name":"stderr","time":103.57784177,"data":"Key                       | Status     | \n"}
+,{"stream_name":"stderr","time":103.577846193,"data":"--------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":103.577849896,"data":"lm_head.dense.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":103.577853588,"data":"lm_head.layer_norm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":103.577857152,"data":"lm_head.layer_norm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":103.577860998,"data":"lm_head.bias              | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":103.577864508,"data":"lm_head.dense.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":103.57786819,"data":"pooler.dense.bias         | MISSING    | \n"}
+,{"stream_name":"stderr","time":103.577871716,"data":"pooler.dense.weight       | MISSING    | \n"}
+,{"stream_name":"stderr","time":103.577875215,"data":"\n"}
+,{"stream_name":"stderr","time":103.577878618,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":103.577882047,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":103.577886204,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":106.27257933,"data":"Family Holdout Results:\n"}
+,{"stream_name":"stdout","time":106.281244003,"data":"held_out_family      mode  n_pos  n_neg  auroc    auprc    brier\n"}
+,{"stream_name":"stdout","time":106.281254881,"data":"Type-IIb PETase  sequence      1      5   1.00 1.000000 0.000236\n"}
+,{"stream_name":"stdout","time":106.281259065,"data":"Type-IIb PETase structure      1      5   1.00 1.000000 0.138243\n"}
+,{"stream_name":"stdout","time":106.281262942,"data":"Type-IIb PETase     fused      1      5   1.00 1.000000 0.000239\n"}
+,{"stream_name":"stdout","time":106.281266766,"data":"Type-I Cutinase  sequence      5      5   0.96 0.966667 0.100614\n"}
+,{"stream_name":"stdout","time":106.28127066,"data":"Type-I Cutinase structure      5      5   0.96 0.966667 0.087823\n"}
+,{"stream_name":"stdout","time":106.281293695,"data":"Type-I Cutinase     fused      5      5   0.96 0.966667 0.099941\n"}
+,{"stream_name":"stderr","time":109.550164907,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":109.5501923,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":109.765113646,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":109.765147604,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":110.544877927,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":111.530739448,"data":"[NbConvertApp] Writing 331320 bytes to __results__.html\n"}
+]

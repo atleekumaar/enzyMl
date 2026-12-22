@@ -1,0 +1,70 @@
+{
+  "seed": 42,
+  "runtime_sec": 94.95,
+  "n_labeled_enzymes": 11,
+  "squidly_3b": {
+    "installed": true,
+    "run_ok": false,
+    "outputs": {},
+    "install_rc": 0,
+    "run_rc": 2,
+    "stdout_tail": "Boltz: Needs docko package.Install with: pip install docko. Error: {e}\nChai: Needs docko package. Install with: pip install docko. Error: No module named 'docko'\nVina: Needs docko package. Install with: pip install docko. Error: {e}\nEmbedESM3: Needs esm3 package. Install with: pip install esm.\n",
+    "stderr_tail": "Usage: squidly run [OPTIONS] {fasta_file} {esm2_model} [output_folder]\n                   [run_name]\nTry 'squidly run --help' for help.\n\u256d\u2500 Error \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 No such option: --run-name                                                   \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\n"
+  },
+  "family_holdouts": [
+    {
+      "held_out_family": "Type-IIb PETase",
+      "mode": "sequence",
+      "n_pos": 1,
+      "n_neg": 5,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "brier": 0.00023572078109821557
+    },
+    {
+      "held_out_family": "Type-IIb PETase",
+      "mode": "structure",
+      "n_pos": 1,
+      "n_neg": 5,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "brier": 0.13824278883329819
+    },
+    {
+      "held_out_family": "Type-IIb PETase",
+      "mode": "fused",
+      "n_pos": 1,
+      "n_neg": 5,
+      "auroc": 1.0,
+      "auprc": 1.0,
+      "brier": 0.0002386226871621153
+    },
+    {
+      "held_out_family": "Type-I Cutinase",
+      "mode": "sequence",
+      "n_pos": 5,
+      "n_neg": 5,
+      "auroc": 0.9600000000000001,
+      "auprc": 0.9666666666666668,
+      "brier": 0.10061399797814818
+    },
+    {
+      "held_out_family": "Type-I Cutinase",
+      "mode": "structure",
+      "n_pos": 5,
+      "n_neg": 5,
+      "auroc": 0.9600000000000001,
+      "auprc": 0.9666666666666666,
+      "brier": 0.08782267991044639
+    },
+    {
+      "held_out_family": "Type-I Cutinase",
+      "mode": "fused",
+      "n_pos": 5,
+      "n_neg": 5,
+      "auroc": 0.9600000000000001,
+      "auprc": 0.9666666666666666,
+      "brier": 0.09994079842933429
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import pandas as pd
 
 from ecbench.preprocessing import verify_zero_overlap
 from bioremediation.dataset import CURATED_RECORDS, CURATED_VARIANTS
+from bioremediation.pet_benchmark import evaluate_cross_family_holdout, filter_labeled_evidence
 from structure_features.pocket_geometry import catalytic_triad_geometry, compute_residue_pocket_features
 from mutation.esm2_scorer import (
     generate_single_substitutions,
@@ -24,10 +25,30 @@ def test_preprocessing_overlap():
 def test_curated_provenance():
     pos = [r for r in CURATED_RECORDS if r.evidence_label == "positive"]
     neg = [r for r in CURATED_RECORDS if r.evidence_label == "negative"]
-    assert len(pos) >= 6
-    assert len(neg) >= 4
+    unk = [r for r in CURATED_RECORDS if r.evidence_label == "unknown"]
+    assert len(pos) >= 8
+    assert len(neg) >= 5
+    assert len(unk) >= 2
     assert all(r.doi for r in CURATED_RECORDS)
     assert len(CURATED_VARIANTS) >= 14
+
+
+def test_cross_family_holdout_excludes_unknown():
+    df = pd.DataFrame(
+        {
+            "uniprot_id": ["P1", "P2", "P3", "N1", "N2", "U1"],
+            "evidence_label": ["positive", "positive", "positive", "negative", "negative", "unknown"],
+            "family": ["FamA", "FamA", "FamB", "Ctrl", "Ctrl", "Unk"],
+        }
+    )
+    labeled = filter_labeled_evidence(df)
+    assert len(labeled) == 5
+    rng = np.random.default_rng(42)
+    X_seq = rng.normal(size=(5, 8))
+    X_struct = rng.normal(size=(5, 6))
+    res = evaluate_cross_family_holdout(labeled, X_seq, X_struct, held_out_positive_family="FamB")
+    assert len(res) == 3
+    assert {r.feature_mode for r in res} == {"sequence", "structure", "fused"}
 
 
 def test_pocket_geometry_and_mutation_gating():

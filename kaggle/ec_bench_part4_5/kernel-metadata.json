@@ -1,0 +1,14 @@
+{
+  "id": "atulshukla2072/aithyra-part4-5-squidly-petase",
+  "title": "AITHYRA Part4 5 Squidly PETase",
+  "code_file": "part4_5_squidly_petase_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
