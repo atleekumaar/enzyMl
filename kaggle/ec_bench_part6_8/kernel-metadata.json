@@ -1,0 +1,14 @@
+{
+  "id": "atulshukla2072/aithyra-part6-8-mpnn-opt",
+  "title": "AITHYRA Part6 8 MPNN Opt",
+  "code_file": "part6_8_mpnn_opt_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

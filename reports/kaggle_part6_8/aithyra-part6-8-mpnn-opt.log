@@ -1,0 +1,89 @@
+[{"stream_name":"stderr","time":55.292530697,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":57.830552908,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":77.269041819,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:17, 30.46it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 906.09it/s]\n"}
+,{"stream_name":"stderr","time":82.134177558,"data":"/kaggle/src/script.py:107: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.\n"}
+,{"stream_name":"stderr","time":82.134217859,"data":"  r_val = float(spearmanr(grp[\"measured_value\"], grp[\"esm2_pll\"]).statistic)\n"}
+,{"stream_name":"stderr","time":82.591693091,"data":"Cloning into '/tmp/part6_8_exp/ProteinMPNN'...\n"}
+,{"stream_name":"stdout","time":101.332435716,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332464647,"data":"chain_id_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":101.332496026,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332537848,"data":"pssm_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":101.332543416,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332548048,"data":"omit_AA_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":101.332552417,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332556813,"data":"bias_AA_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":101.332561469,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332565726,"data":"tied_positions_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":101.332570109,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332574434,"data":"bias by residue dictionary is not loaded, or not provided\n"}
+,{"stream_name":"stdout","time":101.332578829,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332583178,"data":"discarded {'bad_chars': 0, 'too_long': 0, 'bad_seq_length': 0}\n"}
+,{"stream_name":"stdout","time":101.332587598,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":101.332591898,"data":"Number of edges: 48\n"}
+,{"stream_name":"stdout","time":101.332598096,"data":"Training noise level: 0.2A\n"}
+,{"stream_name":"stdout","time":101.33260637,"data":"Generating sequences for: A0A0K8P6T7\n"}
+,{"stream_name":"stdout","time":101.332609678,"data":"8 sequences of length 290 generated in 10.2224 seconds\n"}
+,{"stream_name":"stdout","time":107.67130791700001,"data":"{\n"}
+,{"stream_name":"stdout","time":107.671336512,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":107.671348069,"data":"  \"runtime_sec\": 85.66,\n"}
+,{"stream_name":"stdout","time":107.671351613,"data":"  \"part6_enzengdb_v6\": {\n"}
+,{"stream_name":"stdout","time":107.671354808,"data":"    \"n_variants\": 36,\n"}
+,{"stream_name":"stdout","time":107.67135798,"data":"    \"n_scaffolds\": 15,\n"}
+,{"stream_name":"stdout","time":107.671361179,"data":"    \"pooled_spearman_rho\": -0.1759,\n"}
+,{"stream_name":"stdout","time":107.671364422,"data":"    \"mean_within_scaffold_rho\": null,\n"}
+,{"stream_name":"stdout","time":107.671367529,"data":"    \"within_scaffold_details\": []\n"}
+,{"stream_name":"stdout","time":107.67137059,"data":"  },\n"}
+,{"stream_name":"stdout","time":107.671387216,"data":"  \"part7_proteinmpnn_ispetase\": {\n"}
+,{"stream_name":"stdout","time":107.671390313,"data":"    \"n_pocket_design_positions\": 53,\n"}
+,{"stream_name":"stdout","time":107.671392786,"data":"    \"n_fixed_positions\": 237,\n"}
+,{"stream_name":"stdout","time":107.671395122,"data":"    \"catalytic_positions\": [\n"}
+,{"stream_name":"stdout","time":107.671397588,"data":"      160,\n"}
+,{"stream_name":"stdout","time":107.671399908,"data":"      206,\n"}
+,{"stream_name":"stdout","time":107.671402158,"data":"      237\n"}
+,{"stream_name":"stdout","time":107.671404436,"data":"    ],\n"}
+,{"stream_name":"stdout","time":107.671406804,"data":"    \"n_sequences_parsed\": 9,\n"}
+,{"stream_name":"stdout","time":107.67140922,"data":"    \"all_catalytic_preserved\": true,\n"}
+,{"stream_name":"stdout","time":107.671411608,"data":"    \"designs_preview\": [\n"}
+,{"stream_name":"stdout","time":107.671413975,"data":"      {\n"}
+,{"stream_name":"stdout","time":107.671416612,"data":"        \"header\": \"\u003eA0A0K8P6T7, score=1.4309, global_score=1.4717, fixed_chains=[], designed_chains=['A'], model_name=v_48_020, git_hash=8907e6671bfbfc92303b5f79c4b5e6ce47cdef57, seed=42\",\n"}
+,{"stream_name":"stdout","time":107.671421122,"data":"        \"catalytic_triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":107.671423546,"data":"        \"seq_len\": 290\n"}
+,{"stream_name":"stdout","time":107.671425913,"data":"      },\n"}
+,{"stream_name":"stdout","time":107.671428244,"data":"      {\n"}
+,{"stream_name":"stdout","time":107.671430555,"data":"        \"header\": \"\u003eT=0.1, sample=1, score=0.7232, global_score=1.3362, seq_recovery=0.5094\",\n"}
+,{"stream_name":"stdout","time":107.67143329,"data":"        \"catalytic_triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":107.671435667,"data":"        \"seq_len\": 290\n"}
+,{"stream_name":"stdout","time":107.671438028,"data":"      },\n"}
+,{"stream_name":"stdout","time":107.671440293,"data":"      {\n"}
+,{"stream_name":"stdout","time":107.67144264,"data":"        \"header\": \"\u003eT=0.1, sample=2, score=0.7186, global_score=1.3323, seq_recovery=0.4528\",\n"}
+,{"stream_name":"stdout","time":107.671445197,"data":"        \"catalytic_triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":107.671447592,"data":"        \"seq_len\": 290\n"}
+,{"stream_name":"stdout","time":107.671449894,"data":"      },\n"}
+,{"stream_name":"stdout","time":107.671452154,"data":"      {\n"}
+,{"stream_name":"stdout","time":107.671454444,"data":"        \"header\": \"\u003eT=0.1, sample=3, score=0.6913, global_score=1.3505, seq_recovery=0.4528\",\n"}
+,{"stream_name":"stdout","time":107.671456962,"data":"        \"catalytic_triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":107.671459308,"data":"        \"seq_len\": 290\n"}
+,{"stream_name":"stdout","time":107.671461626,"data":"      },\n"}
+,{"stream_name":"stdout","time":107.671463888,"data":"      {\n"}
+,{"stream_name":"stdout","time":107.671466174,"data":"        \"header\": \"\u003eT=0.1, sample=4, score=0.7327, global_score=1.3451, seq_recovery=0.4717\",\n"}
+,{"stream_name":"stdout","time":107.671468676,"data":"        \"catalytic_triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":107.671471026,"data":"        \"seq_len\": 290\n"}
+,{"stream_name":"stdout","time":107.671473346,"data":"      }\n"}
+,{"stream_name":"stdout","time":107.671475604,"data":"    ]\n"}
+,{"stream_name":"stdout","time":107.67147786,"data":"  },\n"}
+,{"stream_name":"stdout","time":107.671480144,"data":"  \"part8_round1_scores\": {\n"}
+,{"stream_name":"stdout","time":107.671482562,"data":"    \"S238F\": 0.2812,\n"}
+,{"stream_name":"stdout","time":107.671487058,"data":"    \"W159H\": -1.668,\n"}
+,{"stream_name":"stdout","time":107.671489522,"data":"    \"D186H\": -0.4331,\n"}
+,{"stream_name":"stdout","time":107.671491875,"data":"    \"N233K\": -0.9446,\n"}
+,{"stream_name":"stdout","time":107.67153387,"data":"    \"R280A\": 1.4123,\n"}
+,{"stream_name":"stdout","time":107.67153854,"data":"    \"S160A\": -10.0\n"}
+,{"stream_name":"stdout","time":107.671542841,"data":"  }\n"}
+,{"stream_name":"stdout","time":107.671546202,"data":"}\n"}
+,{"stream_name":"stderr","time":111.929968193,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":111.929997527,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":112.307819642,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":112.30785131,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":113.191317369,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":114.647346688,"data":"[NbConvertApp] Writing 324908 bytes to __results__.html\n"}
+]

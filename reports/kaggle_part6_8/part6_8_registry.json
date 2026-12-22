@@ -1,0 +1,57 @@
+{
+  "seed": 42,
+  "runtime_sec": 85.66,
+  "part6_enzengdb_v6": {
+    "n_variants": 36,
+    "n_scaffolds": 15,
+    "pooled_spearman_rho": -0.1759,
+    "mean_within_scaffold_rho": null,
+    "within_scaffold_details": []
+  },
+  "part7_proteinmpnn_ispetase": {
+    "n_pocket_design_positions": 53,
+    "n_fixed_positions": 237,
+    "catalytic_positions": [
+      160,
+      206,
+      237
+    ],
+    "n_sequences_parsed": 9,
+    "all_catalytic_preserved": true,
+    "designs_preview": [
+      {
+        "header": ">A0A0K8P6T7, score=1.4309, global_score=1.4717, fixed_chains=[], designed_chains=['A'], model_name=v_48_020, git_hash=8907e6671bfbfc92303b5f79c4b5e6ce47cdef57, seed=42",
+        "catalytic_triad_preserved": true,
+        "seq_len": 290
+      },
+      {
+        "header": ">T=0.1, sample=1, score=0.7232, global_score=1.3362, seq_recovery=0.5094",
+        "catalytic_triad_preserved": true,
+        "seq_len": 290
+      },
+      {
+        "header": ">T=0.1, sample=2, score=0.7186, global_score=1.3323, seq_recovery=0.4528",
+        "catalytic_triad_preserved": true,
+        "seq_len": 290
+      },
+      {
+        "header": ">T=0.1, sample=3, score=0.6913, global_score=1.3505, seq_recovery=0.4528",
+        "catalytic_triad_preserved": true,
+        "seq_len": 290
+      },
+      {
+        "header": ">T=0.1, sample=4, score=0.7327, global_score=1.3451, seq_recovery=0.4717",
+        "catalytic_triad_preserved": true,
+        "seq_len": 290
+      }
+    ]
+  },
+  "part8_round1_scores": {
+    "S238F": 0.2812,
+    "W159H": -1.668,
+    "D186H": -0.4331,
+    "N233K": -0.9446,
+    "R280A": 1.4123,
+    "S160A": -10.0
+  }
+}
