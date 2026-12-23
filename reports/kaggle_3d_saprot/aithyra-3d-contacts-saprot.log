@@ -1,0 +1,569 @@
+[{"stream_name":"stderr","time":60.527868601,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":62.118951618,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.123444571,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.125337541,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.127005526,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.128694992,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.130456378,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.132079834,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.133812429,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.135673077,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.137464769,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.139206133,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.141124463,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.14296773,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.144480064,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.1463192,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.14820992,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.149850102,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.151546827,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.153332171,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.154946889,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.156814082,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.158500059,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.160266082,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.161952011,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.163660229,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.165406541,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.167071499,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.168881221,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.170665255,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.172274726,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.1738654,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.17544968,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.177094314,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.178793673,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.180399898,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.182128954,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.183952373,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.185651705,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.187464552,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.189140041,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.190862872,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.192372141,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.193974093,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.19573804,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.197395111,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.199004573,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.200538909,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.202166277,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.203790053,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.205365769,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.207188625,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.208759098,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.210323815,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.211890277,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.213504724,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.215130174,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.216831892,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.218441206,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.220124303,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.221825761,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.223533063,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.225230613,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.226868892,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.228522504,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.230159139,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.232111916,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.233766866,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.235332413,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.237018393,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.23862742,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.240146756,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.241738273,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.243317659,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.244914305,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.24777825,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.251215079,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.25283394,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.254357068,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.256015016,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.257646391,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.259246013,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.260832361,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.262327159,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.263981902,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.265532987,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.267215334,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.268986233,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.270951339,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.272687188,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.274421797,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.275981726,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.277622367,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.279194715,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.28082585,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.28236361,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.284041032,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.286091087,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.288086952,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.289605858,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.291220903,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.292944643,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.294521644,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.296073317,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.297772782,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.299354841,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.300842353,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.302379725,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.303980959,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.305465961,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.30709248,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.308754127,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.310573181,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.312131516,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.313940956,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.315512641,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.317078357,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.318655384,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.32027501,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.321799097,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.323390338,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.325081623,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.326866285,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.328451862,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.329991834,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.331691823,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.333434779,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.334957029,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.336626638,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.338261158,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.339871934,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.341469945,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.343136103,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.344855686,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.346613,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.348266991,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.350026999,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.351841695,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.353474479,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.355348066,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.357273638,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.358890302,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.360609091,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.362401376,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.364126738,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.365816622,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.367650405,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.369268023,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.370853311,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.372446738,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.374093659,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.375648426,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.377364159,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.37903895,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.380633673,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.382341592,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.383943877,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.38560935,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.387290161,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.388965217,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.390788327,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.392541317,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.394148305,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.395956574,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.397693703,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.399360884000004,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.400967248,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.402516654,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.404038652,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.405589474,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.407300755,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.409014554,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.410868495,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.412615723,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.414376084,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.416232866,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.418319946,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.420059394,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.421571911,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.423089208,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.424612759,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.426216952,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.427974281,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.429755456,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.431461829,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.433183542,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.434872592,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.436596323,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.438176036,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.439827652,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.441396054,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.443104135,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.444850978,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.446507428,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.448261287,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.4499122,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.4516003,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.453179011,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.454869291,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.456533267,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.458132958,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.459701007,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.461217186,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.462949719,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.46462871,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.46655373,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.468239985,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.470195617,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.471805093,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.473375651,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.475373777,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.477057738,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.47871355,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.480288462,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.481915022,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.483442592,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.485008942,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.4868067,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.488489106,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.490111902,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.491688582,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.493250045,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.494800247,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.496374578,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.498086229,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.49979293,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.501297948,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.502813869,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.50431448,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.505971618,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.507614393,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.509257982,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.511137516,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.512672788,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.514432354,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.516136674,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.517962594,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.519589542,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.521201453,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.522895962,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.524618631,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.526362885,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.527996543,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.529554389,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.531163496,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.532848965,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.534360012,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.53591793,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.537432456,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.538971011,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.540544822,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.542223529,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.543731509,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.54530669,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.546942412,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.548562388,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.550159172,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.551878006,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.55355719,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.55532353,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.557468791,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.559114195,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.560689936,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.562320219,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.56404524,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.565911267,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.567724772,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.569414304,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.571087898,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.572792335,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.574477525,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.576085774,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.577816476,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.579715616,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.581610182,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.583399347,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.585191448,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.587071406,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.589112935,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.591213381,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.592970689,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.594716877,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.596469368,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.598292929,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.600087464,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.601948056,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.603736618,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.605490464,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.607279175,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.60917359,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.611036914,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.612776183,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.614509161,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.616261763,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.618002674,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.619624553,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.621255916,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.623151531,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.624927004,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.626796503,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.628416849,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.630304978,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.632074408,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.633941845,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.63569385,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.637447893,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.63898608,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.640465309,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.641993898,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.643736355,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.645273554,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.646805329,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.648312915,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.649907023,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.651465464,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.653002094,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.654885282,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.657163653,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.658903487,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.660476998,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.661993978,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.663691285,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.665452216,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.667164013,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.668859737,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.670806325,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.672725172,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.674498461,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.67612347,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.677848152,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.67951818,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.681242156,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.683000576,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.684621986,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.686037136,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.68747013,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.688884619,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.690474253,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.692062597,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.693694756,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.695748202,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.697368534,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.698954777,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.700861756,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.702497712,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.704145709,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.705792716,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.707335355,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.709062848,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.710737344,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.712265903,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.713863045,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.715588492,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.717174502,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.718545047,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.720003762,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.721496302,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.723166438,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.72493713,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.726609549,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.728360582,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.729855842,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.73162462,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.733200259,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.734696848,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.736337272,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.738069713,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.739654317,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.741284921,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.742882611,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.74433559,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.745878241,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.747395942,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.749180479,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.751017232,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.752627035,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.754263739,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.75589606,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.757434159,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.759059683,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.760547934,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.762291723,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.763948032,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.765640277,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.767189776,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.768767992,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.77020563,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.771629207,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.773347541,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.774924185,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.776574132,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.778290871,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.779836453,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.781357414,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.782918371,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.784385703,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.786151396,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.787826007,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.789561661,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.791193495,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.792705508,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.794298584,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.795894893,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.797436696,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.799054464,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.800629994,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.802209202,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.803991005,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.805454038,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.807050783,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.808658623,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.810204213,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.811788332,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.813265685,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.814839077,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.816334833,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.817920209,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.819376387,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.820969278,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.822387104,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.823820939,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.825360301,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.827017642,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.828588931,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.830313602,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.831862478,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.833408368,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.835057613000004,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.836658926,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.838289106,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.839954677,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.84166325,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.843518958,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.845432896,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":62.847509114,"data":"[22:52:50] DEPRECATION WARNING: please use MorganGenerator\n"}
+,{"stream_name":"stderr","time":83.496839404,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:17, 29.93it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 902.71it/s]\n"}
+,{"stream_name":"stderr","time":112.430720511,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":129.604944872,"data":"\rLoading weights:   0%|          | 0/532 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 14/532 [00:00\u003c00:17, 30.17it/s]\rLoading weights: 100%|██████████| 532/532 [00:00\u003c00:00, 1056.14it/s]\n"}
+,{"stream_name":"stderr","time":129.689362487,"data":"[transformers] \u001b[1mEsmModel LOAD REPORT\u001b[0m from: westlake-repl/SaProt_650M_AF2\n"}
+,{"stream_name":"stderr","time":129.689389502,"data":"Key                            | Status     | \n"}
+,{"stream_name":"stderr","time":129.689395508,"data":"-------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":129.689400202,"data":"lm_head.bias                   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":129.689416576,"data":"lm_head.dense.weight           | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":129.689420707,"data":"lm_head.decoder.weight         | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":129.689424285,"data":"lm_head.layer_norm.bias        | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":129.689427926,"data":"lm_head.dense.bias             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":129.68943157,"data":"lm_head.layer_norm.weight      | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":129.689435291,"data":"contact_head.regression.bias   | MISSING    | \n"}
+,{"stream_name":"stderr","time":129.689439044,"data":"pooler.dense.weight            | MISSING    | \n"}
+,{"stream_name":"stderr","time":129.689442881,"data":"contact_head.regression.weight | MISSING    | \n"}
+,{"stream_name":"stderr","time":129.689446596,"data":"pooler.dense.bias              | MISSING    | \n"}
+,{"stream_name":"stderr","time":129.689450319,"data":"\n"}
+,{"stream_name":"stderr","time":129.689453831,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":129.68945746,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":129.689461592,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":225.914693235,"data":"{\n"}
+,{"stream_name":"stdout","time":225.914729505,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":225.914736419,"data":"  \"runtime_sec\": 91.67,\n"}
+,{"stream_name":"stdout","time":225.914742142,"data":"  \"n_rows\": 434,\n"}
+,{"stream_name":"stdout","time":225.914747492,"data":"  \"n_unique_seqs\": 186,\n"}
+,{"stream_name":"stdout","time":225.914753114,"data":"  \"n_3d_contact_maps\": 186,\n"}
+,{"stream_name":"stdout","time":225.9147585,"data":"  \"saprot_checkpoint\": \"westlake-repl/SaProt_650M_AF2\",\n"}
+,{"stream_name":"stdout","time":225.914764493,"data":"  \"enzyme_group_cv\": {\n"}
+,{"stream_name":"stdout","time":225.914769951,"data":"    \"n_clusters\": 208,\n"}
+,{"stream_name":"stdout","time":225.91477549,"data":"    \"ridge\": {\n"}
+,{"stream_name":"stdout","time":225.914780947,"data":"      \"rho\": 0.4582,\n"}
+,{"stream_name":"stdout","time":225.914787078,"data":"      \"ci_95_low\": 0.3646,\n"}
+,{"stream_name":"stdout","time":225.914793372,"data":"      \"ci_95_high\": 0.5417\n"}
+,{"stream_name":"stdout","time":225.914799245,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.914804288,"data":"    \"unikp_tree\": {\n"}
+,{"stream_name":"stdout","time":225.914809918,"data":"      \"rho\": 0.5976,\n"}
+,{"stream_name":"stdout","time":225.914815419,"data":"      \"ci_95_low\": 0.5215,\n"}
+,{"stream_name":"stdout","time":225.914820637,"data":"      \"ci_95_high\": 0.6611\n"}
+,{"stream_name":"stdout","time":225.914826053,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.914831032,"data":"    \"dlkcat_attn\": {\n"}
+,{"stream_name":"stdout","time":225.914848467,"data":"      \"rho\": 0.5935,\n"}
+,{"stream_name":"stdout","time":225.914853673,"data":"      \"ci_95_low\": 0.5184,\n"}
+,{"stream_name":"stdout","time":225.914858761,"data":"      \"ci_95_high\": 0.6638\n"}
+,{"stream_name":"stdout","time":225.914864249,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.914869725,"data":"    \"saprot_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.914874834,"data":"      \"rho\": 0.6163,\n"}
+,{"stream_name":"stdout","time":225.914879878,"data":"      \"ci_95_low\": 0.5474,\n"}
+,{"stream_name":"stdout","time":225.914894549,"data":"      \"ci_95_high\": 0.6775\n"}
+,{"stream_name":"stdout","time":225.914899448,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.914903126,"data":"    \"esm_3d_contacts_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.914907203,"data":"      \"rho\": 0.5898,\n"}
+,{"stream_name":"stdout","time":225.914911442,"data":"      \"ci_95_low\": 0.5082,\n"}
+,{"stream_name":"stdout","time":225.914915552,"data":"      \"ci_95_high\": 0.6577\n"}
+,{"stream_name":"stdout","time":225.914919919,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.914923923,"data":"    \"fused_3d_saprot_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.914927938,"data":"      \"rho\": 0.6211,\n"}
+,{"stream_name":"stdout","time":225.914932457,"data":"      \"ci_95_low\": 0.5468,\n"}
+,{"stream_name":"stdout","time":225.914936503,"data":"      \"ci_95_high\": 0.6843\n"}
+,{"stream_name":"stdout","time":225.914940812,"data":"    }\n"}
+,{"stream_name":"stdout","time":225.914944463,"data":"  },\n"}
+,{"stream_name":"stdout","time":225.914948699,"data":"  \"id70_cv\": {\n"}
+,{"stream_name":"stdout","time":225.914953213,"data":"    \"n_clusters\": 108,\n"}
+,{"stream_name":"stdout","time":225.914957273,"data":"    \"ridge\": {\n"}
+,{"stream_name":"stdout","time":225.914961086,"data":"      \"rho\": 0.2507,\n"}
+,{"stream_name":"stdout","time":225.914964885,"data":"      \"ci_95_low\": 0.16,\n"}
+,{"stream_name":"stdout","time":225.91496919,"data":"      \"ci_95_high\": 0.3443\n"}
+,{"stream_name":"stdout","time":225.914973286,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.914992687,"data":"    \"unikp_tree\": {\n"}
+,{"stream_name":"stdout","time":225.914997332,"data":"      \"rho\": 0.4661,\n"}
+,{"stream_name":"stdout","time":225.915001158,"data":"      \"ci_95_low\": 0.374,\n"}
+,{"stream_name":"stdout","time":225.915005484,"data":"      \"ci_95_high\": 0.5466\n"}
+,{"stream_name":"stdout","time":225.91500986,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915013659,"data":"    \"dlkcat_attn\": {\n"}
+,{"stream_name":"stdout","time":225.915017535,"data":"      \"rho\": 0.488,\n"}
+,{"stream_name":"stdout","time":225.915021362,"data":"      \"ci_95_low\": 0.4064,\n"}
+,{"stream_name":"stdout","time":225.915025625,"data":"      \"ci_95_high\": 0.5603\n"}
+,{"stream_name":"stdout","time":225.915029826,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915033935,"data":"    \"saprot_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.915049953,"data":"      \"rho\": 0.4907,\n"}
+,{"stream_name":"stdout","time":225.915054148,"data":"      \"ci_95_low\": 0.4095,\n"}
+,{"stream_name":"stdout","time":225.915058754,"data":"      \"ci_95_high\": 0.5626\n"}
+,{"stream_name":"stdout","time":225.915063396,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.91506809,"data":"    \"esm_3d_contacts_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.915072333,"data":"      \"rho\": 0.4239,\n"}
+,{"stream_name":"stdout","time":225.915076321,"data":"      \"ci_95_low\": 0.3346,\n"}
+,{"stream_name":"stdout","time":225.915080473,"data":"      \"ci_95_high\": 0.5045\n"}
+,{"stream_name":"stdout","time":225.91508503,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915088988,"data":"    \"fused_3d_saprot_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.915093761,"data":"      \"rho\": 0.4883,\n"}
+,{"stream_name":"stdout","time":225.915098311,"data":"      \"ci_95_low\": 0.4063,\n"}
+,{"stream_name":"stdout","time":225.915102632,"data":"      \"ci_95_high\": 0.5622\n"}
+,{"stream_name":"stdout","time":225.915106716,"data":"    }\n"}
+,{"stream_name":"stdout","time":225.915116781,"data":"  },\n"}
+,{"stream_name":"stdout","time":225.915121385,"data":"  \"id30_cv\": {\n"}
+,{"stream_name":"stdout","time":225.915125298,"data":"    \"n_clusters\": 89,\n"}
+,{"stream_name":"stdout","time":225.915129813,"data":"    \"ridge\": {\n"}
+,{"stream_name":"stdout","time":225.915133681,"data":"      \"rho\": 0.2543,\n"}
+,{"stream_name":"stdout","time":225.915137541,"data":"      \"ci_95_low\": 0.1611,\n"}
+,{"stream_name":"stdout","time":225.915143295,"data":"      \"ci_95_high\": 0.345\n"}
+,{"stream_name":"stdout","time":225.915147456,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915151222,"data":"    \"unikp_tree\": {\n"}
+,{"stream_name":"stdout","time":225.915154877,"data":"      \"rho\": 0.2652,\n"}
+,{"stream_name":"stdout","time":225.915160579,"data":"      \"ci_95_low\": 0.17,\n"}
+,{"stream_name":"stdout","time":225.915164776,"data":"      \"ci_95_high\": 0.3523\n"}
+,{"stream_name":"stdout","time":225.91516867,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915172821,"data":"    \"dlkcat_attn\": {\n"}
+,{"stream_name":"stdout","time":225.915177159,"data":"      \"rho\": 0.2336,\n"}
+,{"stream_name":"stdout","time":225.915181521,"data":"      \"ci_95_low\": 0.1414,\n"}
+,{"stream_name":"stdout","time":225.915185728,"data":"      \"ci_95_high\": 0.3242\n"}
+,{"stream_name":"stdout","time":225.915189821,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915194129,"data":"    \"saprot_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.915198595,"data":"      \"rho\": 0.2734,\n"}
+,{"stream_name":"stdout","time":225.915202467,"data":"      \"ci_95_low\": 0.1822,\n"}
+,{"stream_name":"stdout","time":225.915206302,"data":"      \"ci_95_high\": 0.3581\n"}
+,{"stream_name":"stdout","time":225.915210184,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915216144,"data":"    \"esm_3d_contacts_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.915227265,"data":"      \"rho\": 0.2729,\n"}
+,{"stream_name":"stdout","time":225.915230039,"data":"      \"ci_95_low\": 0.1759,\n"}
+,{"stream_name":"stdout","time":225.915232644,"data":"      \"ci_95_high\": 0.3617\n"}
+,{"stream_name":"stdout","time":225.915237854,"data":"    },\n"}
+,{"stream_name":"stdout","time":225.915240476,"data":"    \"fused_3d_saprot_mlp\": {\n"}
+,{"stream_name":"stdout","time":225.915243037,"data":"      \"rho\": 0.2725,\n"}
+,{"stream_name":"stdout","time":225.915245667,"data":"      \"ci_95_low\": 0.1763,\n"}
+,{"stream_name":"stdout","time":225.915248223,"data":"      \"ci_95_high\": 0.3593\n"}
+,{"stream_name":"stdout","time":225.915250813,"data":"    }\n"}
+,{"stream_name":"stdout","time":225.915253292,"data":"  }\n"}
+,{"stream_name":"stdout","time":225.915255864,"data":"}\n"}
+,{"stream_name":"stderr","time":234.449567932,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":234.449613153,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":234.783645575,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":234.78367522,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":235.63009108,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":236.992771672,"data":"[NbConvertApp] Writing 365609 bytes to __results__.html\n"}
+]

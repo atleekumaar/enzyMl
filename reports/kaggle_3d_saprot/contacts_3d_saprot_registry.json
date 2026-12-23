@@ -1,0 +1,107 @@
+{
+  "seed": 42,
+  "runtime_sec": 91.67,
+  "n_rows": 434,
+  "n_unique_seqs": 186,
+  "n_3d_contact_maps": 186,
+  "saprot_checkpoint": "westlake-repl/SaProt_650M_AF2",
+  "enzyme_group_cv": {
+    "n_clusters": 208,
+    "ridge": {
+      "rho": 0.4582,
+      "ci_95_low": 0.3646,
+      "ci_95_high": 0.5417
+    },
+    "unikp_tree": {
+      "rho": 0.5976,
+      "ci_95_low": 0.5215,
+      "ci_95_high": 0.6611
+    },
+    "dlkcat_attn": {
+      "rho": 0.5935,
+      "ci_95_low": 0.5184,
+      "ci_95_high": 0.6638
+    },
+    "saprot_mlp": {
+      "rho": 0.6163,
+      "ci_95_low": 0.5474,
+      "ci_95_high": 0.6775
+    },
+    "esm_3d_contacts_mlp": {
+      "rho": 0.5898,
+      "ci_95_low": 0.5082,
+      "ci_95_high": 0.6577
+    },
+    "fused_3d_saprot_mlp": {
+      "rho": 0.6211,
+      "ci_95_low": 0.5468,
+      "ci_95_high": 0.6843
+    }
+  },
+  "id70_cv": {
+    "n_clusters": 108,
+    "ridge": {
+      "rho": 0.2507,
+      "ci_95_low": 0.16,
+      "ci_95_high": 0.3443
+    },
+    "unikp_tree": {
+      "rho": 0.4661,
+      "ci_95_low": 0.374,
+      "ci_95_high": 0.5466
+    },
+    "dlkcat_attn": {
+      "rho": 0.488,
+      "ci_95_low": 0.4064,
+      "ci_95_high": 0.5603
+    },
+    "saprot_mlp": {
+      "rho": 0.4907,
+      "ci_95_low": 0.4095,
+      "ci_95_high": 0.5626
+    },
+    "esm_3d_contacts_mlp": {
+      "rho": 0.4239,
+      "ci_95_low": 0.3346,
+      "ci_95_high": 0.5045
+    },
+    "fused_3d_saprot_mlp": {
+      "rho": 0.4883,
+      "ci_95_low": 0.4063,
+      "ci_95_high": 0.5622
+    }
+  },
+  "id30_cv": {
+    "n_clusters": 89,
+    "ridge": {
+      "rho": 0.2543,
+      "ci_95_low": 0.1611,
+      "ci_95_high": 0.345
+    },
+    "unikp_tree": {
+      "rho": 0.2652,
+      "ci_95_low": 0.17,
+      "ci_95_high": 0.3523
+    },
+    "dlkcat_attn": {
+      "rho": 0.2336,
+      "ci_95_low": 0.1414,
+      "ci_95_high": 0.3242
+    },
+    "saprot_mlp": {
+      "rho": 0.2734,
+      "ci_95_low": 0.1822,
+      "ci_95_high": 0.3581
+    },
+    "esm_3d_contacts_mlp": {
+      "rho": 0.2729,
+      "ci_95_low": 0.1759,
+      "ci_95_high": 0.3617
+    },
+    "fused_3d_saprot_mlp": {
+      "rho": 0.2725,
+      "ci_95_low": 0.1763,
+      "ci_95_high": 0.3593
+    }
+  }
+}

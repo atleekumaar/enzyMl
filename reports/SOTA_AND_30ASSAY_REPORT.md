@@ -1,19 +1,18 @@
-# SOTA Kinetics Comparison & 30-Assay ProteinGym Scale-Up Report
+# SOTA Kinetics Comparison (SaProt 650M + 3D Contacts) & 30-Assay ProteinGym Report
 
 ## 1. Multi-Baseline Kinetics Benchmark (`petadex/petai-labels-kinetics`)
 
-**Kaggle Kernel:** `atulshukla2072/aithyra-true3d-and-baselines` (T4 GPU, `1243.25 s`, seed `42`)  
-**Raw Registry:** [`reports/kaggle_3d_baselines/true_3d_and_baselines_registry.json`](kaggle_3d_baselines/true_3d_and_baselines_registry.json)  
-**Dataset:** `434` experimental $\log_{10}(k_{\text{cat}}/K_m)$ rows across `186` unique enzyme sequences (`208` enzyme groups).
+**Kaggle Kernel:** `atulshukla2072/aithyra-3d-contacts-saprot` (T4 GPU, `91.67 s`, seed `42`)  
+**Raw Registry:** [`reports/kaggle_3d_saprot/contacts_3d_saprot_registry.json`](kaggle_3d_saprot/contacts_3d_saprot_registry.json)  
+**Dataset & Coverage:** `434` experimental $\log_{10}(k_{\text{cat}}/K_m)$ rows across `186` unique enzyme sequences (`186 / 186` = **`100%`** 3D contact maps extracted via `ESM-2 650M` `predict_contacts` + `GxSxG` catalytic neighborhood, plus off-the-shelf **`westlake-repl/SaProt_650M_AF2`**).
 
-| Holdout Split (Clusters) | Ridge | `UniKP`-Tree (`ET+HGB`) | `DLKcat`-CrossAttn | `CrossModalMLP` (`Seq+Sub`) | **Catalytic-Window MLP (`GxSxG+Seq+Sub`)** |
-|---|---:|---:|---:|---:|---:|
-| **Enzyme-Group (`208`)** | `0.4578` | `0.5822` | **`0.5925`** | `0.5805` | `0.5764` |
-| **70% Identity (`107`)** | `0.3238` | `0.4989` | `0.4925` | `0.4569` | **`0.4991`** |
-| **30% Identity (`89`)** | `0.2547` | `0.2439` | `0.2375` | `0.2506` | **`0.2898`** |
+| Holdout Split (Clusters) | Ridge | `UniKP`-Tree (`ET+HGB`) | `DLKcat`-Attn | `ESM-2 + 3D Contacts` | `SaProt-650M` MLP | **Fused `3D + SaProt + ESM-2` MLP** |
+|---|---:|---:|---:|---:|---:|---:|
+| **Enzyme-Group (`208`)** | `0.4582` | `0.5976` | `0.5935` | `0.5898` | `0.6163` | **`0.6211 [0.5468, 0.6843]`** |
+| **70% Identity (`108`)** | `0.2507` | `0.4661` | `0.4880` | `0.4239` | **`0.4907`** | `0.4883` |
+| **30% Identity (`89`)** | `0.2543` | `0.2652` | `0.2336` | `0.2729` | **`0.2734`** | `0.2725` |
 
-> [!NOTE]
-> `facebook/esmfold_v1` checkpoint loading/folding exceeded the `1200 s` folding budget guard (`n_esmfold_3d_folded: 0`), so the `cross_modal_mlp_3d_true` branch operated on `ESM-2 650M` global + `GxSxG ±8aa` catalytic-window + `RDKit Morgan/PhysChem` features with zero-padded 3D slots. Notice that under the strictest **30% sequence-identity holdout (`89` clusters)**, the **Catalytic-Window MLP (`0.2898 [0.1933, 0.3747]`)** outperforms all baselines including `UniKP`-Tree (`0.2439`) and `DLKcat`-CrossAttn (`0.2375`).
+- **Key Takeaway:** Fusing **186/186 3D contact-map geometry** with off-the-shelf **`westlake-repl/SaProt_650M_AF2`** achieves **`0.6211`** on Enzyme-GroupKFold, while `SaProt-650M` and `ESM-2 + 3D Contacts` outperform `Ridge`, `UniKP`-Tree, and `DLKcat`-Attn on strict `30%` low-homology holdouts (`0.2729–0.2734` vs `0.2336–0.2652`).
 
 ---
 

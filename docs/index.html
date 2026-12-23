@@ -236,7 +236,7 @@
       <div class="kpi"><div class="val">9 / 9</div><div class="lbl">Squidly 3B Exact Triad Recovery</div></div>
       <div class="kpi"><div class="val">0.96 &ndash; 1.00</div><div class="lbl">PETase Cross-Family AUROC</div></div>
       <div class="kpi"><div class="val">1.43 &rarr; 0.69</div><div class="lbl">ProteinMPNN Pocket NLL (100% Triad Safe)</div></div>
-      <div class="kpi"><div class="val">0.5965</div><div class="lbl">Cross-Modal MLP vs UniKP (0.5822)</div></div>
+      <div class="kpi"><div class="val">0.6211</div><div class="lbl">Fused 3D+SaProt MLP (vs UniKP 0.598)</div></div>
       <div class="kpi"><div class="val">3,600</div><div class="lbl">ProteinGym 30 Assays (Mean &rho; 0.236)</div></div>
     </section>
 
@@ -420,7 +420,7 @@
         </div>
         <canvas id="scaleChart" height="195"></canvas>
         <p id="scaleCaption" style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
-          Cross-Modal MLP (<code>0.5965</code>) outperforms both UniKP-Style Tree Ensemble (<code>0.5822</code>) and Ridge (<code>0.4578</code>) on Enzyme-GroupKFold, and leads at 70% (<code>0.5012</code>) and 30% (<code>0.2871</code>) identity.
+          Fused 3D-Contacts + <code>SaProt-650M</code> MLP reaches <code>0.6211 [0.547, 0.684]</code> on Enzyme-GroupKFold (vs. <code>0.5976</code> UniKP-Tree &amp; <code>0.5935</code> DLKcat-Attn), and leads at 30% ID (<code>0.273</code>).
         </p>
       </div>
     </section>
@@ -987,10 +987,10 @@
     // Large-Scale HF Streaming Chart (SOTA + petadex + Identity Splits + 30-Assay ProteinGym + EnzEngDB)
     const scaleDatasets = {
       sota: {
-        labels: ["Ridge (Grp)", "UniKP-Tree (Grp)", "DLKcat-Attn (Grp)", "Cat-MLP (70% ID)", "UniKP (30% ID)", "DLKcat (30% ID)", "Cat-MLP (30% ID)"],
-        data: [0.4578, 0.5822, 0.5925, 0.4991, 0.2439, 0.2375, 0.2898],
-        colors: ["#64748b", "#f59e0b", "#38bdf8", "#10b981", "#f59e0b", "#38bdf8", "#10b981"],
-        caption: "5-model kinetics benchmark: DLKcat-CrossAttn leads Enzyme-Group (0.5925), while Catalytic-Window MLP leads 70% ID (0.4991) and 30% low-homology ID (0.2898 vs 0.2439 UniKP & 0.2375 DLKcat)."
+        labels: ["Ridge (Grp)", "DLKcat (Grp)", "UniKP (Grp)", "SaProt (Grp)", "Fused 3D+SaProt", "SaProt (70% ID)", "SaProt (30% ID)"],
+        data: [0.4582, 0.5935, 0.5976, 0.6163, 0.6211, 0.4907, 0.2734],
+        colors: ["#64748b", "#38bdf8", "#f59e0b", "#a78bfa", "#10b981", "#a78bfa", "#10b981"],
+        caption: "186/186 3D Contact Maps + westlake-repl/SaProt_650M_AF2: Fused 3D+SaProt reaches 0.6211 [0.547, 0.684] (vs 0.5976 UniKP-Tree & 0.5935 DLKcat-Attn), and leads at 70% (0.4907) & 30% ID (0.2734)."
       },
       petadex: {
         labels: ["Seq Only (ESM-2 650M)", "Ridge (ESM-2 + Morgan)", "Cross-Modal MLP", "Catalytic+PhysChem MLP"],

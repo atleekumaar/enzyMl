@@ -1,0 +1,13 @@
+{
+  "id": "atulshukla2072/aithyra-3d-contacts-saprot",
+  "title": "AITHYRA 3D Contacts SaProt",
+  "code_file": "run_3d_contacts_and_saprot.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
