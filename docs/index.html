@@ -291,6 +291,7 @@
         <h2>7. Large-Scale HF Streaming: <em>petadex</em> Kinetics, ProteinGym DMS &amp; EnzEngDB</h2>
         <div class="controls" id="scale-buttons">
           <button class="active" data-scale="petadex">petadex Kinetics (n=434, 208 Enzymes)</button>
+          <button data-scale="id_splits">30%/50%/70% Identity Splits</button>
           <button data-scale="proteingym">ProteinGym DMS (n=900, 6 Assays)</button>
           <button data-scale="enzengdb">EnzEngDB Evolution (n=36)</button>
         </div>
@@ -764,13 +765,19 @@
       rcChart.update();
     });
 
-    // Large-Scale HF Streaming Chart (petadex + ProteinGym + EnzEngDB)
+    // Large-Scale HF Streaming Chart (petadex + Identity Splits + ProteinGym + EnzEngDB)
     const scaleDatasets = {
       petadex: {
-        labels: ["Seq Only (ESM-2 650M)", "Ridge (ESM-2 + SMILES)", "Ridge (ESM-2 + Morgan)", "Cross-Modal MLP (PyTorch)"],
-        data: [0.3209, 0.3677, 0.4148, 0.5776],
-        colors: ["#64748b", "#f59e0b", "#38bdf8", "#10b981"],
-        caption: "5-fold Enzyme-GroupKFold Spearman \u03C1 on log10(kcat/Km) across 434 petadex rows (208 unseen enzymes): Cross-Modal MLP reaches 0.5776 [0.498, 0.647]."
+        labels: ["Seq Only (ESM-2 650M)", "Ridge (ESM-2 + Morgan)", "Cross-Modal MLP", "Catalytic+PhysChem MLP"],
+        data: [0.3209, 0.4148, 0.5776, 0.5772],
+        colors: ["#64748b", "#38bdf8", "#10b981", "#a78bfa"],
+        caption: "5-fold Enzyme-GroupKFold Spearman \u03C1 on log10(kcat/Km) across 434 petadex rows (208 enzymes): Cross-Modal MLP reaches 0.5776; Catalytic+PhysChem Ridge improves 0.4571 \u2192 0.4856."
+      },
+      id_splits: {
+        labels: ["Enzyme-Group (208)", "70% ID (106)", "50% ID (100)", "30% ID (88)"],
+        data: [0.5772, 0.4043, 0.2530, 0.3757],
+        colors: ["#10b981", "#38bdf8", "#f59e0b", "#a78bfa"],
+        caption: "Catalytic-Aware Cross-Modal MLP under strict sequence-identity cluster holdouts: retains \u03C1 = 0.3757 [0.288, 0.460] at 30% identity (vs. 0.2944 Ridge)."
       },
       proteingym: {
         labels: ["fold2_len771", "fold3_len771", "fold4_len771", "fold2_len287", "fold3_len287", "fold4_len287"],

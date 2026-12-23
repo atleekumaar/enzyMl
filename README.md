@@ -18,6 +18,7 @@ A reproducible research codebase auditing and reproducing [EC-Bench](https://git
 | **Active-Site-Preserving Design** | `ProteinMPNN` (`53` pocket, `237` fixed) | **100%** triad-preserved designs; pocket NLL `1.4309` &rarr; **`0.6913`** | [PART6_8_COMPLETION_REPORT.md](reports/PART6_8_COMPLETION_REPORT.md) |
 | **ESMFold Refolding Check** | `facebook/esmfold_v1` on Top 3 MPNN designs | **Triad CA-RMSD `0.095–0.113 Å`**, **Pocket pLDDT `0.97–0.98`** | [ESMFOLD_REFOLD_REPORT.md](reports/ESMFOLD_REFOLD_REPORT.md) |
 | **Substrate-Conditioned Kinetics** | `petadex/petai-labels-kinetics` (`n=434`, 208 enzymes) | GroupKFold `ESM-2 + SMILES` Ridge **`ρ = 0.3677 [0.275, 0.459]`**; **Cross-Modal MLP (`ESM-2 + Morgan`) `ρ = 0.5776 [0.4975, 0.6467]`** | [PART2_TRAINABLE_KINETICS_REPORT.md](reports/PART2_TRAINABLE_KINETICS_REPORT.md) |
+| **Low-Homology Identity Splits** | Catalytic-Window (`GxSxG ±8aa`) + PhysChem MLP | Enzyme-Group **`ρ = 0.5772`**, 70% ID **`0.4043`**, 50% ID **`0.2530`**, **30% ID `0.3757 [0.288, 0.460]`** (vs `0.294` Ridge) | [PART3_CATALYTIC_SPLITS_REPORT.md](reports/PART3_CATALYTIC_SPLITS_REPORT.md) |
 | **Large-Scale DMS Benchmark** | `genbio-ai/ProteinGYM-DMS` (`n=900`, 6 assays) | `ESM-2 650M PLL` up to **`ρ = 0.5025`**, `Precision@10 = 0.80–0.90` | [SCALE_DMS_PETADEX_REPORT.md](reports/SCALE_DMS_PETADEX_REPORT.md) |
 
 ---

@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "runtime_sec": 45.97,
+  "n_rows": 434,
+  "n_enzymes": 208,
+  "n_gxsxg_hits": 165,
+  "n_unique_seqs": 186,
+  "enzyme_group_global_fp": {
+    "n_clusters": 208,
+    "ridge": {
+      "rho": 0.4571,
+      "ci_95_low": 0.3637,
+      "ci_95_high": 0.5413
+    },
+    "mlp": {
+      "rho": 0.5713,
+      "ci_95_low": 0.4891,
+      "ci_95_high": 0.6423
+    }
+  },
+  "enzyme_group_catalytic_rich": {
+    "n_clusters": 208,
+    "ridge": {
+      "rho": 0.4856,
+      "ci_95_low": 0.403,
+      "ci_95_high": 0.5642
+    },
+    "mlp": {
+      "rho": 0.5772,
+      "ci_95_low": 0.496,
+      "ci_95_high": 0.6451
+    }
+  },
+  "id70_catalytic_rich": {
+    "n_clusters": 106,
+    "ridge": {
+      "rho": 0.4263,
+      "ci_95_low": 0.3383,
+      "ci_95_high": 0.5062
+    },
+    "mlp": {
+      "rho": 0.4043,
+      "ci_95_low": 0.315,
+      "ci_95_high": 0.486
+    }
+  },
+  "id50_catalytic_rich": {
+    "n_clusters": 100,
+    "ridge": {
+      "rho": 0.2494,
+      "ci_95_low": 0.1524,
+      "ci_95_high": 0.3359
+    },
+    "mlp": {
+      "rho": 0.253,
+      "ci_95_low": 0.1656,
+      "ci_95_high": 0.3409
+    }
+  },
+  "id30_catalytic_rich": {
+    "n_clusters": 88,
+    "ridge": {
+      "rho": 0.2944,
+      "ci_95_low": 0.2013,
+      "ci_95_high": 0.3857
+    },
+    "mlp": {
+      "rho": 0.3757,
+      "ci_95_low": 0.2884,
+      "ci_95_high": 0.4596
+    }
+  }
+}
