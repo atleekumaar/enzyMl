@@ -146,8 +146,8 @@
       <div class="kpi"><div class="val">9 / 9</div><div class="lbl">Squidly 3B Exact Triad Recovery</div></div>
       <div class="kpi"><div class="val">0.96 &ndash; 1.00</div><div class="lbl">PETase Cross-Family AUROC</div></div>
       <div class="kpi"><div class="val">1.43 &rarr; 0.69</div><div class="lbl">ProteinMPNN Pocket NLL (100% Triad Safe)</div></div>
-      <div class="kpi"><div class="val">&rho; = &minus;0.176</div><div class="lbl">EnzEngDB V6 Unconstrained PLL (Proves Need for Gating)</div></div>
-      <div class="kpi"><div class="val">0.9829</div><div class="lbl">Calibrated Enzyme Gate AUROC</div></div>
+      <div class="kpi"><div class="val">0.3677</div><div class="lbl">petadex Kinetics &rho; (208 Unseen Enzymes)</div></div>
+      <div class="kpi"><div class="val">900</div><div class="lbl">ProteinGym DMS Variants (&rho; up to 0.503)</div></div>
     </section>
 
     <!-- Interactive 3D Mutation & Catalytic Pocket Simulator -->
@@ -204,7 +204,9 @@
         <canvas id="mpnnChart" height="210"></canvas>
         <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
           Fixing 237 residues (including Ser160-Asp206-His237) while redesigning 53 pocket residues (4&ndash;12 &Aring;)
-          lowers ProteinMPNN pocket NLL from <code>1.4309</code> (native) to <code>0.6913&ndash;0.7327</code> with 100% triad preservation.
+          lowers ProteinMPNN pocket NLL from <code>1.4309</code> to <code>0.6913&ndash;0.7327</code>. On 434-row
+          <code>petadex</code> kinetics (208 unseen enzymes), <code>ESM-2 + SMILES</code> reaches <code>&rho; = 0.3677 [0.275, 0.459]</code>
+          (vs. <code>0.3209</code> seq-only).
         </p>
       </div>
 

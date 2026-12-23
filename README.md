@@ -16,6 +16,8 @@ A reproducible research codebase auditing and reproducing [EC-Bench](https://git
 | **PETase Cross-Family Holdout** | Leave-One-Family-Out (`ESM-2` + 3D) | **AUROC `0.96–1.00`** (`Brier 0.0878` with 3D structure) | [PART4_5_COMPLETION_REPORT.md](reports/PART4_5_COMPLETION_REPORT.md) |
 | **New-to-Nature Evolution** | `EnzEngDB V6` (`n=36`, 15 scaffolds) | `ESM-2 650M PLL` **`Spearman ρ = -0.1759 [-0.4399, +0.1443]`** | [PART9_EVALUATION_REPORT.md](reports/PART9_EVALUATION_REPORT.md) |
 | **Active-Site-Preserving Design** | `ProteinMPNN` (`53` pocket, `237` fixed) | **100%** triad-preserved designs; pocket NLL `1.4309` &rarr; **`0.6913`** | [PART6_8_COMPLETION_REPORT.md](reports/PART6_8_COMPLETION_REPORT.md) |
+| **Substrate-Conditioned Kinetics** | `petadex/petai-labels-kinetics` (`n=434`, 208 enzymes) | GroupKFold `ESM-2 + SMILES` **`ρ = 0.3677 [0.275, 0.459]`** (vs `0.321` seq-only) | [SCALE_DMS_PETADEX_REPORT.md](reports/SCALE_DMS_PETADEX_REPORT.md) |
+| **Large-Scale DMS Benchmark** | `genbio-ai/ProteinGYM-DMS` (`n=900`, 6 assays) | `ESM-2 650M PLL` up to **`ρ = 0.5025`**, `Precision@10 = 0.80–0.90` | [SCALE_DMS_PETADEX_REPORT.md](reports/SCALE_DMS_PETADEX_REPORT.md) |
 
 ---
 
