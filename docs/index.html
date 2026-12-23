@@ -27,7 +27,22 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
     }
+    body.light-theme {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+    }
+    body.light-theme .card h2 { color: #0f172a; }
+    body.light-theme .badge { background: #e0f2fe; color: #0369a1; }
+    body.light-theme button { background: #e2e8f0; color: #0f172a; }
+    body.light-theme button.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+    body.light-theme select, body.light-theme input[type="text"] { background: #ffffff !important; color: #0f172a !important; }
     header {
       padding: 2.2rem 1.5rem 1.5rem;
       max-width: 1220px;
@@ -125,7 +140,10 @@
 </head>
 <body>
   <header>
-    <h1>enzyMl: Mutation-Aware AI Enzyme Discovery &amp; 3D Engineering Simulator</h1>
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+      <h1 style="flex:1;">enzyMl: Mutation-Aware AI Enzyme Discovery &amp; 3D Engineering Simulator</h1>
+      <button id="themeToggleBtn" style="white-space:nowrap;">&#9728;&#65039; Light Mode</button>
+    </div>
     <p class="subtitle">
       End-to-end computational enzyme engineering framework combining <strong>EC-Bench</strong> reproduction,
       <strong>Squidly 3B</strong> catalytic-site prediction, <strong>AlphaFold</strong> 3D pocket geometry,
@@ -1114,6 +1132,26 @@
         document.getElementById("triageInput").value = b.dataset.mut;
         runTriage(b.dataset.mut);
       });
+    });
+
+    // Dark / Light Theme Toggle
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(isLight) {
+      document.body.classList.toggle("light-theme", isLight);
+      themeBtn.innerHTML = isLight ? "&#127769; Dark Mode" : "&#9728;&#65039; Light Mode";
+      const bgHex = isLight ? "#f8fafc" : "#060913";
+      [viewer, viewerNative, viewerDesign, viewerDock].forEach(v => {
+        if (v && typeof v.setBackgroundColor === "function") {
+          v.setBackgroundColor(bgHex);
+          v.render();
+        }
+      });
+    }
+    if (localStorage.getItem("enzyml_theme") === "light") applyTheme(true);
+    themeBtn.addEventListener("click", () => {
+      const nextLight = !document.body.classList.contains("light-theme");
+      localStorage.setItem("enzyml_theme", nextLight ? "light" : "dark");
+      applyTheme(nextLight);
     });
   </script>
 </body>
