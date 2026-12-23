@@ -146,7 +146,7 @@
       <div class="kpi"><div class="val">9 / 9</div><div class="lbl">Squidly 3B Exact Triad Recovery</div></div>
       <div class="kpi"><div class="val">0.96 &ndash; 1.00</div><div class="lbl">PETase Cross-Family AUROC</div></div>
       <div class="kpi"><div class="val">1.43 &rarr; 0.69</div><div class="lbl">ProteinMPNN Pocket NLL (100% Triad Safe)</div></div>
-      <div class="kpi"><div class="val">0.3677</div><div class="lbl">petadex Kinetics &rho; (208 Unseen Enzymes)</div></div>
+      <div class="kpi"><div class="val">0.5776</div><div class="lbl">Cross-Modal MLP Kinetics &rho; (208 Enzymes)</div></div>
       <div class="kpi"><div class="val">900</div><div class="lbl">ProteinGym DMS Variants (&rho; up to 0.503)</div></div>
     </section>
 
@@ -158,6 +158,9 @@
           <button class="active" data-pdb="6EQE" data-triad="160,206,237" data-info="IsPETase (6EQE) — Catalytic triad Ser160-Asp206-His237 shown in red sticks. Click any mutation below to inspect it in 3D.">IsPETase (6EQE)</button>
           <button data-pdb="4EB0" data-triad="165,210,242" data-info="LCC (4EB0) — Leaf-branch compost cutinase with catalytic triad Ser165-Asp210-His242.">LCC (4EB0)</button>
           <button data-pdb="4CG1" data-triad="130,176,208" data-info="TfCut2 (4CG1) — Thermobifida fusca cutinase with Ser-Asp-His triad.">TfCut2 (4CG1)</button>
+          <button id="mainStyleBtn">Mode: Spectrum</button>
+          <button id="mainSurfBtn">Pocket Surface</button>
+          <button id="resetMainCamBtn">Reset Cam</button>
           <button id="spinMainBtn" class="active" style="margin-left:auto;">Pause 3D Spin</button>
         </div>
         <div class="controls" id="mut-buttons"></div>
@@ -207,7 +210,14 @@
         <button data-design="2" id="desBtn2">Design #2 (NLL 0.7186)</button>
         <button data-design="3" id="desBtn3">Design #3 (NLL 0.6913)</button>
         <button id="surfaceDualBtn">Show Pocket Surface</button>
+        <button id="resetDualCamBtn">Reset Dual Cam</button>
         <button id="spinDualBtn" class="active" style="margin-left:auto;">Pause Dual Spin</button>
+      </div>
+      <div style="margin-bottom:0.85rem;">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.35rem;">
+          <strong>Click any Catalytic Triad (red) or Redesigned Pocket Residue (53 sites, 4&ndash;12 &Aring;) to sync-zoom both 3D folds:</strong>
+        </div>
+        <div class="controls" id="pocket-strip" style="gap:0.28rem; margin-bottom:0;"></div>
       </div>
       <div class="grid-2">
         <div>
@@ -250,7 +260,7 @@
       </div>
 
       <div class="card">
-        <h2>4. EC-Bench Reproduced Level-4 Weighted F1</h2>
+        <h2>5. EC-Bench Reproduced Level-4 Weighted F1</h2>
         <div class="controls" id="split-buttons">
           <button class="active" data-split="test_100">test_ec (100%)</button>
           <button data-split="test_30">test_ec (30%)</button>
@@ -277,14 +287,15 @@
       </div>
 
       <div class="card">
-        <h2>7. Large-Scale HF Streaming: <em>petadex</em> Kinetics &amp; ProteinGym DMS</h2>
+        <h2>7. Large-Scale HF Streaming: <em>petadex</em> Kinetics, ProteinGym DMS &amp; EnzEngDB</h2>
         <div class="controls" id="scale-buttons">
           <button class="active" data-scale="petadex">petadex Kinetics (n=434, 208 Enzymes)</button>
           <button data-scale="proteingym">ProteinGym DMS (n=900, 6 Assays)</button>
+          <button data-scale="enzengdb">EnzEngDB Evolution (n=36)</button>
         </div>
         <canvas id="scaleChart" height="195"></canvas>
         <p id="scaleCaption" style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
-          5-fold Enzyme-GroupKFold Spearman &rho; on log10(kcat/Km): fusing ESM-2 650M + Substrate SMILES reaches <code>0.3677 [0.275, 0.459]</code>.
+          5-fold Enzyme-GroupKFold Spearman &rho; on log10(kcat/Km): trainable Cross-Modal MLP (ESM-2 650M + Morgan FP) reaches <code>0.5776 [0.498, 0.647]</code> (vs. <code>0.4148</code> Ridge &amp; <code>0.3209</code> seq-only).
         </p>
       </div>
     </section>
@@ -318,17 +329,25 @@
     let pocketWeight = 1.15;
     let selectedMut = variants[1]; // S238F
 
-    // 3Dmol.js Viewer (Continuous Spin + Pause/Resume)
+    // 3Dmol.js Viewer (Continuous Spin + Pause/Resume + Style & Surface Modes)
     const viewer = $3Dmol.createViewer("mol-viewer", { backgroundColor: "#060913" });
     let currentPdb = "6EQE";
     let currentTriad = [160, 206, 237];
     let mainSpinning = true;
+    let mainStyleMode = "spectrum"; // "spectrum" | "bfactor"
+    let mainShowSurface = false;
 
     function render3D(pdbId, triadList, focusResi = null, isKnockout = false) {
       viewer.clear();
       $3Dmol.download(`pdb:${pdbId}`, viewer, { multimodel: true, frames: true }, function () {
-        viewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.78 } });
+        const cartoonCfg = mainStyleMode === "bfactor"
+          ? { colorscheme: { prop: "b", gradient: "roygb", min: 5, max: 45 }, opacity: 0.85 }
+          : { color: "spectrum", opacity: 0.78 };
+        viewer.setStyle({}, { cartoon: cartoonCfg });
         viewer.addStyle({ resi: triadList }, { stick: { colorscheme: "redCarbon", radius: 0.35 } });
+        if (mainShowSurface && pdbId === "6EQE") {
+          viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.32, color: "#38bdf8" }, { resi: pocketResidues });
+        }
         if (focusResi !== null && pdbId === "6EQE") {
           const col = isKnockout ? "#ef4444" : "#38bdf8";
           viewer.addStyle({ resi: [focusResi] }, { stick: { color: col, radius: 0.48 }, sphere: { color: col, radius: 0.55, opacity: 0.75 } });
@@ -340,6 +359,24 @@
         viewer.render();
       });
     }
+
+    document.getElementById("mainStyleBtn").addEventListener("click", function () {
+      mainStyleMode = mainStyleMode === "spectrum" ? "bfactor" : "spectrum";
+      this.textContent = mainStyleMode === "bfactor" ? "Mode: B-Factor" : "Mode: Spectrum";
+      this.classList.toggle("active", mainStyleMode === "bfactor");
+      render3D(currentPdb, currentTriad, currentPdb === "6EQE" ? selectedMut.pos : null, selectedMut.isCat);
+    });
+
+    document.getElementById("mainSurfBtn").addEventListener("click", function () {
+      mainShowSurface = !mainShowSurface;
+      this.classList.toggle("active", mainShowSurface);
+      render3D(currentPdb, currentTriad, currentPdb === "6EQE" ? selectedMut.pos : null, selectedMut.isCat);
+    });
+
+    document.getElementById("resetMainCamBtn").addEventListener("click", function () {
+      viewer.zoomTo();
+      viewer.render();
+    });
 
     document.getElementById("spinMainBtn").addEventListener("click", function () {
       mainSpinning = !mainSpinning;
@@ -356,6 +393,7 @@
     let dualSpinning = true;
     let showSurface = false;
     let activeDesignIdx = 1;
+    let dualFocusResi = null;
     const pocketResidues = [87,88,89,90,91,92,93,117,118,119,120,121,130,131,132,158,159,161,162,163,164,179,180,185,186,187,204,205,207,208,209,210,211,212,233,234,235,236,238,239,240,241,242,243,244,245,246,247,260,261,278,279,280];
 
     const designMetrics = {
@@ -369,10 +407,14 @@
       $3Dmol.download("pdb:6EQE", viewerNative, { multimodel: true, frames: true }, function () {
         viewerNative.setStyle({}, { cartoon: { color: "#94a3b8", opacity: 0.85 } });
         viewerNative.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.45, opacity: 0.85 } });
+        if (dualFocusResi !== null) {
+          viewerNative.addStyle({ resi: [dualFocusResi] }, { stick: { color: "#f59e0b", radius: 0.5 }, sphere: { color: "#f59e0b", radius: 0.65, opacity: 0.85 } });
+        }
         if (showSurface) {
           viewerNative.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.38, color: "#94a3b8" }, { resi: pocketResidues });
         }
-        viewerNative.zoomTo();
+        if (dualFocusResi !== null) viewerNative.zoomTo({ resi: [160, 206, 237, dualFocusResi] }, 550);
+        else viewerNative.zoomTo();
         viewerNative.spin(dualSpinning ? "y" : false, 0.65);
         viewerNative.render();
       });
@@ -395,15 +437,46 @@
         viewerDesign.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.82 } });
         viewerDesign.addStyle({ resi: pocketResidues }, { stick: { color: m.color, radius: 0.25 } });
         viewerDesign.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.42 }, sphere: { color: "#ef4444", radius: 0.5, opacity: 0.9 } });
+        if (dualFocusResi !== null) {
+          viewerDesign.addStyle({ resi: [dualFocusResi] }, { stick: { color: "#f59e0b", radius: 0.5 }, sphere: { color: "#f59e0b", radius: 0.65, opacity: 0.85 } });
+        }
         if (showSurface) {
           viewerDesign.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.42, color: m.color }, { resi: pocketResidues });
         }
-        viewerDesign.zoomTo();
+        if (dualFocusResi !== null) viewerDesign.zoomTo({ resi: [160, 206, 237, dualFocusResi] }, 550);
+        else viewerDesign.zoomTo();
         viewerDesign.spin(dualSpinning ? "y" : false, 0.65);
         viewerDesign.render();
       });
     }
     renderDesignFold(1);
+
+    // Populate interactive 53-site pocket + triad residue strip
+    const stripBox = document.getElementById("pocket-strip");
+    const stripSites = [160, 206, 237, ...pocketResidues];
+    stripSites.forEach(pos => {
+      const b = document.createElement("button");
+      const isTriad = pos === 160 || pos === 206 || pos === 237;
+      b.textContent = isTriad ? `T:${pos}` : `${pos}`;
+      b.style.padding = "0.2rem 0.45rem";
+      b.style.fontSize = "0.72rem";
+      if (isTriad) b.classList.add("knockout");
+      b.addEventListener("click", () => {
+        dualFocusResi = pos;
+        document.querySelectorAll("#pocket-strip button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderNativeFold();
+        renderDesignFold(activeDesignIdx);
+      });
+      stripBox.appendChild(b);
+    });
+
+    document.getElementById("resetDualCamBtn").addEventListener("click", () => {
+      dualFocusResi = null;
+      document.querySelectorAll("#pocket-strip button").forEach(x => x.classList.remove("active"));
+      renderNativeFold();
+      renderDesignFold(activeDesignIdx);
+    });
 
     document.getElementById("surfaceDualBtn").addEventListener("click", function () {
       showSurface = !showSurface;
@@ -632,19 +705,25 @@
       document.getElementById("rcPriceVal").textContent = rcPrice[i].toFixed(4);
     });
 
-    // Large-Scale HF Streaming Chart (petadex + ProteinGym)
+    // Large-Scale HF Streaming Chart (petadex + ProteinGym + EnzEngDB)
     const scaleDatasets = {
       petadex: {
-        labels: ["Sequence Only (ESM-2 650M)", "Substrate Only (SMILES)", "Fused (Seq + Substrate)"],
-        data: [0.3209, 0.3100, 0.3677],
-        colors: ["#64748b", "#f59e0b", "#10b981"],
-        caption: "5-fold Enzyme-GroupKFold Spearman \u03C1 on log10(kcat/Km) across 434 petadex rows (208 unseen enzymes): Fused reaches 0.3677 [0.275, 0.459]."
+        labels: ["Seq Only (ESM-2 650M)", "Ridge (ESM-2 + SMILES)", "Ridge (ESM-2 + Morgan)", "Cross-Modal MLP (PyTorch)"],
+        data: [0.3209, 0.3677, 0.4148, 0.5776],
+        colors: ["#64748b", "#f59e0b", "#38bdf8", "#10b981"],
+        caption: "5-fold Enzyme-GroupKFold Spearman \u03C1 on log10(kcat/Km) across 434 petadex rows (208 unseen enzymes): Cross-Modal MLP reaches 0.5776 [0.498, 0.647]."
       },
       proteingym: {
         labels: ["fold2_len771", "fold3_len771", "fold4_len771", "fold2_len287", "fold3_len287", "fold4_len287"],
         data: [0.4201, 0.5025, 0.4205, -0.1340, -0.2200, -0.3339],
         colors: ["#38bdf8", "#10b981", "#38bdf8", "#f59e0b", "#ef4444", "#ef4444"],
         caption: "ESM-2 650M Masked Marginal PLL Spearman \u03C1 across 900 streamed ProteinGym DMS variants (6 assays \u00D7 150 variants)."
+      },
+      enzengdb: {
+        labels: ["IsPETase (Natural/Single)", "EnzEngDB V6 (New-to-Nature, n=36)"],
+        data: [0.8076, -0.1759],
+        colors: ["#10b981", "#ef4444"],
+        caption: "ESM-2 650M PLL succeeds on natural IsPETase variants (\u03C1 = 0.8076) but fails on non-natural directed-evolution substrates in EnzEngDB V6 (\u03C1 = -0.1759 [-0.440, +0.144])."
       }
     };
     const scaleChart = new Chart(document.getElementById("scaleChart"), {
