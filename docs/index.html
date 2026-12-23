@@ -27,7 +27,62 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
+      overflow-x: hidden;
       transition: background 0.2s ease, color 0.2s ease;
+    }
+    html { scroll-behavior: smooth; }
+    .toc-rail {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 11, 22, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    body.light-theme .toc-rail { background: rgba(241, 245, 249, 0.94); }
+    .toc-rail a {
+      text-decoration: none;
+      font-size: 0.76rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .toc-rail a:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+      padding: 0.3rem 0.5rem;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .ctrl-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-right: 0.15rem; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .diff-table tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    .diff-table tbody tr:hover { background: rgba(56, 189, 248, 0.08); }
+    .cite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.75rem;
+      max-width: 1220px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .cite-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.78rem;
     }
     body.light-theme {
       --bg: #f1f5f9;
@@ -61,12 +116,14 @@
       color: var(--accent);
     }
     main { max-width: 1220px; margin: 0 auto; padding: 1.5rem; display: grid; gap: 1.5rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.25rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.25rem;
+      min-width: 0;
+      overflow: hidden;
     }
     .card h2 { margin-top: 0; font-size: 1.15rem; color: #fff; }
     .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 0.85rem; }
@@ -158,6 +215,19 @@
     </div>
   </header>
 
+  <nav class="toc-rail" aria-label="Module Navigation">
+    <a href="#sec1">1. 3D Pocket</a>
+    <a href="#sec2">2. Optimization</a>
+    <a href="#sec3">3. Dual Fold</a>
+    <a href="#sec4">4&ndash;5. Benchmarks</a>
+    <a href="#sec6">6. Risk&ndash;Coverage</a>
+    <a href="#sec7">7. Kinetics &amp; Splits</a>
+    <a href="#sec8">8. 434-Row Scatter</a>
+    <a href="#sec9">9. 3D Docking</a>
+    <a href="#sec10">10. Pareto</a>
+    <a href="#sec11">11. Mutant Triage</a>
+  </nav>
+
   <main>
     <!-- KPI Highlights -->
     <section class="kpi-row">
@@ -170,16 +240,25 @@
 
     <!-- Interactive 3D Mutation & Catalytic Pocket Simulator -->
     <section class="grid-2">
-      <div class="card">
+      <div class="card" id="sec1">
         <h2>1. Interactive 3D Catalytic Pocket &amp; Mutation Simulator (<em>Is</em>PETase 6EQE)</h2>
         <div class="controls" id="pdb-buttons">
-          <button class="active" data-pdb="6EQE" data-triad="160,206,237" data-info="IsPETase (6EQE) — Catalytic triad Ser160-Asp206-His237 shown in red sticks. Click any mutation below to inspect it in 3D.">IsPETase (6EQE)</button>
-          <button data-pdb="4EB0" data-triad="165,210,242" data-info="LCC (4EB0) — Leaf-branch compost cutinase with catalytic triad Ser165-Asp210-His242.">LCC (4EB0)</button>
-          <button data-pdb="4CG1" data-triad="130,176,208" data-info="TfCut2 (4CG1) — Thermobifida fusca cutinase with Ser-Asp-His triad.">TfCut2 (4CG1)</button>
-          <button id="mainStyleBtn">Mode: Spectrum</button>
-          <button id="mainSurfBtn">Pocket Surface</button>
-          <button id="resetMainCamBtn">Reset Cam</button>
-          <button id="spinMainBtn" class="active" style="margin-left:auto;">Pause 3D Spin</button>
+          <div class="ctrl-group">
+            <span class="ctrl-lbl">Structure:</span>
+            <button class="active" data-pdb="6EQE" data-triad="160,206,237">IsPETase (6EQE)</button>
+            <button data-pdb="4EB0" data-triad="165,210,242">LCC (4EB0)</button>
+            <button data-pdb="4CG1" data-triad="130,176,208">TfCut2 (4CG1)</button>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-lbl">View:</span>
+            <button id="mainStyleBtn">Mode: Spectrum</button>
+            <button id="mainSurfBtn">Pocket Surface</button>
+          </div>
+          <div class="ctrl-group">
+            <span class="ctrl-lbl">Cam:</span>
+            <button id="resetMainCamBtn">Reset</button>
+            <button id="spinMainBtn" class="active">Pause Spin</button>
+          </div>
         </div>
         <div class="controls" id="mut-buttons"></div>
         <div id="mol-viewer"></div>
@@ -194,25 +273,31 @@
       </div>
 
       <!-- Module E Iterative Optimization Simulator -->
-      <div class="card">
+      <div class="card" id="sec2">
         <h2>2. Live Module E: Catalytic-Gated Iterative Optimization Loop</h2>
         <div class="controls">
           <button id="gateToggle" class="active">Catalytic-Site Gate: ON</button>
-          <button id="feedbackBtn">Simulate Round 1 &rarr; Round 2 Feedback</button>
-          <button id="exportCsvBtn">Export Ranked CSV</button>
+          <button id="feedbackBtn">Simulate R1 &rarr; R2</button>
+          <select id="optFilter" style="background:#17213d; color:var(--text); border:1px solid var(--border); padding:0.35rem 0.6rem; border-radius:8px; font-size:0.8rem;">
+            <option value="all">Filter: All (10)</option>
+            <option value="safe">Safe Only (7)</option>
+            <option value="blocked">Triad Only (3)</option>
+          </select>
+          <button id="exportCsvBtn">Export CSV</button>
           <button id="resetOptBtn">Reset</button>
         </div>
         <div class="slider-box">
           <label for="pocketSlider"><strong>Pocket Proximity Weight (&le; 12 &Aring;): <span id="pocketVal">1.15&times;</span></strong></label>
           <input type="range" id="pocketSlider" min="1.00" max="1.35" step="0.05" value="1.15" />
-          <div style="font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">
-            Live Spearman &rho; vs. experimental labels: <strong id="liveRho" style="color:var(--green);">0.8076</strong>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; font-size:0.78rem; color:var(--muted); margin-top:0.25rem;">
+            <span>Spearman &rho;: <strong id="liveRho" style="color:var(--green);">0.8076</strong></span>
+            <span><code>Score = PLL &times; (pLDDT/100) &times; w_pocket</code></span>
           </div>
         </div>
-        <div style="max-height:310px; overflow:auto; margin-top:0.8rem;">
+        <div class="table-wrap" style="max-height:310px; overflow-y:auto; margin-top:0.8rem;">
           <table class="diff-table">
             <thead>
-              <tr><th>Rank</th><th>Variant</th><th>Dist</th><th>Score</th><th>Source / Status</th></tr>
+              <tr><th>Rank</th><th>Variant (Click to Sync 3D)</th><th>Dist</th><th>Score</th><th>Source / Status</th></tr>
             </thead>
             <tbody id="optTableBody"></tbody>
           </table>
@@ -221,7 +306,7 @@
     </section>
 
     <!-- Side-by-Side 3D Fold Comparison: Native vs ProteinMPNN + ESMFold Design -->
-    <section class="card">
+    <section class="card" id="sec3">
       <h2>3. Side-by-Side 3D Fold Comparison: Native <em>Is</em>PETase vs. ProteinMPNN + ESMFold Design</h2>
       <div class="controls">
         <button class="active" data-design="1" id="desBtn1">Design #1 (NLL 0.7232)</button>
@@ -232,11 +317,19 @@
         <button id="resetDualCamBtn">Reset Dual Cam</button>
         <button id="spinDualBtn" class="active" style="margin-left:auto;">Pause Dual Spin</button>
       </div>
-      <div style="margin-bottom:0.85rem;">
-        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:0.35rem;">
-          <strong>Click any Catalytic Triad (red) or Redesigned Pocket Residue (53 sites, 4&ndash;12 &Aring;) to sync-zoom both 3D folds:</strong>
+      <div class="controls" style="justify-content:space-between;">
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">Triad Quick-Jump:</span>
+          <button class="knockout" data-dualpos="160">T:160 (Ser)</button>
+          <button class="knockout" data-dualpos="206">T:206 (Asp)</button>
+          <button class="knockout" data-dualpos="237">T:237 (His)</button>
         </div>
-        <div class="controls" id="pocket-strip" style="gap:0.28rem; margin-bottom:0;"></div>
+        <div class="ctrl-group">
+          <span class="ctrl-lbl">53-Site Pocket:</span>
+          <select id="pocketSelect" style="background:#17213d; color:var(--text); border:1px solid var(--border); padding:0.32rem 0.6rem; border-radius:8px; font-size:0.8rem;">
+            <option value="">Select Pocket Residue (4&ndash;12 &Aring;)...</option>
+          </select>
+        </div>
       </div>
       <div class="grid-2">
         <div>
@@ -266,7 +359,7 @@
     </section>
 
     <!-- Charts Row -->
-    <section class="grid-2">
+    <section class="grid-2" id="sec4">
       <div class="card">
         <h2>4. ProteinMPNN Active-Site-Preserving Design &amp; Cross-Family AUROC</h2>
         <canvas id="mpnnChart" height="210"></canvas>
@@ -292,7 +385,7 @@
 
     <!-- Selective Abstention & Scale-Up Benchmark -->
     <section class="grid-2">
-      <div class="card">
+      <div class="card" id="sec6">
         <h2>6. Selective Abstention Risk-Coverage Explorer (Gap C4)</h2>
         <canvas id="rcChart" height="170"></canvas>
         <div class="slider-box">
@@ -305,7 +398,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="sec7">
         <h2>7. Large-Scale HF Streaming: <em>petadex</em> Kinetics, ProteinGym DMS &amp; EnzEngDB</h2>
         <div class="controls" id="scale-buttons">
           <button class="active" data-scale="petadex">petadex Kinetics (n=434, 208 Enzymes)</button>
@@ -321,7 +414,7 @@
     </section>
 
     <!-- Interactive Cross-Modal Kinetics Scatter Explorer (434 OOF Predictions) -->
-    <section class="card">
+    <section class="card" id="sec8">
       <h2>8. Interactive Cross-Modal Kinetics Scatter Explorer: Predicted vs. Experimental log<sub>10</sub>(<em>k</em><sub>cat</sub>/<em>K</em><sub>m</sub>)</h2>
       <div class="controls" style="justify-content:space-between;">
         <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
@@ -347,7 +440,7 @@
 
     <!-- 9. 3D PET-Analog (HEMT) Substrate Docking & Steric Clash Simulator (PDB 5XH3) -->
     <section class="grid-2">
-      <div class="card">
+      <div class="card" id="sec9">
         <h2>9. 3D PET-Analog (HEMT) Pocket Docking Simulator (PDB <code>5XH3</code>)</h2>
         <div class="controls">
           <button class="active" id="dockPoseBtn">Crystal Bound Pose (HEMT)</button>
@@ -366,7 +459,7 @@
       </div>
 
       <!-- 10. Directed Evolution Pareto Frontier Simulator -->
-      <div class="card">
+      <div class="card" id="sec10">
         <h2>10. Directed Evolution Pareto Simulator (Activity vs. Stability)</h2>
         <div class="controls">
           <button class="active" id="evoGateBtn">Triad Gate: ON</button>
@@ -382,20 +475,23 @@
     </section>
 
     <!-- 11. Instant Mutant Triage & Abstention Scanner -->
-    <section class="card">
+    <section class="card" id="sec11">
       <h2>11. Instant Mutant Triage &amp; Abstention Scanner (<em>Is</em>PETase 1&ndash;290)</h2>
+      <div id="triageBanner" style="padding:0.65rem 0.9rem; border-radius:8px; margin-bottom:0.85rem; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.45); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div><strong id="trDec" style="color:var(--green);">PASS &mdash; Verified Pocket Candidate</strong> <span id="trHint" style="font-size:0.8rem; color:var(--muted); margin-left:0.5rem;">Valid range: 1&ndash;290 (e.g. S238F, S160A, A140V)</span></div>
+        <button id="triageInspect3dBtn" class="active">Inspect in 3D Pocket &uarr;</button>
+      </div>
       <div class="controls">
-        <label for="triageInput" style="font-size:0.85rem; color:var(--muted);">Enter Mutation or Position (e.g. <code>S238F</code>, <code>S160A</code>, <code>W159H</code>, <code>A140V</code>):</label>
-        <input id="triageInput" type="text" value="S238F" style="background:#17213d; color:var(--text); border:1px solid var(--border); padding:0.4rem 0.7rem; border-radius:8px; width:130px; font-size:0.85rem;" />
+        <label for="triageInput" style="font-size:0.85rem; color:var(--muted);">Mutation:</label>
+        <input id="triageInput" type="text" value="S238F" style="background:#17213d; color:var(--text); border:1px solid var(--border); padding:0.4rem 0.7rem; border-radius:8px; width:120px; font-size:0.85rem;" />
         <button class="active" id="triageRunBtn">Scan Variant</button>
         <button class="triage-quick" data-mut="S238F">S238F</button>
         <button class="triage-quick" data-mut="R280A">R280A</button>
-        <button class="triage-quick" data-mut="S160A">S160A</button>
+        <button class="triage-quick" data-mut="S160A">&#128274; S160A</button>
         <button class="triage-quick" data-mut="A140V">A140V (OOD)</button>
       </div>
       <div class="inspector" id="triageCard">
         <div><span>Query Variant</span><strong id="trMut">S238F</strong></div>
-        <div><span>Decision</span><strong id="trDec" style="color:var(--green);">PASS (Pocket Candidate)</strong></div>
         <div><span>Catalytic Triad / GxSxG</span><strong id="trCat">Safe (3.88 &Aring;)</strong></div>
         <div><span>53-Site MPNN Pocket</span><strong id="trPocket">Yes (Designable)</strong></div>
         <div><span>AlphaFold pLDDT</span><strong id="trPlddt">98.69</strong></div>
@@ -405,11 +501,13 @@
   </main>
 
   <footer>
-    Verified experimental registries in <a href="https://github.com/atleekumaar/enzyMl">atleekumaar/enzyMl</a> &middot;
-    Upstream: <a href="https://github.com/dsaeedeh/EC-Bench">dsaeedeh/EC-Bench</a> (MIT),
-    <a href="https://github.com/WRiegs/Squidly">WRiegs/Squidly</a>,
-    <a href="https://github.com/dauparas/ProteinMPNN">dauparas/ProteinMPNN</a>,
-    <a href="https://github.com/fhalab/EnzymeEngineeringDB">EnzEngDB V6</a>.
+    <div class="cite-grid">
+      <div class="cite-card"><strong>Core Framework</strong><br/><a href="https://github.com/atleekumaar/enzyMl">atleekumaar/enzyMl</a><br/>AITHYRA-Aligned Pipeline</div>
+      <div class="cite-card"><strong>EC Benchmark</strong><br/><a href="https://github.com/dsaeedeh/EC-Bench">dsaeedeh/EC-Bench</a><br/>Davoudi et al., 2026 (MIT)</div>
+      <div class="cite-card"><strong>Catalytic Residues</strong><br/><a href="https://github.com/WRiegs/Squidly">WRiegs/Squidly</a><br/>ESM-2 3B Active-Site Pred.</div>
+      <div class="cite-card"><strong>Sequence Design</strong><br/><a href="https://github.com/dauparas/ProteinMPNN">dauparas/ProteinMPNN</a><br/>Pocket-Conditioned Design</div>
+      <div class="cite-card"><strong>Evolution Data</strong><br/><a href="https://github.com/fhalab/EnzymeEngineeringDB">EnzEngDB V6</a><br/>&amp; petadex / ProteinGym</div>
+    </div>
   </footer>
 
   <script>
@@ -573,29 +671,36 @@
     }
     renderDesignFold(1);
 
-    // Populate interactive 53-site pocket + triad residue strip
-    const stripBox = document.getElementById("pocket-strip");
-    const stripSites = [160, 206, 237, ...pocketResidues];
-    stripSites.forEach(pos => {
-      const b = document.createElement("button");
-      const isTriad = pos === 160 || pos === 206 || pos === 237;
-      b.textContent = isTriad ? `T:${pos}` : `${pos}`;
-      b.style.padding = "0.2rem 0.45rem";
-      b.style.fontSize = "0.72rem";
-      if (isTriad) b.classList.add("knockout");
+    // Populate compact 53-site pocket dropdown + triad quick-jump buttons
+    const pocketSel = document.getElementById("pocketSelect");
+    pocketResidues.forEach(pos => {
+      const opt = document.createElement("option");
+      opt.value = String(pos);
+      opt.textContent = `Residue ${pos} (MPNN Redesigned Pocket)`;
+      pocketSel.appendChild(opt);
+    });
+    pocketSel.addEventListener("change", () => {
+      if (!pocketSel.value) return;
+      dualFocusResi = Number(pocketSel.value);
+      document.querySelectorAll("[data-dualpos]").forEach(x => x.classList.remove("active"));
+      renderNativeFold();
+      renderDesignFold(activeDesignIdx);
+    });
+    document.querySelectorAll("[data-dualpos]").forEach(b => {
       b.addEventListener("click", () => {
-        dualFocusResi = pos;
-        document.querySelectorAll("#pocket-strip button").forEach(x => x.classList.remove("active"));
+        dualFocusResi = Number(b.dataset.dualpos);
+        pocketSel.value = "";
+        document.querySelectorAll("[data-dualpos]").forEach(x => x.classList.remove("active"));
         b.classList.add("active");
         renderNativeFold();
         renderDesignFold(activeDesignIdx);
       });
-      stripBox.appendChild(b);
     });
 
     document.getElementById("resetDualCamBtn").addEventListener("click", () => {
       dualFocusResi = null;
-      document.querySelectorAll("#pocket-strip button").forEach(x => x.classList.remove("active"));
+      pocketSel.value = "";
+      document.querySelectorAll("[data-dualpos]").forEach(x => x.classList.remove("active"));
       renderNativeFold();
       renderDesignFold(activeDesignIdx);
     });
@@ -633,20 +738,29 @@
       this.classList.toggle("active", dualSpinning);
     });
 
-    // Mutation selector buttons
+    // Mutation selector buttons with status dots & tooltips
     const mutBox = document.getElementById("mut-buttons");
+    function selectVariantGlobally(v, scrollTo3D = false) {
+      selectedMut = v;
+      document.querySelectorAll("#mut-buttons button").forEach(x => {
+        x.classList.toggle("active", x.dataset.mut === v.mut);
+      });
+      updateInspector(v);
+      if (currentPdb === "6EQE") render3D("6EQE", currentTriad, v.pos, v.isCat);
+      if (typeof runTriage === "function") {
+        document.getElementById("triageInput").value = v.mut;
+        runTriage(v.mut);
+      }
+      if (scrollTo3D) document.getElementById("sec1").scrollIntoView({ behavior: "smooth" });
+    }
     variants.forEach(v => {
       const b = document.createElement("button");
-      b.textContent = v.mut;
+      b.dataset.mut = v.mut;
+      b.innerHTML = (v.isCat ? "&#128274; " : "<span style='color:var(--green);'>&#9679;</span> ") + v.mut;
+      b.title = v.isCat ? `${v.mut}: Triad knockout — blocked when Gate ON` : `${v.mut}: ${v.tag} (${v.dist.toFixed(2)} Å)`;
       if (v.isCat) b.classList.add("knockout");
       if (v.mut === selectedMut.mut) b.classList.add("active");
-      b.addEventListener("click", () => {
-        selectedMut = v;
-        document.querySelectorAll("#mut-buttons button").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-        updateInspector(v);
-        if (currentPdb === "6EQE") render3D("6EQE", currentTriad, v.pos, v.isCat);
-      });
+      b.addEventListener("click", () => selectVariantGlobally(v, false));
       mutBox.appendChild(b);
     });
 
@@ -703,8 +817,10 @@
     }
 
     function renderOptimizationTable() {
-      const scored = variants.map(v => ({ ...v, score: computeScore(v) }))
+      const filterVal = document.getElementById("optFilter") ? document.getElementById("optFilter").value : "all";
+      const scoredAll = variants.map(v => ({ ...v, score: computeScore(v) }))
         .sort((a, b) => b.score - a.score);
+      const scored = scoredAll.filter(v => filterVal === "all" ? true : (filterVal === "safe" ? !v.isCat : v.isCat));
       const tbody = document.getElementById("optTableBody");
       tbody.innerHTML = "";
       const expVerified = new Set(["R280A", "S238F", "D186H", "W159H"]);
@@ -716,12 +832,14 @@
               ? '<span class="pill pill-exp">Experimental + Comp (R2)</span>'
               : '<span class="pill pill-pos">Computational (R1)</span>');
         tr.innerHTML = `<td>#${idx + 1}</td><td><strong>${v.mut}</strong></td><td>${v.dist.toFixed(1)} &Aring;</td><td><code>${v.score.toFixed(3)}</code></td><td>${badge}</td>`;
+        tr.addEventListener("click", () => selectVariantGlobally(v, false));
         tbody.appendChild(tr);
       });
       const rho = spearmanRankCorr(variants.map(v => v.label), variants.map(v => computeScore(v)));
       document.getElementById("liveRho").textContent = rho.toFixed(4);
       updateInspector(selectedMut);
     }
+    document.getElementById("optFilter").addEventListener("change", renderOptimizationTable);
 
     document.getElementById("gateToggle").addEventListener("click", function () {
       gateOn = !gateOn;
@@ -1127,6 +1245,20 @@
       }
     }
     document.getElementById("triageRunBtn").addEventListener("click", () => runTriage(document.getElementById("triageInput").value));
+    document.getElementById("triageInspect3dBtn").addEventListener("click", () => {
+      const q = document.getElementById("triageInput").value.trim().toUpperCase();
+      const known = variants.find(v => v.mut === q);
+      if (known) {
+        selectVariantGlobally(known, true);
+      } else {
+        const m = q.match(/(\d+)/);
+        const pos = m ? parseInt(m[1], 10) : null;
+        if (pos && pos >= 1 && pos <= 290) {
+          render3D("6EQE", [160, 206, 237], pos, pos === 160 || pos === 206 || pos === 237);
+          document.getElementById("sec1").scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
     document.querySelectorAll(".triage-quick").forEach(b => {
       b.addEventListener("click", () => {
         document.getElementById("triageInput").value = b.dataset.mut;
