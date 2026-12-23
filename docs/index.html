@@ -950,20 +950,19 @@
     function renderDockViewer() {
       viewerDock.clear();
       $3Dmol.download("pdb:5XH3", viewerDock, { multimodel: true, frames: true }, function () {
-        viewerDock.setStyle({}, { cartoon: { color: "#64748b", opacity: 0.78 } });
-        viewerDock.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.36 } });
+        viewerDock.setStyle({}, { cartoon: { color: "#cbd5e1", opacity: 0.72 } });
+        viewerDock.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.42, opacity: 0.85 } });
         // Co-crystallized PET analog HEMT / ligand (hetflag true, excluding HOH)
-        const ligSel = { hetflag: true, resn: ["HOH"], invert: false };
         viewerDock.setStyle({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } }, {
           stick: { colorscheme: "greenCarbon", radius: 0.42 },
-          sphere: { color: "#10b981", radius: 0.45, opacity: 0.55 }
+          sphere: { color: "#10b981", radius: 0.45, opacity: 0.65 }
         });
         if (dockOffset !== 0.0) {
           const atoms = viewerDock.selectedAtoms({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } });
           atoms.forEach(a => { a.x += dockOffset * 0.6; a.y += dockOffset * 0.5; a.z += dockOffset * 0.6; });
         }
         if (dockShowSurf) {
-          viewerDock.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.35, color: "#38bdf8" }, { resi: pocketResidues });
+          viewerDock.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.58, color: "cyan" }, { resi: pocketResidues });
         }
         viewerDock.zoomTo({ resi: [160, 206, 237] }, 500);
         viewerDock.spin(dockSpinning ? "y" : false, 0.55);
