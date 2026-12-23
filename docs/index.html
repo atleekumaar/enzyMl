@@ -351,6 +351,15 @@
         if (focusResi !== null && pdbId === "6EQE") {
           const col = isKnockout ? "#ef4444" : "#38bdf8";
           viewer.addStyle({ resi: [focusResi] }, { stick: { color: col, radius: 0.48 }, sphere: { color: col, radius: 0.55, opacity: 0.75 } });
+          if (!isKnockout) {
+            const mutAtoms = viewer.selectedAtoms({ resi: [focusResi], atom: "CA" });
+            const serAtoms = viewer.selectedAtoms({ resi: [160], atom: "CA" });
+            if (mutAtoms.length && serAtoms.length) {
+              const a = mutAtoms[0], b = serAtoms[0];
+              viewer.addLine({ start: { x: a.x, y: a.y, z: a.z }, end: { x: b.x, y: b.y, z: b.z }, dashed: true, color: "#f59e0b", radius: 0.12 });
+              viewer.addLabel(`${selectedMut.mut} (${selectedMut.dist.toFixed(1)} \u00C5)`, { position: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 }, backgroundColor: "#0c1222", fontColor: "#f59e0b", fontSize: 11, backgroundOpacity: 0.8 });
+            }
+          }
           viewer.zoomTo({ resi: triadList.concat([focusResi]) }, 600);
         } else {
           viewer.zoomTo();
@@ -678,17 +687,17 @@
       });
     });
 
-    // Risk-Coverage Chart
+    // Risk-Coverage Chart with active slider point highlight
     const rcCov = ["100%", "80%", "60%", "40%", "20%"];
     const rcTest = [0.7650, 0.7888, 0.8505, 0.8663, 0.9468];
     const rcPrice = [0.7114, 0.7899, 0.8202, 0.8500, 0.8667];
-    new Chart(document.getElementById("rcChart"), {
+    const rcChart = new Chart(document.getElementById("rcChart"), {
       type: "line",
       data: {
         labels: rcCov,
         datasets: [
-          { label: "test_ec (n=468)", data: rcTest, borderColor: "#38bdf8", backgroundColor: "#38bdf8", tension: 0.2 },
-          { label: "price-149 (n=149)", data: rcPrice, borderColor: "#f59e0b", backgroundColor: "#f59e0b", tension: 0.2 }
+          { label: "test_ec (n=468)", data: rcTest, borderColor: "#38bdf8", backgroundColor: "#38bdf8", tension: 0.2, pointRadius: [7, 3, 3, 3, 3], pointBackgroundColor: ["#10b981", "#38bdf8", "#38bdf8", "#38bdf8", "#38bdf8"] },
+          { label: "price-149 (n=149)", data: rcPrice, borderColor: "#f59e0b", backgroundColor: "#f59e0b", tension: 0.2, pointRadius: [7, 3, 3, 3, 3], pointBackgroundColor: ["#10b981", "#f59e0b", "#f59e0b", "#f59e0b", "#f59e0b"] }
         ]
       },
       options: {
@@ -703,6 +712,11 @@
       document.getElementById("covLabel").textContent = rcCov[i];
       document.getElementById("rcTestVal").textContent = rcTest[i].toFixed(4);
       document.getElementById("rcPriceVal").textContent = rcPrice[i].toFixed(4);
+      rcChart.data.datasets[0].pointRadius = rcCov.map((_, k) => k === i ? 8 : 3);
+      rcChart.data.datasets[1].pointRadius = rcCov.map((_, k) => k === i ? 8 : 3);
+      rcChart.data.datasets[0].pointBackgroundColor = rcCov.map((_, k) => k === i ? "#10b981" : "#38bdf8");
+      rcChart.data.datasets[1].pointBackgroundColor = rcCov.map((_, k) => k === i ? "#10b981" : "#f59e0b");
+      rcChart.update();
     });
 
     // Large-Scale HF Streaming Chart (petadex + ProteinGym + EnzEngDB)
