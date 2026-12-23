@@ -1,0 +1,13 @@
+{
+  "id": "atulshukla2072/aithyra-proteingym-30assay",
+  "title": "AITHYRA ProteinGym 30Assay",
+  "code_file": "proteingym_30_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

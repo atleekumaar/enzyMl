@@ -1,0 +1,20 @@
+[{"stream_name":"stderr","time":29.401292966,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":32.994780273,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":56.295073663,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:16, 31.00it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 938.86it/s]\n"}
+,{"stream_name":"stderr","time":58.301684716,"data":"Repo card metadata block was not found. Setting CardData to empty.\n"}
+,{"stream_name":"stdout","time":353.858828104,"data":"{\n"}
+,{"stream_name":"stdout","time":353.858870959,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":353.858875013,"data":"  \"runtime_sec\": 326.93,\n"}
+,{"stream_name":"stdout","time":353.858878018,"data":"  \"n_assays\": 30,\n"}
+,{"stream_name":"stdout","time":353.858880868,"data":"  \"total_variants\": 3600,\n"}
+,{"stream_name":"stdout","time":353.858883839,"data":"  \"mean_spearman_rho\": 0.2363,\n"}
+,{"stream_name":"stdout","time":353.858886856,"data":"  \"median_spearman_rho\": 0.1163,\n"}
+,{"stream_name":"stdout","time":353.858889657,"data":"  \"mean_precision_at_10\": 0.4633\n"}
+,{"stream_name":"stdout","time":353.858892512,"data":"}\n"}
+,{"stream_name":"stderr","time":358.835551197,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":358.835580931,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":359.032898497,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":359.032940629,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":359.74690263,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":360.61562082,"data":"[NbConvertApp] Writing 296952 bytes to __results__.html\n"}
+]

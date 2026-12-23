@@ -235,8 +235,8 @@
       <div class="kpi"><div class="val">9 / 9</div><div class="lbl">Squidly 3B Exact Triad Recovery</div></div>
       <div class="kpi"><div class="val">0.96 &ndash; 1.00</div><div class="lbl">PETase Cross-Family AUROC</div></div>
       <div class="kpi"><div class="val">1.43 &rarr; 0.69</div><div class="lbl">ProteinMPNN Pocket NLL (100% Triad Safe)</div></div>
-      <div class="kpi"><div class="val">0.5776</div><div class="lbl">Cross-Modal MLP Kinetics &rho; (208 Enzymes)</div></div>
-      <div class="kpi"><div class="val">900</div><div class="lbl">ProteinGym DMS Variants (&rho; up to 0.503)</div></div>
+      <div class="kpi"><div class="val">0.5965</div><div class="lbl">Cross-Modal MLP vs UniKP (0.5822)</div></div>
+      <div class="kpi"><div class="val">3,600</div><div class="lbl">ProteinGym 30 Assays (Mean &rho; 0.236)</div></div>
     </section>
 
     <!-- Interactive 3D Mutation & Catalytic Pocket Simulator -->
@@ -411,14 +411,15 @@
       <div class="card" id="sec7">
         <h2>7. Large-Scale HF Streaming: <em>petadex</em> Kinetics, ProteinGym DMS &amp; EnzEngDB</h2>
         <div class="controls" id="scale-buttons">
-          <button class="active" data-scale="petadex">petadex Kinetics (n=434, 208 Enzymes)</button>
+          <button class="active" data-scale="sota">SOTA vs. MLP (UniKP-Tree)</button>
+          <button data-scale="petadex">petadex Ablation (n=434)</button>
           <button data-scale="id_splits">30%/50%/70% Identity Splits</button>
-          <button data-scale="proteingym">ProteinGym DMS (n=900, 6 Assays)</button>
+          <button data-scale="proteingym">ProteinGym 30 Assays (n=3,600)</button>
           <button data-scale="enzengdb">EnzEngDB Evolution (n=36)</button>
         </div>
         <canvas id="scaleChart" height="195"></canvas>
         <p id="scaleCaption" style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
-          5-fold Enzyme-GroupKFold Spearman &rho; on log10(kcat/Km): trainable Cross-Modal MLP (ESM-2 650M + Morgan FP) reaches <code>0.5776 [0.498, 0.647]</code> (vs. <code>0.4148</code> Ridge &amp; <code>0.3209</code> seq-only).
+          Cross-Modal MLP (<code>0.5965</code>) outperforms both UniKP-Style Tree Ensemble (<code>0.5822</code>) and Ridge (<code>0.4578</code>) on Enzyme-GroupKFold, and leads at 70% (<code>0.5012</code>) and 30% (<code>0.2871</code>) identity.
         </p>
       </div>
     </section>
@@ -980,8 +981,14 @@
       rcChart.update();
     });
 
-    // Large-Scale HF Streaming Chart (petadex + Identity Splits + ProteinGym + EnzEngDB)
+    // Large-Scale HF Streaming Chart (SOTA + petadex + Identity Splits + 30-Assay ProteinGym + EnzEngDB)
     const scaleDatasets = {
+      sota: {
+        labels: ["Ridge (Group)", "UniKP-Tree (Group)", "MLP (Group)", "UniKP-Tree (70% ID)", "MLP (70% ID)", "UniKP-Tree (30% ID)", "MLP (30% ID)"],
+        data: [0.4578, 0.5822, 0.5965, 0.4901, 0.5012, 0.2439, 0.2871],
+        colors: ["#64748b", "#f59e0b", "#10b981", "#f59e0b", "#10b981", "#f59e0b", "#10b981"],
+        caption: "Cross-Modal MLP beats UniKP-Style Tree Ensemble (ExtraTrees + HistGradientBoosting) & Ridge across Enzyme-Group (0.5965), 70% ID (0.5012), and 30% ID (0.2871)."
+      },
       petadex: {
         labels: ["Seq Only (ESM-2 650M)", "Ridge (ESM-2 + Morgan)", "Cross-Modal MLP", "Catalytic+PhysChem MLP"],
         data: [0.3209, 0.4148, 0.5776, 0.5772],
@@ -995,10 +1002,10 @@
         caption: "Catalytic-Aware Cross-Modal MLP under strict sequence-identity cluster holdouts: retains \u03C1 = 0.3757 [0.288, 0.460] at 30% identity (vs. 0.2944 Ridge)."
       },
       proteingym: {
-        labels: ["fold2_len771", "fold3_len771", "fold4_len771", "fold2_len287", "fold3_len287", "fold4_len287"],
-        data: [0.4201, 0.5025, 0.4205, -0.1340, -0.2200, -0.3339],
-        colors: ["#38bdf8", "#10b981", "#38bdf8", "#f59e0b", "#ef4444", "#ef4444"],
-        caption: "ESM-2 650M Masked Marginal PLL Spearman \u03C1 across 900 streamed ProteinGym DMS variants (6 assays \u00D7 150 variants)."
+        labels: ["30-Assay Mean", "30-Assay Median", "Mean P@10", "fold4_len771", "fold2_len771", "fold3_len771"],
+        data: [0.2363, 0.1163, 0.4633, 0.4375, 0.4112, 0.3827],
+        colors: ["#38bdf8", "#64748b", "#a78bfa", "#10b981", "#10b981", "#10b981"],
+        caption: "30-Assay ProteinGym DMS Benchmark (3,600 variants streamed from HF Hub): Mean Spearman \u03C1 = 0.2363, Mean Precision@10 = 0.4633 (up to 0.80 on len771)."
       },
       enzengdb: {
         labels: ["IsPETase (Natural/Single)", "EnzEngDB V6 (New-to-Nature, n=36)"],
@@ -1010,8 +1017,8 @@
     const scaleChart = new Chart(document.getElementById("scaleChart"), {
       type: "bar",
       data: {
-        labels: scaleDatasets.petadex.labels,
-        datasets: [{ label: "Spearman \u03C1", data: scaleDatasets.petadex.data, backgroundColor: scaleDatasets.petadex.colors, borderRadius: 6 }]
+        labels: scaleDatasets.sota.labels,
+        datasets: [{ label: "Spearman \u03C1", data: scaleDatasets.sota.data, backgroundColor: scaleDatasets.sota.colors, borderRadius: 6 }]
       },
       options: {
         responsive: true,

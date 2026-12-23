@@ -19,7 +19,8 @@ A reproducible research codebase auditing and reproducing [EC-Bench](https://git
 | **ESMFold Refolding Check** | `facebook/esmfold_v1` on Top 3 MPNN designs | **Triad CA-RMSD `0.095–0.113 Å`**, **Pocket pLDDT `0.97–0.98`** | [ESMFOLD_REFOLD_REPORT.md](reports/ESMFOLD_REFOLD_REPORT.md) |
 | **Substrate-Conditioned Kinetics** | `petadex/petai-labels-kinetics` (`n=434`, 208 enzymes) | GroupKFold `ESM-2 + SMILES` Ridge **`ρ = 0.3677 [0.275, 0.459]`**; **Cross-Modal MLP (`ESM-2 + Morgan`) `ρ = 0.5776 [0.4975, 0.6467]`** | [PART2_TRAINABLE_KINETICS_REPORT.md](reports/PART2_TRAINABLE_KINETICS_REPORT.md) |
 | **Low-Homology Identity Splits** | Catalytic-Window (`GxSxG ±8aa`) + PhysChem MLP | Enzyme-Group **`ρ = 0.5772`**, 70% ID **`0.4043`**, 50% ID **`0.2530`**, **30% ID `0.3757 [0.288, 0.460]`** (vs `0.294` Ridge) | [PART3_CATALYTIC_SPLITS_REPORT.md](reports/PART3_CATALYTIC_SPLITS_REPORT.md) |
-| **Large-Scale DMS Benchmark** | `genbio-ai/ProteinGYM-DMS` (`n=900`, 6 assays) | `ESM-2 650M PLL` up to **`ρ = 0.5025`**, `Precision@10 = 0.80–0.90` | [SCALE_DMS_PETADEX_REPORT.md](reports/SCALE_DMS_PETADEX_REPORT.md) |
+| **SOTA Kinetics Comparison** | `UniKP`-Style Tree Ensemble vs. `CrossModalMLP` | `CrossModalMLP` leads on Group (**`0.5965`** vs `0.5822`), 70% ID (**`0.5012`** vs `0.4901`), & 30% ID (**`0.2871`** vs `0.2439`) | [SOTA_AND_30ASSAY_REPORT.md](reports/SOTA_AND_30ASSAY_REPORT.md) |
+| **30-Assay ProteinGym DMS** | `genbio-ai/ProteinGYM-DMS` (`n=3,600`, 30 assays) | `ESM-2 650M` Mean **`ρ = 0.2363`**, Mean **`Precision@10 = 0.4633`** | [SOTA_AND_30ASSAY_REPORT.md](reports/SOTA_AND_30ASSAY_REPORT.md) |
 
 ---
 

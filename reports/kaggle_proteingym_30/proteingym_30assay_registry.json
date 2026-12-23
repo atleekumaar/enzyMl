@@ -1,0 +1,221 @@
+{
+  "seed": 42,
+  "runtime_sec": 326.93,
+  "n_assays": 30,
+  "total_variants": 3600,
+  "mean_spearman_rho": 0.2363,
+  "median_spearman_rho": 0.1163,
+  "mean_precision_at_10": 0.4633,
+  "assays": [
+    {
+      "assay": "fold4_len745",
+      "n_variants": 120,
+      "seq_len": 745,
+      "spearman_rho": 0.004,
+      "precision_at_10": 0.1
+    },
+    {
+      "assay": "fold2_len737",
+      "n_variants": 120,
+      "seq_len": 737,
+      "spearman_rho": -0.2152,
+      "precision_at_10": 0.0
+    },
+    {
+      "assay": "fold2_len736",
+      "n_variants": 120,
+      "seq_len": 736,
+      "spearman_rho": 0.061,
+      "precision_at_10": 0.4
+    },
+    {
+      "assay": "fold3_len736",
+      "n_variants": 120,
+      "seq_len": 736,
+      "spearman_rho": 0.0394,
+      "precision_at_10": 0.0
+    },
+    {
+      "assay": "fold1_len737",
+      "n_variants": 120,
+      "seq_len": 737,
+      "spearman_rho": 0.0737,
+      "precision_at_10": 0.1
+    },
+    {
+      "assay": "fold0_len736",
+      "n_variants": 120,
+      "seq_len": 736,
+      "spearman_rho": 0.004,
+      "precision_at_10": 0.1
+    },
+    {
+      "assay": "fold3_len771",
+      "n_variants": 120,
+      "seq_len": 771,
+      "spearman_rho": 0.3827,
+      "precision_at_10": 0.8
+    },
+    {
+      "assay": "fold1_len771",
+      "n_variants": 120,
+      "seq_len": 771,
+      "spearman_rho": 0.3739,
+      "precision_at_10": 0.5
+    },
+    {
+      "assay": "fold2_len771",
+      "n_variants": 120,
+      "seq_len": 771,
+      "spearman_rho": 0.4112,
+      "precision_at_10": 0.8
+    },
+    {
+      "assay": "fold4_len771",
+      "n_variants": 120,
+      "seq_len": 771,
+      "spearman_rho": 0.4375,
+      "precision_at_10": 0.7
+    },
+    {
+      "assay": "fold2_len745",
+      "n_variants": 120,
+      "seq_len": 745,
+      "spearman_rho": 0.0011,
+      "precision_at_10": 0.1
+    },
+    {
+      "assay": "fold0_len737",
+      "n_variants": 120,
+      "seq_len": 737,
+      "spearman_rho": 0.0317,
+      "precision_at_10": 0.6
+    },
+    {
+      "assay": "fold0_len771",
+      "n_variants": 120,
+      "seq_len": 771,
+      "spearman_rho": 0.3509,
+      "precision_at_10": 0.7
+    },
+    {
+      "assay": "fold4_len736",
+      "n_variants": 120,
+      "seq_len": 736,
+      "spearman_rho": 0.1549,
+      "precision_at_10": 0.3
+    },
+    {
+      "assay": "fold0_len745",
+      "n_variants": 120,
+      "seq_len": 745,
+      "spearman_rho": -0.1071,
+      "precision_at_10": 0.0
+    },
+    {
+      "assay": "fold4_len737",
+      "n_variants": 120,
+      "seq_len": 737,
+      "spearman_rho": 0.0881,
+      "precision_at_10": 0.0
+    },
+    {
+      "assay": "fold1_len745",
+      "n_variants": 120,
+      "seq_len": 745,
+      "spearman_rho": -0.0436,
+      "precision_at_10": 0.1
+    },
+    {
+      "assay": "fold3_len745",
+      "n_variants": 120,
+      "seq_len": 745,
+      "spearman_rho": 0.0956,
+      "precision_at_10": 0.1
+    },
+    {
+      "assay": "fold1_len736",
+      "n_variants": 120,
+      "seq_len": 736,
+      "spearman_rho": -0.0848,
+      "precision_at_10": 0.0
+    },
+    {
+      "assay": "fold3_len737",
+      "n_variants": 120,
+      "seq_len": 737,
+      "spearman_rho": -0.0538,
+      "precision_at_10": 0.3
+    },
+    {
+      "assay": "fold4_len385",
+      "n_variants": 120,
+      "seq_len": 385,
+      "spearman_rho": 0.035,
+      "precision_at_10": 0.6
+    },
+    {
+      "assay": "fold1_len385",
+      "n_variants": 120,
+      "seq_len": 385,
+      "spearman_rho": 0.137,
+      "precision_at_10": 0.5
+    },
+    {
+      "assay": "fold3_len385",
+      "n_variants": 120,
+      "seq_len": 385,
+      "spearman_rho": 0.3447,
+      "precision_at_10": 0.6
+    },
+    {
+      "assay": "fold1_len384",
+      "n_variants": 120,
+      "seq_len": 384,
+      "spearman_rho": 0.5903,
+      "precision_at_10": 1.0
+    },
+    {
+      "assay": "fold0_len385",
+      "n_variants": 120,
+      "seq_len": 385,
+      "spearman_rho": 0.22,
+      "precision_at_10": 0.7
+    },
+    {
+      "assay": "fold1_len287",
+      "n_variants": 120,
+      "seq_len": 287,
+      "spearman_rho": 0.7023,
+      "precision_at_10": 0.9
+    },
+    {
+      "assay": "fold0_len287",
+      "n_variants": 120,
+      "seq_len": 287,
+      "spearman_rho": 0.6736,
+      "precision_at_10": 1.0
+    },
+    {
+      "assay": "fold3_len287",
+      "n_variants": 120,
+      "seq_len": 287,
+      "spearman_rho": 0.7915,
+      "precision_at_10": 1.0
+    },
+    {
+      "assay": "fold2_len287",
+      "n_variants": 120,
+      "seq_len": 287,
+      "spearman_rho": 0.7808,
+      "precision_at_10": 1.0
+    },
+    {
+      "assay": "fold4_len287",
+      "n_variants": 120,
+      "seq_len": 287,
+      "spearman_rho": 0.8079,
+      "precision_at_10": 0.9
+    }
+  ]
+}
