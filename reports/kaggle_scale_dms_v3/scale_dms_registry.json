@@ -1,0 +1,85 @@
+{
+  "seed": 42,
+  "runtime_sec": 86.9,
+  "proteingym_source": "genbio-ai/ProteinGYM-DMS",
+  "n_proteingym_variants": 900,
+  "mean_spearman_rho": 0.1092,
+  "proteingym_assays": [
+    {
+      "dms_id": "fold2_len287",
+      "n": 150,
+      "rho": -0.134,
+      "ci_95_low": -0.2662,
+      "ci_95_high": 0.0081,
+      "p_at_10": 0.9,
+      "ef_at_10": 1.8
+    },
+    {
+      "dms_id": "fold2_len771",
+      "n": 150,
+      "rho": 0.4201,
+      "ci_95_low": 0.2717,
+      "ci_95_high": 0.5483,
+      "p_at_10": 0.5,
+      "ef_at_10": 1.0
+    },
+    {
+      "dms_id": "fold3_len287",
+      "n": 150,
+      "rho": -0.22,
+      "ci_95_low": -0.3364,
+      "ci_95_high": -0.0925,
+      "p_at_10": 0.4,
+      "ef_at_10": 0.8
+    },
+    {
+      "dms_id": "fold3_len771",
+      "n": 150,
+      "rho": 0.5025,
+      "ci_95_low": 0.3775,
+      "ci_95_high": 0.6238,
+      "p_at_10": 0.8,
+      "ef_at_10": 1.6
+    },
+    {
+      "dms_id": "fold4_len287",
+      "n": 150,
+      "rho": -0.3339,
+      "ci_95_low": -0.4395,
+      "ci_95_high": -0.2206,
+      "p_at_10": 0.3,
+      "ef_at_10": 0.6
+    },
+    {
+      "dms_id": "fold4_len771",
+      "n": 150,
+      "rho": 0.4205,
+      "ci_95_low": 0.2666,
+      "ci_95_high": 0.5442,
+      "p_at_10": 0.6,
+      "ef_at_10": 1.2
+    }
+  ],
+  "petadex_kinetics_eval": {
+    "n_kinetics_rows": 434,
+    "n_unique_enzymes": 208,
+    "n_unique_substrates": 31,
+    "group_kfold_spearman": {
+      "sequence_only": {
+        "rho": 0.3209,
+        "ci_95_low": 0.236,
+        "ci_95_high": 0.4031
+      },
+      "substrate_only": {
+        "rho": 0.31,
+        "ci_95_low": 0.2169,
+        "ci_95_high": 0.4
+      },
+      "seq_plus_substrate": {
+        "rho": 0.3677,
+        "ci_95_low": 0.2747,
+        "ci_95_high": 0.4592
+      }
+    }
+  }
+}
