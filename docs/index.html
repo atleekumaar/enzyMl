@@ -379,15 +379,24 @@
           <button data-split="test_30">test_ec (30%)</button>
           <button data-split="price149_100">price-149 (100%)</button>
           <button data-split="price149_30">price-149 (30%)</button>
+          <button data-split="esm_scale">ESM-2 35M vs 650M</button>
         </div>
-        <canvas id="baselineChart" height="200"></canvas>
+        <canvas id="baselineChart" height="190"></canvas>
+        <p id="ecBenchCaption" style="font-size:0.78rem; color:var(--muted); margin-bottom:0;">
+          Reproduced Level-4 Weighted F1 across homology thresholds (<code>100%</code> vs. <code>30%</code> identity). Click <strong>ESM-2 35M vs 650M</strong> for 80k HF stream scaling.
+        </p>
       </div>
     </section>
 
     <!-- Selective Abstention & Scale-Up Benchmark -->
     <section class="grid-2">
       <div class="card" id="sec6">
-        <h2>6. Selective Abstention Risk-Coverage Explorer (Gap C4)</h2>
+        <h2>6. Selective Abstention &amp; Calibrated Enzyme Gate (Gap C2/C4)</h2>
+        <div class="controls" style="margin-bottom:0.55rem;">
+          <span class="pill pill-pos">Gate AUROC: 0.9829</span>
+          <span class="pill pill-pos">Calibration ECE: -63% (T=0.45)</span>
+          <span class="pill pill-exp">3D PETase Holdout Brier: 0.0878</span>
+        </div>
         <canvas id="rcChart" height="170"></canvas>
         <div class="slider-box">
           <label for="covSlider"><strong>Coverage Threshold: <span id="covLabel">100%</span></strong></label>
@@ -923,7 +932,18 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll("#split-buttons button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        baselineChart.data.datasets[0].data = baselineData[btn.dataset.split];
+        const sp = btn.dataset.split;
+        if (sp === "esm_scale") {
+          baselineChart.data.labels = ["ESM-2 35M Centroid", "ESM-2 650M Centroid (80k HF)"];
+          baselineChart.data.datasets[0].data = [0.0274, 0.2461];
+          baselineChart.data.datasets[0].backgroundColor = ["#64748b", "#10b981"];
+          document.getElementById("ecBenchCaption").textContent = "Scaling ESM-2 centroids on 80k HF stream lifts price-149 Level-4 wF1 from 0.0274 (35M) to 0.2461 [0.1756, 0.3146] (650M).";
+        } else {
+          baselineChart.data.labels = baselineData.labels;
+          baselineChart.data.datasets[0].data = baselineData[sp];
+          baselineChart.data.datasets[0].backgroundColor = "#38bdf8";
+          document.getElementById("ecBenchCaption").textContent = "Reproduced Level-4 Weighted F1 across homology thresholds (100% vs. 30% identity). Click ESM-2 35M vs 650M for 80k HF stream scaling.";
+        }
         baselineChart.update();
       });
     });
