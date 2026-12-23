@@ -1,0 +1,14 @@
+{
+  "id": "atulshukla2072/aithyra-esmfold-refold-mpnn",
+  "title": "AITHYRA ESMFold Refold MPNN",
+  "code_file": "esmfold_refold_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

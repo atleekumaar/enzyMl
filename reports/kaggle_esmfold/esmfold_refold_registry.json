@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "runtime_sec": 190.33,
+  "model": "facebook/esmfold_v1",
+  "reference_pdb": "AF-A0A0K8P6T7-F1",
+  "refold_results": [
+    {
+      "name": "native",
+      "header": ">A0A0K8P6T7, score=1.4309, global_score=1.4717, fixed_chains=[], designed_chains=['A'], model_name=v_48_020, git_hash=8907e6671bfbfc92303b5f79c4b5e6ce47cdef57, seed=42",
+      "catalytic_triad_preserved": true,
+      "global_ca_rmsd_a": 11.45,
+      "triad_ca_rmsd_a": 0.091,
+      "mean_plddt": 0.96,
+      "pocket_plddt": 0.98
+    },
+    {
+      "name": "design_1",
+      "header": ">T=0.1, sample=1, score=0.7232, global_score=1.3362, seq_recovery=0.5094",
+      "catalytic_triad_preserved": true,
+      "global_ca_rmsd_a": 11.361,
+      "triad_ca_rmsd_a": 0.095,
+      "mean_plddt": 0.95,
+      "pocket_plddt": 0.97
+    },
+    {
+      "name": "design_2",
+      "header": ">T=0.1, sample=2, score=0.7186, global_score=1.3323, seq_recovery=0.4528",
+      "catalytic_triad_preserved": true,
+      "global_ca_rmsd_a": 11.32,
+      "triad_ca_rmsd_a": 0.109,
+      "mean_plddt": 0.96,
+      "pocket_plddt": 0.98
+    },
+    {
+      "name": "design_3",
+      "header": ">T=0.1, sample=3, score=0.6913, global_score=1.3505, seq_recovery=0.4528",
+      "catalytic_triad_preserved": true,
+      "global_ca_rmsd_a": 11.308,
+      "triad_ca_rmsd_a": 0.113,
+      "mean_plddt": 0.96,
+      "pocket_plddt": 0.97
+    }
+  ]
+}
