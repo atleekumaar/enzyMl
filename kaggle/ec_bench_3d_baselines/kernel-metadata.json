@@ -1,0 +1,13 @@
+{
+  "id": "atulshukla2072/aithyra-true3d-and-baselines",
+  "title": "AITHYRA True3D and Baselines",
+  "code_file": "run_3d_and_baselines.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

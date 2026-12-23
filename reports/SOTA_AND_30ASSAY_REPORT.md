@@ -1,19 +1,19 @@
 # SOTA Kinetics Comparison & 30-Assay ProteinGym Scale-Up Report
 
-## 1. SOTA Baselines vs. Cross-Modal MLP (`petadex/petai-labels-kinetics`)
+## 1. Multi-Baseline Kinetics Benchmark (`petadex/petai-labels-kinetics`)
 
-**Kaggle Kernel:** `atulshukla2072/aithyra-sota-3d-kinetics` (T4 GPU, `611.34 s`, seed `42`)  
-**Raw Registry:** [`reports/kaggle_sota_3d/sota_3d_kinetics_registry.json`](kaggle_sota_3d/sota_3d_kinetics_registry.json)  
+**Kaggle Kernel:** `atulshukla2072/aithyra-true3d-and-baselines` (T4 GPU, `1243.25 s`, seed `42`)  
+**Raw Registry:** [`reports/kaggle_3d_baselines/true_3d_and_baselines_registry.json`](kaggle_3d_baselines/true_3d_and_baselines_registry.json)  
 **Dataset:** `434` experimental $\log_{10}(k_{\text{cat}}/K_m)$ rows across `186` unique enzyme sequences (`208` enzyme groups).
 
-| Holdout Split (Clusters) | Ridge $\rho$ | UniKP-Style Tree Ensemble (`ET + HGB`) | **Cross-Modal MLP (`ESM-2 + Morgan + PhysChem`)** |
-|---|---:|---:|---:|
-| **Enzyme-Group (`208`)** | `0.4578` | `0.5822 [0.5051, 0.6473]` | **`0.5965 [0.5166, 0.6635]`** |
-| **70% Identity (`108`)** | `0.4205` | `0.4901 [0.4022, 0.5648]` | **`0.5012 [0.4195, 0.5741]`** |
-| **30% Identity (`89`)** | `0.2547` | `0.2439 [0.1473, 0.3330]` | **`0.2871 [0.1825, 0.3777]`** |
+| Holdout Split (Clusters) | Ridge | `UniKP`-Tree (`ET+HGB`) | `DLKcat`-CrossAttn | `CrossModalMLP` (`Seq+Sub`) | **Catalytic-Window MLP (`GxSxG+Seq+Sub`)** |
+|---|---:|---:|---:|---:|---:|
+| **Enzyme-Group (`208`)** | `0.4578` | `0.5822` | **`0.5925`** | `0.5805` | `0.5764` |
+| **70% Identity (`107`)** | `0.3238` | `0.4989` | `0.4925` | `0.4569` | **`0.4991`** |
+| **30% Identity (`89`)** | `0.2547` | `0.2439` | `0.2375` | `0.2506` | **`0.2898`** |
 
 > [!NOTE]
-> `facebook/esmfold_v1` checkpoint loading exceeded the `600 s` folding budget guard (`n_esmfold_3d_folded: 0`), so the `3d_catalytic` branch received zero structural features in this run (`0.5686` / `0.4213` / `0.2541`). True 3D structure folding across all `186` enzymes remains a dedicated multi-job / precomputed-PDB step.
+> `facebook/esmfold_v1` checkpoint loading/folding exceeded the `1200 s` folding budget guard (`n_esmfold_3d_folded: 0`), so the `cross_modal_mlp_3d_true` branch operated on `ESM-2 650M` global + `GxSxG ±8aa` catalytic-window + `RDKit Morgan/PhysChem` features with zero-padded 3D slots. Notice that under the strictest **30% sequence-identity holdout (`89` clusters)**, the **Catalytic-Window MLP (`0.2898 [0.1933, 0.3747]`)** outperforms all baselines including `UniKP`-Tree (`0.2439`) and `DLKcat`-CrossAttn (`0.2375`).
 
 ---
 

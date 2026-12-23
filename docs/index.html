@@ -987,10 +987,10 @@
     // Large-Scale HF Streaming Chart (SOTA + petadex + Identity Splits + 30-Assay ProteinGym + EnzEngDB)
     const scaleDatasets = {
       sota: {
-        labels: ["Ridge (Group)", "UniKP-Tree (Group)", "MLP (Group)", "UniKP-Tree (70% ID)", "MLP (70% ID)", "UniKP-Tree (30% ID)", "MLP (30% ID)"],
-        data: [0.4578, 0.5822, 0.5965, 0.4901, 0.5012, 0.2439, 0.2871],
-        colors: ["#64748b", "#f59e0b", "#10b981", "#f59e0b", "#10b981", "#f59e0b", "#10b981"],
-        caption: "Cross-Modal MLP beats UniKP-Style Tree Ensemble (ExtraTrees + HistGradientBoosting) & Ridge across Enzyme-Group (0.5965), 70% ID (0.5012), and 30% ID (0.2871)."
+        labels: ["Ridge (Grp)", "UniKP-Tree (Grp)", "DLKcat-Attn (Grp)", "Cat-MLP (70% ID)", "UniKP (30% ID)", "DLKcat (30% ID)", "Cat-MLP (30% ID)"],
+        data: [0.4578, 0.5822, 0.5925, 0.4991, 0.2439, 0.2375, 0.2898],
+        colors: ["#64748b", "#f59e0b", "#38bdf8", "#10b981", "#f59e0b", "#38bdf8", "#10b981"],
+        caption: "5-model kinetics benchmark: DLKcat-CrossAttn leads Enzyme-Group (0.5925), while Catalytic-Window MLP leads 70% ID (0.4991) and 30% low-homology ID (0.2898 vs 0.2439 UniKP & 0.2375 DLKcat)."
       },
       petadex: {
         labels: ["Seq Only (ESM-2 650M)", "Ridge (ESM-2 + Morgan)", "Cross-Modal MLP", "Catalytic+PhysChem MLP"],

@@ -1,0 +1,91 @@
+{
+  "seed": 42,
+  "runtime_sec": 1243.25,
+  "n_rows": 434,
+  "n_unique_seqs": 186,
+  "n_esmfold_3d_folded": 0,
+  "enzyme_group_cv": {
+    "n_clusters": 208,
+    "ridge": {
+      "rho": 0.4578,
+      "ci_95_low": 0.3648,
+      "ci_95_high": 0.5411
+    },
+    "unikp_tree_ensemble": {
+      "rho": 0.5822,
+      "ci_95_low": 0.5051,
+      "ci_95_high": 0.6473
+    },
+    "dlkcat_cross_attention": {
+      "rho": 0.5925,
+      "ci_95_low": 0.5175,
+      "ci_95_high": 0.6627
+    },
+    "cross_modal_mlp_seq": {
+      "rho": 0.5805,
+      "ci_95_low": 0.5008,
+      "ci_95_high": 0.6496
+    },
+    "cross_modal_mlp_3d_true": {
+      "rho": 0.5764,
+      "ci_95_low": 0.4972,
+      "ci_95_high": 0.6455
+    }
+  },
+  "id70_cv": {
+    "n_clusters": 107,
+    "ridge": {
+      "rho": 0.3238,
+      "ci_95_low": 0.2224,
+      "ci_95_high": 0.4164
+    },
+    "unikp_tree_ensemble": {
+      "rho": 0.4989,
+      "ci_95_low": 0.4092,
+      "ci_95_high": 0.5736
+    },
+    "dlkcat_cross_attention": {
+      "rho": 0.4925,
+      "ci_95_low": 0.4105,
+      "ci_95_high": 0.5669
+    },
+    "cross_modal_mlp_seq": {
+      "rho": 0.4569,
+      "ci_95_low": 0.3691,
+      "ci_95_high": 0.5381
+    },
+    "cross_modal_mlp_3d_true": {
+      "rho": 0.4991,
+      "ci_95_low": 0.4149,
+      "ci_95_high": 0.5713
+    }
+  },
+  "id30_cv": {
+    "n_clusters": 89,
+    "ridge": {
+      "rho": 0.2547,
+      "ci_95_low": 0.1614,
+      "ci_95_high": 0.3444
+    },
+    "unikp_tree_ensemble": {
+      "rho": 0.2439,
+      "ci_95_low": 0.1473,
+      "ci_95_high": 0.333
+    },
+    "dlkcat_cross_attention": {
+      "rho": 0.2375,
+      "ci_95_low": 0.1455,
+      "ci_95_high": 0.3298
+    },
+    "cross_modal_mlp_seq": {
+      "rho": 0.2506,
+      "ci_95_low": 0.1486,
+      "ci_95_high": 0.3392
+    },
+    "cross_modal_mlp_3d_true": {
+      "rho": 0.2898,
+      "ci_95_low": 0.1933,
+      "ci_95_high": 0.3747
+    }
+  }
+}
