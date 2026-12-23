@@ -326,6 +326,64 @@
       </div>
       <canvas id="kineticsScatter" height="125"></canvas>
     </section>
+
+    <!-- 9. 3D PET-Analog (HEMT) Substrate Docking & Steric Clash Simulator (PDB 5XH3) -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>9. 3D PET-Analog (HEMT) Pocket Docking Simulator (PDB <code>5XH3</code>)</h2>
+        <div class="controls">
+          <button class="active" id="dockPoseBtn">Crystal Bound Pose (HEMT)</button>
+          <button id="dockSurfBtn">Show Pocket Surface</button>
+          <button id="dockSpinBtn" class="active" style="margin-left:auto;">Pause Docking Spin</button>
+        </div>
+        <div id="mol-dock" style="width:100%; height:350px; position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#060913;"></div>
+        <div class="slider-box">
+          <label for="dockOffsetSlider"><strong>Ligand Pocket Offset: <span id="dockOffsetVal">0.0 &Aring;</span></strong></label>
+          <input type="range" id="dockOffsetSlider" min="-1.5" max="3.0" step="0.3" value="0.0" />
+          <div style="display:flex; justify-content:space-between; font-size:0.83rem; margin-top:0.45rem;">
+            <span>Triad-Ester Dist: <strong id="dockDistVal" style="color:var(--green);">3.2 &Aring;</strong></span>
+            <span>Steric Status: <strong id="dockStatusVal" style="color:var(--green);">Optimal Productive Fit</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Directed Evolution Pareto Frontier Simulator -->
+      <div class="card">
+        <h2>10. Directed Evolution Pareto Simulator (Activity vs. Stability)</h2>
+        <div class="controls">
+          <button class="active" id="evoGateBtn">Triad Gate: ON</button>
+          <button id="evoStepBtn">Next Round (+1)</button>
+          <button id="evoResetBtn">Reset R1</button>
+          <span style="margin-left:auto; font-size:0.84rem;">Round: <strong id="evoRoundLbl" style="color:var(--accent);">1 / 5</strong></span>
+        </div>
+        <canvas id="evoChart" height="215"></canvas>
+        <p id="evoCaption" style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
+          Round 1: Top catalytic-gated candidates (<code>R280A</code>, <code>S238F</code>, <code>D186H</code>) preserve triad geometry while climbing the Pareto frontier. Toggle <strong>Triad Gate OFF</strong> to see knockout collapse.
+        </p>
+      </div>
+    </section>
+
+    <!-- 11. Instant Mutant Triage & Abstention Scanner -->
+    <section class="card">
+      <h2>11. Instant Mutant Triage &amp; Abstention Scanner (<em>Is</em>PETase 1&ndash;290)</h2>
+      <div class="controls">
+        <label for="triageInput" style="font-size:0.85rem; color:var(--muted);">Enter Mutation or Position (e.g. <code>S238F</code>, <code>S160A</code>, <code>W159H</code>, <code>A140V</code>):</label>
+        <input id="triageInput" type="text" value="S238F" style="background:#17213d; color:var(--text); border:1px solid var(--border); padding:0.4rem 0.7rem; border-radius:8px; width:130px; font-size:0.85rem;" />
+        <button class="active" id="triageRunBtn">Scan Variant</button>
+        <button class="triage-quick" data-mut="S238F">S238F</button>
+        <button class="triage-quick" data-mut="R280A">R280A</button>
+        <button class="triage-quick" data-mut="S160A">S160A</button>
+        <button class="triage-quick" data-mut="A140V">A140V (OOD)</button>
+      </div>
+      <div class="inspector" id="triageCard">
+        <div><span>Query Variant</span><strong id="trMut">S238F</strong></div>
+        <div><span>Decision</span><strong id="trDec" style="color:var(--green);">PASS (Pocket Candidate)</strong></div>
+        <div><span>Catalytic Triad / GxSxG</span><strong id="trCat">Safe (3.88 &Aring;)</strong></div>
+        <div><span>53-Site MPNN Pocket</span><strong id="trPocket">Yes (Designable)</strong></div>
+        <div><span>AlphaFold pLDDT</span><strong id="trPlddt">98.69</strong></div>
+        <div><span>ESM-2 650M PLL</span><strong id="trPll">+0.2812</strong></div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -880,6 +938,182 @@
         ["kBtnMlp", "kBtnRidge", "kBtnBoth"].forEach(k => document.getElementById(k).classList.remove("active"));
         this.classList.add("active");
         updateKineticsScatter();
+      });
+    });
+
+    // 9. 3D PET-Analog (HEMT) Docking Simulator on PDB 5XH3
+    const viewerDock = $3Dmol.createViewer("mol-dock", { backgroundColor: "#060913" });
+    let dockSpinning = true;
+    let dockShowSurf = false;
+    let dockOffset = 0.0;
+
+    function renderDockViewer() {
+      viewerDock.clear();
+      $3Dmol.download("pdb:5XH3", viewerDock, { multimodel: true, frames: true }, function () {
+        viewerDock.setStyle({}, { cartoon: { color: "#64748b", opacity: 0.78 } });
+        viewerDock.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.36 } });
+        // Co-crystallized PET analog HEMT / ligand (hetflag true, excluding HOH)
+        const ligSel = { hetflag: true, resn: ["HOH"], invert: false };
+        viewerDock.setStyle({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } }, {
+          stick: { colorscheme: "greenCarbon", radius: 0.42 },
+          sphere: { color: "#10b981", radius: 0.45, opacity: 0.55 }
+        });
+        if (dockOffset !== 0.0) {
+          const atoms = viewerDock.selectedAtoms({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } });
+          atoms.forEach(a => { a.x += dockOffset * 0.6; a.y += dockOffset * 0.5; a.z += dockOffset * 0.6; });
+        }
+        if (dockShowSurf) {
+          viewerDock.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.35, color: "#38bdf8" }, { resi: pocketResidues });
+        }
+        viewerDock.zoomTo({ resi: [160, 206, 237] }, 500);
+        viewerDock.spin(dockSpinning ? "y" : false, 0.55);
+        viewerDock.render();
+      });
+    }
+    renderDockViewer();
+
+    document.getElementById("dockSurfBtn").addEventListener("click", function () {
+      dockShowSurf = !dockShowSurf;
+      this.classList.toggle("active", dockShowSurf);
+      renderDockViewer();
+    });
+    document.getElementById("dockSpinBtn").addEventListener("click", function () {
+      dockSpinning = !dockSpinning;
+      viewerDock.spin(dockSpinning ? "y" : false, 0.55);
+      this.textContent = dockSpinning ? "Pause Docking Spin" : "Resume Docking Spin";
+      this.classList.toggle("active", dockSpinning);
+    });
+    document.getElementById("dockPoseBtn").addEventListener("click", function () {
+      dockOffset = 0.0;
+      document.getElementById("dockOffsetSlider").value = "0.0";
+      document.getElementById("dockOffsetVal").textContent = "0.0 \u00C5";
+      document.getElementById("dockDistVal").textContent = "3.2 \u00C5";
+      document.getElementById("dockStatusVal").textContent = "Optimal Productive Fit";
+      document.getElementById("dockStatusVal").style.color = "var(--green)";
+      renderDockViewer();
+    });
+    document.getElementById("dockOffsetSlider").addEventListener("input", function () {
+      dockOffset = Number(this.value);
+      const effDist = Math.max(1.5, 3.2 + dockOffset);
+      document.getElementById("dockOffsetVal").textContent = (dockOffset >= 0 ? "+" : "") + dockOffset.toFixed(1) + " \u00C5";
+      document.getElementById("dockDistVal").textContent = effDist.toFixed(1) + " \u00C5";
+      const st = document.getElementById("dockStatusVal");
+      if (dockOffset < -0.6) {
+        st.textContent = "Steric Clash (Too Close)";
+        st.style.color = "var(--red)";
+      } else if (dockOffset > 1.2) {
+        st.textContent = "Non-Productive (Too Far)";
+        st.style.color = "var(--amber)";
+      } else {
+        st.textContent = "Optimal Productive Fit";
+        st.style.color = "var(--green)";
+      }
+      renderDockViewer();
+    });
+
+    // 10. Directed Evolution Pareto Simulator
+    let evoRound = 1;
+    let evoGate = true;
+    const evoChart = new Chart(document.getElementById("evoChart"), {
+      type: "scatter",
+      data: { datasets: [] },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: "#e6ecf8" } },
+          tooltip: { callbacks: { label: ctx => `${ctx.raw.mut}: pLDDT=${ctx.raw.x.toFixed(2)}, Score=${ctx.raw.y.toFixed(2)}` } }
+        },
+        scales: {
+          x: { title: { display: true, text: "AlphaFold Stability (pLDDT)", color: "#9aa7c7" }, min: 98.0, max: 99.1, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } },
+          y: { title: { display: true, text: "Predicted Fitness Score", color: "#9aa7c7" }, min: -12, max: 4.0, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } }
+        }
+      }
+    });
+
+    function renderEvoChart() {
+      const roundBoost = (evoRound - 1) * 0.45;
+      const safePts = variants.filter(v => !v.isCat).map(v => ({ x: v.plddt, y: Math.min(3.5, v.pll + (v.label > 0 ? roundBoost : 0)), mut: v.mut }));
+      const catPts = variants.filter(v => v.isCat).map(v => ({ x: v.plddt, y: evoGate ? -10.0 : v.pll, mut: v.mut }));
+      const pareto = [...safePts].sort((a, b) => b.x - a.x).slice(0, 3);
+      evoChart.data.datasets = [
+        { label: "Safe Candidates", data: safePts, backgroundColor: "#10b981", pointRadius: 6 },
+        { label: evoGate ? "Triad Blocked (-10)" : "Triad Knockouts", data: catPts, backgroundColor: "#ef4444", pointRadius: 6 },
+        { label: "Pareto Front", type: "line", data: pareto, borderColor: "#38bdf8", borderDash: [4, 4], pointRadius: 0, showLine: true }
+      ];
+      evoChart.update();
+      document.getElementById("evoRoundLbl").textContent = `${evoRound} / 5`;
+    }
+    renderEvoChart();
+
+    document.getElementById("evoGateBtn").addEventListener("click", function () {
+      evoGate = !evoGate;
+      this.textContent = "Triad Gate: " + (evoGate ? "ON" : "OFF");
+      this.classList.toggle("active", evoGate);
+      renderEvoChart();
+    });
+    document.getElementById("evoStepBtn").addEventListener("click", () => {
+      evoRound = evoRound < 5 ? evoRound + 1 : 1;
+      renderEvoChart();
+    });
+    document.getElementById("evoResetBtn").addEventListener("click", () => {
+      evoRound = 1;
+      evoGate = true;
+      document.getElementById("evoGateBtn").textContent = "Triad Gate: ON";
+      document.getElementById("evoGateBtn").classList.add("active");
+      renderEvoChart();
+    });
+
+    // 11. Instant Mutant Triage & Abstention Scanner
+    const pocketSet = new Set(pocketResidues);
+    function runTriage(rawMut) {
+      const q = rawMut.trim().toUpperCase();
+      const match = q.match(/(\d+)/);
+      const pos = match ? parseInt(match[1], 10) : null;
+      const known = variants.find(v => v.mut === q);
+      document.getElementById("trMut").textContent = q || "—";
+      const decEl = document.getElementById("trDec");
+      if (known) {
+        if (known.isCat) {
+          decEl.textContent = "BLOCKED (Catalytic Triad)";
+          decEl.style.color = "var(--red)";
+          document.getElementById("trCat").textContent = "Triad Knockout (0.00 \u00C5)";
+        } else {
+          decEl.textContent = "PASS (Verified Candidate)";
+          decEl.style.color = "var(--green)";
+          document.getElementById("trCat").textContent = `Safe (${known.dist.toFixed(2)} \u00C5)`;
+        }
+        document.getElementById("trPocket").textContent = pocketSet.has(known.pos) ? "Yes (53-Site Pocket)" : "Scaffold / Surface";
+        document.getElementById("trPlddt").textContent = known.plddt.toFixed(2);
+        document.getElementById("trPll").textContent = (known.pll >= 0 ? "+" : "") + known.pll.toFixed(4);
+      } else if (pos && pos >= 1 && pos <= 290) {
+        const isTriad = pos === 160 || pos === 206 || pos === 237;
+        const isMotif = pos >= 158 && pos <= 162;
+        if (isTriad) {
+          decEl.textContent = "BLOCKED (Catalytic Triad)";
+          decEl.style.color = "var(--red)";
+          document.getElementById("trCat").textContent = "Triad Position (Protected)";
+        } else if (isMotif) {
+          decEl.textContent = "ABSTAIN (GxSxG Motif)";
+          decEl.style.color = "var(--amber)";
+          document.getElementById("trCat").textContent = "GxSxG Active Motif";
+        } else {
+          decEl.textContent = "ABSTAIN (Unmeasured OOD)";
+          decEl.style.color = "var(--amber)";
+          document.getElementById("trCat").textContent = "Non-Triad Position";
+        }
+        document.getElementById("trPocket").textContent = pocketSet.has(pos) ? "Yes (53-Site Pocket)" : "No (Outside Pocket)";
+        document.getElementById("trPlddt").textContent = "N/A (OOD)";
+        document.getElementById("trPll").textContent = "Unscored";
+      } else {
+        decEl.textContent = "INVALID FORMAT";
+        decEl.style.color = "var(--red)";
+      }
+    }
+    document.getElementById("triageRunBtn").addEventListener("click", () => runTriage(document.getElementById("triageInput").value));
+    document.querySelectorAll(".triage-quick").forEach(b => {
+      b.addEventListener("click", () => {
+        document.getElementById("triageInput").value = b.dataset.mut;
+        runTriage(b.dataset.mut);
       });
     });
   </script>
