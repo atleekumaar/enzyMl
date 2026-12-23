@@ -79,7 +79,7 @@ def main() -> None:
         if mol is None:
             continue
         fp = np.array(AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=256), dtype=np.float32)
-        rows.append({"enzyme": enz, "seq": seq, "log10_kcat_km": float(np.log10(kcat_km)), "fp": fp})
+        rows.append({"enzyme": enz, "smiles": smiles, "seq": seq, "log10_kcat_km": float(np.log10(kcat_km)), "fp": fp})
 
     df = pd.DataFrame(rows)
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -136,6 +136,17 @@ def main() -> None:
         "cross_modal_mlp_morgan_esm2": bootstrap_rho(y, oof_mlp),
     }
     (WORK_DIR / "part2_trainable_kinetics_registry.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    oof_rows = [
+        {
+            "enzyme": str(df.iloc[i]["enzyme"]),
+            "smiles": str(df.iloc[i]["smiles"]),
+            "y_true": round(float(y[i]), 4),
+            "y_ridge": round(float(oof_ridge[i]), 4),
+            "y_mlp": round(float(oof_mlp[i]), 4),
+        }
+        for i in range(len(df))
+    ]
+    (WORK_DIR / "part2_oof_predictions.json").write_text(json.dumps(oof_rows), encoding="utf-8")
     print(json.dumps(out, indent=2))
 
 

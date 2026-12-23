@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "runtime_sec": 40.08,
+  "runtime_sec": 41.16,
   "n_rows": 434,
   "n_enzymes": 208,
   "ridge_morgan_esm2": {

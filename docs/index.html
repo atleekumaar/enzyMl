@@ -209,6 +209,7 @@
         <button class="active" data-design="1" id="desBtn1">Design #1 (NLL 0.7232)</button>
         <button data-design="2" id="desBtn2">Design #2 (NLL 0.7186)</button>
         <button data-design="3" id="desBtn3">Design #3 (NLL 0.6913)</button>
+        <button id="dualColorBtn">Color: Triad + Pocket</button>
         <button id="surfaceDualBtn">Show Pocket Surface</button>
         <button id="resetDualCamBtn">Reset Dual Cam</button>
         <button id="spinDualBtn" class="active" style="margin-left:auto;">Pause Dual Spin</button>
@@ -298,6 +299,31 @@
           5-fold Enzyme-GroupKFold Spearman &rho; on log10(kcat/Km): trainable Cross-Modal MLP (ESM-2 650M + Morgan FP) reaches <code>0.5776 [0.498, 0.647]</code> (vs. <code>0.4148</code> Ridge &amp; <code>0.3209</code> seq-only).
         </p>
       </div>
+    </section>
+
+    <!-- Interactive Cross-Modal Kinetics Scatter Explorer (434 OOF Predictions) -->
+    <section class="card">
+      <h2>8. Interactive Cross-Modal Kinetics Scatter Explorer: Predicted vs. Experimental log<sub>10</sub>(<em>k</em><sub>cat</sub>/<em>K</em><sub>m</sub>)</h2>
+      <div class="controls" style="justify-content:space-between;">
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+          <label for="subFilter" style="font-size:0.82rem; color:var(--muted);">Substrate:</label>
+          <select id="subFilter" style="background:#17213d; color:var(--text); border:1px solid var(--border); padding:0.38rem 0.65rem; border-radius:8px; font-size:0.82rem;">
+            <option value="ALL">All Substrates (n=434)</option>
+            <option value="CCCC(=O)OC1=CC=C(C=C1)[N+](O)=O">pNP-Butyrate (n=97)</option>
+            <option value="CC(=O)OC1=CC=C(C=C1)[N+](O)=O">pNP-Acetate (n=61)</option>
+            <option value="CCCCCCCCCCCC(=O)OC1=CC=C(C=C1)[N+](O)=O">pNP-Dodecanoate (n=31)</option>
+            <option value="CC(=O)OCC[N+](C)(C)C">Acetylcholine (n=30)</option>
+            <option value="OCCOC(=O)C1=CC=C(C=C1)C(=O)OCCO">BHET (PET Monomer, n=23)</option>
+          </select>
+          <button class="active" data-kmodel="mlp" id="kBtnMlp">Cross-Modal MLP</button>
+          <button data-kmodel="ridge" id="kBtnRidge">Ridge Baseline</button>
+          <button data-kmodel="both" id="kBtnBoth">Overlay Both</button>
+        </div>
+        <div style="font-size:0.85rem;">
+          Filtered Spearman &rho;: <strong id="scatterRho" style="color:var(--green);">0.5776</strong> (<span id="scatterN">434</span> pts)
+        </div>
+      </div>
+      <canvas id="kineticsScatter" height="125"></canvas>
     </section>
   </main>
 
@@ -403,6 +429,9 @@
     let showSurface = false;
     let activeDesignIdx = 1;
     let dualFocusResi = null;
+    let dualColorMode = "triad"; // "triad" | "bfactor" | "diff"
+    const dualColorModes = ["triad", "bfactor", "diff"];
+    const dualColorLabels = { triad: "Color: Triad + Pocket", bfactor: "Color: B-Factor / Flex", diff: "Color: Pocket Diff" };
     const pocketResidues = [87,88,89,90,91,92,93,117,118,119,120,121,130,131,132,158,159,161,162,163,164,179,180,185,186,187,204,205,207,208,209,210,211,212,233,234,235,236,238,239,240,241,242,243,244,245,246,247,260,261,278,279,280];
 
     const designMetrics = {
@@ -443,7 +472,14 @@
 
       viewerDesign.clear();
       $3Dmol.download("pdb:6EQE", viewerDesign, { multimodel: true, frames: true }, function () {
-        viewerDesign.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.82 } });
+        if (dualColorMode === "bfactor") {
+          viewerDesign.setStyle({}, { cartoon: { colorscheme: { prop: "b", gradient: "roygb", min: 5, max: 45 }, opacity: 0.88 } });
+        } else if (dualColorMode === "diff") {
+          viewerDesign.setStyle({}, { cartoon: { color: "#334155", opacity: 0.55 } });
+          viewerDesign.addStyle({ resi: pocketResidues }, { cartoon: { color: m.color, opacity: 0.95 } });
+        } else {
+          viewerDesign.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.82 } });
+        }
         viewerDesign.addStyle({ resi: pocketResidues }, { stick: { color: m.color, radius: 0.25 } });
         viewerDesign.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.42 }, sphere: { color: "#ef4444", radius: 0.5, opacity: 0.9 } });
         if (dualFocusResi !== null) {
@@ -483,6 +519,15 @@
     document.getElementById("resetDualCamBtn").addEventListener("click", () => {
       dualFocusResi = null;
       document.querySelectorAll("#pocket-strip button").forEach(x => x.classList.remove("active"));
+      renderNativeFold();
+      renderDesignFold(activeDesignIdx);
+    });
+
+    document.getElementById("dualColorBtn").addEventListener("click", function () {
+      const nextIdx = (dualColorModes.indexOf(dualColorMode) + 1) % dualColorModes.length;
+      dualColorMode = dualColorModes[nextIdx];
+      this.textContent = dualColorLabels[dualColorMode];
+      this.classList.toggle("active", dualColorMode !== "triad");
       renderNativeFold();
       renderDesignFold(activeDesignIdx);
     });
@@ -762,6 +807,72 @@
         scaleChart.data.datasets[0].backgroundColor = cfg.colors;
         scaleChart.update();
         document.getElementById("scaleCaption").textContent = cfg.caption;
+      });
+    });
+
+    // Interactive Cross-Modal Kinetics Scatter Plot (434 real OOF predictions)
+    let oofRows = [];
+    let kModelMode = "mlp";
+    const scatterChart = new Chart(document.getElementById("kineticsScatter"), {
+      type: "scatter",
+      data: { datasets: [] },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { labels: { color: "#e6ecf8" } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const p = ctx.raw;
+                if (!p || !p.enzyme) return "";
+                return `${p.enzyme}: Exp=${p.x.toFixed(2)}, Pred=${p.y.toFixed(2)}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { title: { display: true, text: "Experimental log10(kcat/Km)", color: "#9aa7c7" }, min: -3, max: 8, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } },
+          y: { title: { display: true, text: "Out-of-Fold Predicted log10(kcat/Km)", color: "#9aa7c7" }, min: -3, max: 8, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } }
+        }
+      }
+    });
+
+    function updateKineticsScatter() {
+      if (!oofRows.length) return;
+      const sub = document.getElementById("subFilter").value;
+      const filtered = sub === "ALL" ? oofRows : oofRows.filter(r => r.smiles === sub);
+      const mlpPts = filtered.map(r => ({ x: r.y_true, y: r.y_mlp, enzyme: r.enzyme }));
+      const ridgePts = filtered.map(r => ({ x: r.y_true, y: r.y_ridge, enzyme: r.enzyme }));
+      const diag = { label: "Ideal y = x", type: "line", data: [{ x: -3, y: -3 }, { x: 8, y: 8 }], borderColor: "#64748b", borderDash: [5, 5], pointRadius: 0, showLine: true };
+      const ds = [diag];
+      if (kModelMode === "mlp" || kModelMode === "both") {
+        ds.push({ label: "Cross-Modal MLP (ESM-2 + Morgan)", data: mlpPts, backgroundColor: "rgba(16,185,129,0.72)", pointRadius: 4 });
+      }
+      if (kModelMode === "ridge" || kModelMode === "both") {
+        ds.push({ label: "Ridge Baseline", data: ridgePts, backgroundColor: "rgba(245,158,11,0.65)", pointRadius: 3.5 });
+      }
+      scatterChart.data.datasets = ds;
+      scatterChart.update();
+
+      const yPred = filtered.map(r => kModelMode === "ridge" ? r.y_ridge : r.y_mlp);
+      const yTrue = filtered.map(r => r.y_true);
+      const rho = filtered.length > 2 ? spearmanRankCorr(yTrue, yPred) : 0;
+      document.getElementById("scatterRho").textContent = rho.toFixed(4);
+      document.getElementById("scatterN").textContent = String(filtered.length);
+    }
+
+    fetch("./data/part2_oof_predictions.json")
+      .then(r => r.json())
+      .then(data => { oofRows = data; updateKineticsScatter(); })
+      .catch(() => {});
+
+    document.getElementById("subFilter").addEventListener("change", updateKineticsScatter);
+    [["kBtnMlp", "mlp"], ["kBtnRidge", "ridge"], ["kBtnBoth", "both"]].forEach(([id, mode]) => {
+      document.getElementById(id).addEventListener("click", function () {
+        kModelMode = mode;
+        ["kBtnMlp", "kBtnRidge", "kBtnBoth"].forEach(k => document.getElementById(k).classList.remove("active"));
+        this.classList.add("active");
+        updateKineticsScatter();
       });
     });
   </script>
