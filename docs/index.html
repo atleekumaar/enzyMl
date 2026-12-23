@@ -85,9 +85,9 @@
       font-size: 0.78rem;
     }
     body.light-theme {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --card2: #f8fafc;
+      --bg: #e8edf4;
+      --card: #f8fafc;
+      --card2: #eef2f7;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #475569;
@@ -538,12 +538,15 @@
     let mainStyleMode = "spectrum"; // "spectrum" | "bfactor"
     let mainShowSurface = false;
 
+    function isLight() { return document.body.classList.contains("light-theme"); }
+
     function render3D(pdbId, triadList, focusResi = null, isKnockout = false) {
       viewer.clear();
       $3Dmol.download(`pdb:${pdbId}`, viewer, { multimodel: true, frames: true }, function () {
+        const op = isLight() ? 0.96 : 0.80;
         const cartoonCfg = mainStyleMode === "bfactor"
-          ? { colorscheme: { prop: "b", gradient: "roygb", min: 5, max: 45 }, opacity: 0.85 }
-          : { color: "spectrum", opacity: 0.78 };
+          ? { colorscheme: { prop: "b", gradient: "roygb", min: 5, max: 45 }, opacity: op }
+          : { color: "spectrum", opacity: op };
         viewer.setStyle({}, { cartoon: cartoonCfg });
         viewer.addStyle({ resi: triadList }, { stick: { colorscheme: "redCarbon", radius: 0.35 } });
         if (mainShowSurface && pdbId === "6EQE") {
@@ -618,13 +621,13 @@
     function renderNativeFold() {
       viewerNative.clear();
       $3Dmol.download("pdb:6EQE", viewerNative, { multimodel: true, frames: true }, function () {
-        viewerNative.setStyle({}, { cartoon: { color: "#94a3b8", opacity: 0.85 } });
-        viewerNative.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.45, opacity: 0.85 } });
+        viewerNative.setStyle({}, { cartoon: { color: isLight() ? "#475569" : "#94a3b8", opacity: isLight() ? 0.96 : 0.85 } });
+        viewerNative.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.45, opacity: 0.9 } });
         if (dualFocusResi !== null) {
-          viewerNative.addStyle({ resi: [dualFocusResi] }, { stick: { color: "#f59e0b", radius: 0.5 }, sphere: { color: "#f59e0b", radius: 0.65, opacity: 0.85 } });
+          viewerNative.addStyle({ resi: [dualFocusResi] }, { stick: { color: "#d97706", radius: 0.5 }, sphere: { color: "#f59e0b", radius: 0.65, opacity: 0.9 } });
         }
         if (showSurface) {
-          viewerNative.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.38, color: "#94a3b8" }, { resi: pocketResidues });
+          viewerNative.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.42, color: isLight() ? "#334155" : "#94a3b8" }, { resi: pocketResidues });
         }
         if (dualFocusResi !== null) viewerNative.zoomTo({ resi: [160, 206, 237, dualFocusResi] }, 550);
         else viewerNative.zoomTo();
@@ -647,13 +650,14 @@
 
       viewerDesign.clear();
       $3Dmol.download("pdb:6EQE", viewerDesign, { multimodel: true, frames: true }, function () {
+        const opD = isLight() ? 0.96 : 0.84;
         if (dualColorMode === "bfactor") {
-          viewerDesign.setStyle({}, { cartoon: { colorscheme: { prop: "b", gradient: "roygb", min: 5, max: 45 }, opacity: 0.88 } });
+          viewerDesign.setStyle({}, { cartoon: { colorscheme: { prop: "b", gradient: "roygb", min: 5, max: 45 }, opacity: opD } });
         } else if (dualColorMode === "diff") {
-          viewerDesign.setStyle({}, { cartoon: { color: "#334155", opacity: 0.55 } });
-          viewerDesign.addStyle({ resi: pocketResidues }, { cartoon: { color: m.color, opacity: 0.95 } });
+          viewerDesign.setStyle({}, { cartoon: { color: isLight() ? "#64748b" : "#334155", opacity: isLight() ? 0.72 : 0.55 } });
+          viewerDesign.addStyle({ resi: pocketResidues }, { cartoon: { color: m.color, opacity: 0.98 } });
         } else {
-          viewerDesign.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.82 } });
+          viewerDesign.setStyle({}, { cartoon: { color: "spectrum", opacity: opD } });
         }
         viewerDesign.addStyle({ resi: pocketResidues }, { stick: { color: m.color, radius: 0.25 } });
         viewerDesign.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.42 }, sphere: { color: "#ef4444", radius: 0.5, opacity: 0.9 } });
@@ -1086,19 +1090,19 @@
     function renderDockViewer() {
       viewerDock.clear();
       $3Dmol.download("pdb:5XH3", viewerDock, { multimodel: true, frames: true }, function () {
-        viewerDock.setStyle({}, { cartoon: { color: "#cbd5e1", opacity: 0.72 } });
-        viewerDock.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.42, opacity: 0.85 } });
+        viewerDock.setStyle({}, { cartoon: { color: isLight() ? "#475569" : "#cbd5e1", opacity: isLight() ? 0.95 : 0.74 } });
+        viewerDock.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.42, opacity: 0.9 } });
         // Co-crystallized PET analog HEMT / ligand (hetflag true, excluding HOH)
         viewerDock.setStyle({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } }, {
-          stick: { colorscheme: "greenCarbon", radius: 0.42 },
-          sphere: { color: "#10b981", radius: 0.45, opacity: 0.65 }
+          stick: { colorscheme: "greenCarbon", radius: 0.44 },
+          sphere: { color: "#10b981", radius: 0.46, opacity: 0.72 }
         });
         if (dockOffset !== 0.0) {
           const atoms = viewerDock.selectedAtoms({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } });
           atoms.forEach(a => { a.x += dockOffset * 0.6; a.y += dockOffset * 0.5; a.z += dockOffset * 0.6; });
         }
         if (dockShowSurf) {
-          viewerDock.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.58, color: "cyan" }, { resi: pocketResidues });
+          viewerDock.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.48, color: isLight() ? "#0f172a" : "#ffffff" }, { resi: pocketResidues });
         }
         viewerDock.zoomTo({ resi: [160, 206, 237] }, 500);
         viewerDock.spin(dockSpinning ? "y" : false, 0.55);
@@ -1268,16 +1272,19 @@
 
     // Dark / Light Theme Toggle
     const themeBtn = document.getElementById("themeToggleBtn");
-    function applyTheme(isLight) {
-      document.body.classList.toggle("light-theme", isLight);
-      themeBtn.innerHTML = isLight ? "&#127769; Dark Mode" : "&#9728;&#65039; Light Mode";
-      const bgHex = isLight ? "#f8fafc" : "#060913";
+    function applyTheme(isLightTheme) {
+      document.body.classList.toggle("light-theme", isLightTheme);
+      themeBtn.innerHTML = isLightTheme ? "&#127769; Dark Mode" : "&#9728;&#65039; Light Mode";
+      const bgHex = isLightTheme ? "#eef2f7" : "#060913";
       [viewer, viewerNative, viewerDesign, viewerDock].forEach(v => {
         if (v && typeof v.setBackgroundColor === "function") {
           v.setBackgroundColor(bgHex);
-          v.render();
         }
       });
+      render3D(currentPdb, currentTriad, currentPdb === "6EQE" ? selectedMut.pos : null, selectedMut.isCat);
+      renderNativeFold();
+      renderDesignFold(activeDesignIdx);
+      renderDockViewer();
     }
     if (localStorage.getItem("enzyml_theme") === "light") applyTheme(true);
     themeBtn.addEventListener("click", () => {
