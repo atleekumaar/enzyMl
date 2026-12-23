@@ -454,9 +454,10 @@
       <div class="card" id="sec9">
         <h2>9. 3D PET-Analog (HEMT) Pocket Docking Simulator (PDB <code>5XH3</code>)</h2>
         <div class="controls">
-          <button class="active" id="dockPoseBtn">Crystal Bound Pose (HEMT)</button>
-          <button id="dockSurfBtn">Show Pocket Surface</button>
-          <button id="dockSpinBtn" class="active" style="margin-left:auto;">Pause Docking Spin</button>
+          <button class="active" id="dockPoseBtn">Crystal Pose</button>
+          <button id="dockAutoBtn">&#9654; Auto-Docking</button>
+          <button id="dockSurfBtn">Pocket Surface</button>
+          <button id="dockSpinBtn" class="active" style="margin-left:auto;">Pause Spin</button>
         </div>
         <div id="mol-dock" style="width:100%; height:350px; position:relative; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:#060913;"></div>
         <div class="slider-box">
@@ -474,8 +475,9 @@
         <h2>10. Directed Evolution Pareto Simulator (Activity vs. Stability)</h2>
         <div class="controls">
           <button class="active" id="evoGateBtn">Triad Gate: ON</button>
-          <button id="evoStepBtn">Next Round (+1)</button>
-          <button id="evoResetBtn">Reset R1</button>
+          <button id="evoAutoBtn">&#9654; Auto-Play</button>
+          <button id="evoStepBtn">Next (+1)</button>
+          <button id="evoResetBtn">Reset</button>
           <span style="margin-left:auto; font-size:0.84rem;">Round: <strong id="evoRoundLbl" style="color:var(--accent);">1 / 5</strong></span>
         </div>
         <canvas id="evoChart" height="215"></canvas>
@@ -1146,17 +1148,9 @@
       this.textContent = dockSpinning ? "Pause Docking Spin" : "Resume Docking Spin";
       this.classList.toggle("active", dockSpinning);
     });
-    document.getElementById("dockPoseBtn").addEventListener("click", function () {
-      dockOffset = 0.0;
-      document.getElementById("dockOffsetSlider").value = "0.0";
-      document.getElementById("dockOffsetVal").textContent = "0.0 \u00C5";
-      document.getElementById("dockDistVal").textContent = "3.2 \u00C5";
-      document.getElementById("dockStatusVal").textContent = "Optimal Productive Fit";
-      document.getElementById("dockStatusVal").style.color = "var(--green)";
-      renderDockViewer();
-    });
-    document.getElementById("dockOffsetSlider").addEventListener("input", function () {
-      dockOffset = Number(this.value);
+    function updateDockUI(val) {
+      dockOffset = val;
+      document.getElementById("dockOffsetSlider").value = val.toFixed(1);
       const effDist = Math.max(1.5, 3.2 + dockOffset);
       document.getElementById("dockOffsetVal").textContent = (dockOffset >= 0 ? "+" : "") + dockOffset.toFixed(1) + " \u00C5";
       document.getElementById("dockDistVal").textContent = effDist.toFixed(1) + " \u00C5";
@@ -1172,7 +1166,27 @@
         st.style.color = "var(--green)";
       }
       renderDockViewer();
+    }
+    let dockAutoTimer = null;
+    let dockPhase = 0;
+    document.getElementById("dockAutoBtn").addEventListener("click", function () {
+      if (dockAutoTimer) {
+        clearInterval(dockAutoTimer);
+        dockAutoTimer = null;
+        this.innerHTML = "&#9654; Auto-Docking";
+        this.classList.remove("active");
+      } else {
+        this.innerHTML = "&#9208; Stop Docking";
+        this.classList.add("active");
+        dockAutoTimer = setInterval(() => {
+          dockPhase += 0.35;
+          const val = 0.6 + 1.5 * Math.sin(dockPhase);
+          updateDockUI(Math.round(val * 10) / 10);
+        }, 700);
+      }
     });
+    document.getElementById("dockPoseBtn").addEventListener("click", () => updateDockUI(0.0));
+    document.getElementById("dockOffsetSlider").addEventListener("input", function () { updateDockUI(Number(this.value)); });
 
     // 10. Directed Evolution Pareto Simulator
     let evoRound = 1;
@@ -1213,6 +1227,22 @@
       this.textContent = "Triad Gate: " + (evoGate ? "ON" : "OFF");
       this.classList.toggle("active", evoGate);
       renderEvoChart();
+    });
+    let evoAutoTimer = null;
+    document.getElementById("evoAutoBtn").addEventListener("click", function () {
+      if (evoAutoTimer) {
+        clearInterval(evoAutoTimer);
+        evoAutoTimer = null;
+        this.innerHTML = "&#9654; Auto-Play";
+        this.classList.remove("active");
+      } else {
+        this.innerHTML = "&#9208; Pause";
+        this.classList.add("active");
+        evoAutoTimer = setInterval(() => {
+          evoRound = evoRound < 5 ? evoRound + 1 : 1;
+          renderEvoChart();
+        }, 1100);
+      }
     });
     document.getElementById("evoStepBtn").addEventListener("click", () => {
       evoRound = evoRound < 5 ? evoRound + 1 : 1;
