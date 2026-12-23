@@ -178,6 +178,7 @@
         <div class="controls">
           <button id="gateToggle" class="active">Catalytic-Site Gate: ON</button>
           <button id="feedbackBtn">Simulate Round 1 &rarr; Round 2 Feedback</button>
+          <button id="exportCsvBtn">Export Ranked CSV</button>
           <button id="resetOptBtn">Reset</button>
         </div>
         <div class="slider-box">
@@ -205,6 +206,7 @@
         <button class="active" data-design="1" id="desBtn1">Design #1 (NLL 0.7232)</button>
         <button data-design="2" id="desBtn2">Design #2 (NLL 0.7186)</button>
         <button data-design="3" id="desBtn3">Design #3 (NLL 0.6913)</button>
+        <button id="surfaceDualBtn">Show Pocket Surface</button>
         <button id="spinDualBtn" class="active" style="margin-left:auto;">Pause Dual Spin</button>
       </div>
       <div class="grid-2">
@@ -259,11 +261,11 @@
       </div>
     </section>
 
-    <!-- Selective Abstention -->
-    <section class="card">
-      <h2>5. Selective Abstention Risk-Coverage Explorer (Gap C4)</h2>
-      <div class="grid-2" style="align-items:center;">
-        <canvas id="rcChart" height="150"></canvas>
+    <!-- Selective Abstention & Scale-Up Benchmark -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>6. Selective Abstention Risk-Coverage Explorer (Gap C4)</h2>
+        <canvas id="rcChart" height="170"></canvas>
         <div class="slider-box">
           <label for="covSlider"><strong>Coverage Threshold: <span id="covLabel">100%</span></strong></label>
           <input type="range" id="covSlider" min="0" max="4" step="1" value="0" />
@@ -271,11 +273,19 @@
             <span><code>test_ec</code> L1 Acc: <strong id="rcTestVal">0.7650</strong></span>
             <span><code>price-149</code> L1 Acc: <strong id="rcPriceVal">0.7114</strong></span>
           </div>
-          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0; margin-top:0.6rem;">
-            Instead of forcing closed-world <code>argmax</code> predictions on low-homology sequences, cosine-margin
-            abstention raises <code>test_ec</code> accuracy from <code>0.765 &rarr; 0.947</code>.
-          </p>
         </div>
+      </div>
+
+      <div class="card">
+        <h2>7. Large-Scale HF Streaming: <em>petadex</em> Kinetics &amp; ProteinGym DMS</h2>
+        <div class="controls" id="scale-buttons">
+          <button class="active" data-scale="petadex">petadex Kinetics (n=434, 208 Enzymes)</button>
+          <button data-scale="proteingym">ProteinGym DMS (n=900, 6 Assays)</button>
+        </div>
+        <canvas id="scaleChart" height="195"></canvas>
+        <p id="scaleCaption" style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
+          5-fold Enzyme-GroupKFold Spearman &rho; on log10(kcat/Km): fusing ESM-2 650M + Substrate SMILES reaches <code>0.3677 [0.275, 0.459]</code>.
+        </p>
       </div>
     </section>
   </main>
@@ -344,6 +354,8 @@
     const viewerNative = $3Dmol.createViewer("mol-native", { backgroundColor: "#060913" });
     const viewerDesign = $3Dmol.createViewer("mol-design", { backgroundColor: "#060913" });
     let dualSpinning = true;
+    let showSurface = false;
+    let activeDesignIdx = 1;
     const pocketResidues = [87,88,89,90,91,92,93,117,118,119,120,121,130,131,132,158,159,161,162,163,164,179,180,185,186,187,204,205,207,208,209,210,211,212,233,234,235,236,238,239,240,241,242,243,244,245,246,247,260,261,278,279,280];
 
     const designMetrics = {
@@ -352,15 +364,23 @@
       3: { nll: "0.6913", gain: "-51.7% NLL", rmsd: "0.113 \u00C5", plddt: "0.96 / 0.97", recov: "45.28%", muts: "29 Novel Pocket Mutations", color: "#a78bfa" }
     };
 
-    $3Dmol.download("pdb:6EQE", viewerNative, { multimodel: true, frames: true }, function () {
-      viewerNative.setStyle({}, { cartoon: { color: "#94a3b8", opacity: 0.85 } });
-      viewerNative.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.45, opacity: 0.85 } });
-      viewerNative.zoomTo();
-      viewerNative.spin("y", 0.65);
-      viewerNative.render();
-    });
+    function renderNativeFold() {
+      viewerNative.clear();
+      $3Dmol.download("pdb:6EQE", viewerNative, { multimodel: true, frames: true }, function () {
+        viewerNative.setStyle({}, { cartoon: { color: "#94a3b8", opacity: 0.85 } });
+        viewerNative.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.38 }, sphere: { color: "#ef4444", radius: 0.45, opacity: 0.85 } });
+        if (showSurface) {
+          viewerNative.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.38, color: "#94a3b8" }, { resi: pocketResidues });
+        }
+        viewerNative.zoomTo();
+        viewerNative.spin(dualSpinning ? "y" : false, 0.65);
+        viewerNative.render();
+      });
+    }
+    renderNativeFold();
 
     function renderDesignFold(dIdx) {
+      activeDesignIdx = dIdx;
       const m = designMetrics[dIdx];
       document.getElementById("designTitle").textContent = `My Designed Fold: Design #${dIdx} (ESMFold Refolded)`;
       document.getElementById("cmpDesignCol").textContent = `My Design #${dIdx}`;
@@ -375,12 +395,23 @@
         viewerDesign.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.82 } });
         viewerDesign.addStyle({ resi: pocketResidues }, { stick: { color: m.color, radius: 0.25 } });
         viewerDesign.addStyle({ resi: [160, 206, 237] }, { stick: { colorscheme: "redCarbon", radius: 0.42 }, sphere: { color: "#ef4444", radius: 0.5, opacity: 0.9 } });
+        if (showSurface) {
+          viewerDesign.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.42, color: m.color }, { resi: pocketResidues });
+        }
         viewerDesign.zoomTo();
         viewerDesign.spin(dualSpinning ? "y" : false, 0.65);
         viewerDesign.render();
       });
     }
     renderDesignFold(1);
+
+    document.getElementById("surfaceDualBtn").addEventListener("click", function () {
+      showSurface = !showSurface;
+      this.textContent = showSurface ? "Hide Pocket Surface" : "Show Pocket Surface";
+      this.classList.toggle("active", showSurface);
+      renderNativeFold();
+      renderDesignFold(activeDesignIdx);
+    });
 
     [1, 2, 3].forEach(dIdx => {
       document.getElementById("desBtn" + dIdx).addEventListener("click", function () {
@@ -507,6 +538,19 @@
       renderOptimizationTable();
     });
 
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const scored = variants.map(v => ({ ...v, score: computeScore(v) })).sort((a, b) => b.score - a.score);
+      const lines = ["rank,mutation,dist_to_cat_a,local_plddt,esm2_pll,multi_obj_score,measured_effect"];
+      scored.forEach((v, idx) => {
+        lines.push(`${idx + 1},${v.mut},${v.dist.toFixed(2)},${v.plddt.toFixed(2)},${v.pll.toFixed(4)},${v.score.toFixed(4)},"${v.tag}"`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "enzyml_ranked_candidates.csv";
+      a.click();
+    });
+
     document.getElementById("resetOptBtn").addEventListener("click", () => {
       gateOn = true;
       feedbackRound2 = false;
@@ -586,6 +630,46 @@
       document.getElementById("covLabel").textContent = rcCov[i];
       document.getElementById("rcTestVal").textContent = rcTest[i].toFixed(4);
       document.getElementById("rcPriceVal").textContent = rcPrice[i].toFixed(4);
+    });
+
+    // Large-Scale HF Streaming Chart (petadex + ProteinGym)
+    const scaleDatasets = {
+      petadex: {
+        labels: ["Sequence Only (ESM-2 650M)", "Substrate Only (SMILES)", "Fused (Seq + Substrate)"],
+        data: [0.3209, 0.3100, 0.3677],
+        colors: ["#64748b", "#f59e0b", "#10b981"],
+        caption: "5-fold Enzyme-GroupKFold Spearman \u03C1 on log10(kcat/Km) across 434 petadex rows (208 unseen enzymes): Fused reaches 0.3677 [0.275, 0.459]."
+      },
+      proteingym: {
+        labels: ["fold2_len771", "fold3_len771", "fold4_len771", "fold2_len287", "fold3_len287", "fold4_len287"],
+        data: [0.4201, 0.5025, 0.4205, -0.1340, -0.2200, -0.3339],
+        colors: ["#38bdf8", "#10b981", "#38bdf8", "#f59e0b", "#ef4444", "#ef4444"],
+        caption: "ESM-2 650M Masked Marginal PLL Spearman \u03C1 across 900 streamed ProteinGym DMS variants (6 assays \u00D7 150 variants)."
+      }
+    };
+    const scaleChart = new Chart(document.getElementById("scaleChart"), {
+      type: "bar",
+      data: {
+        labels: scaleDatasets.petadex.labels,
+        datasets: [{ label: "Spearman \u03C1", data: scaleDatasets.petadex.data, backgroundColor: scaleDatasets.petadex.colors, borderRadius: 6 }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { min: -0.4, max: 0.6, grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } }, x: { grid: { display: false }, ticks: { color: "#9aa7c7" } } }
+      }
+    });
+    document.querySelectorAll("#scale-buttons button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#scale-buttons button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cfg = scaleDatasets[btn.dataset.scale];
+        scaleChart.data.labels = cfg.labels;
+        scaleChart.data.datasets[0].data = cfg.data;
+        scaleChart.data.datasets[0].backgroundColor = cfg.colors;
+        scaleChart.update();
+        document.getElementById("scaleCaption").textContent = cfg.caption;
+      });
     });
   </script>
 </body>
