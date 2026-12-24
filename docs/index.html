@@ -1108,13 +1108,27 @@
       });
     });
 
-    // 9. 3D PET-Analog (HEMT) Docking Simulator on PDB 5XH3
+    // 9. 3D PET-Analog (HEMT) Docking Simulator on PDB 5XH3 (zero-flicker in-place ligand translation)
     const viewerDock = $3Dmol.createViewer("mol-dock", { backgroundColor: "#060913" });
     let dockSpinning = true;
     let dockShowSurf = false;
     let dockOffset = 0.0;
+    let dockLoaded = false;
+    let dockLigAtoms = [];
+    let dockLigBase = [];
+
+    function applyDockOffsetInPlace() {
+      if (!dockLoaded || !dockLigAtoms.length) return;
+      for (let i = 0; i < dockLigAtoms.length; i++) {
+        dockLigAtoms[i].x = dockLigBase[i].x + dockOffset * 0.6;
+        dockLigAtoms[i].y = dockLigBase[i].y + dockOffset * 0.5;
+        dockLigAtoms[i].z = dockLigBase[i].z + dockOffset * 0.6;
+      }
+      viewerDock.render();
+    }
 
     function renderDockViewer() {
+      dockLoaded = false;
       viewerDock.clear();
       $3Dmol.download("pdb:5XH3", viewerDock, { multimodel: true, frames: true }, function () {
         viewerDock.setStyle({}, { cartoon: { color: "#475569", opacity: 0.92 } });
@@ -1124,16 +1138,15 @@
           stick: { colorscheme: "greenCarbon", radius: 0.46 },
           sphere: { color: "#059669", radius: 0.48, opacity: 0.85 }
         });
-        if (dockOffset !== 0.0) {
-          const atoms = viewerDock.selectedAtoms({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } });
-          atoms.forEach(a => { a.x += dockOffset * 0.6; a.y += dockOffset * 0.5; a.z += dockOffset * 0.6; });
-        }
+        dockLigAtoms = viewerDock.selectedAtoms({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } });
+        dockLigBase = dockLigAtoms.map(a => ({ x: a.x, y: a.y, z: a.z }));
+        dockLoaded = true;
         if (dockShowSurf) {
           viewerDock.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.48, color: getPocketSurfaceColor() }, { resi: pocketResidues });
         }
         viewerDock.zoomTo({ resi: [160, 206, 237] }, 500);
         viewerDock.spin(dockSpinning ? "y" : false, 0.55);
-        viewerDock.render();
+        applyDockOffsetInPlace();
       });
     }
     renderDockViewer();
@@ -1146,7 +1159,7 @@
     document.getElementById("dockSpinBtn").addEventListener("click", function () {
       dockSpinning = !dockSpinning;
       viewerDock.spin(dockSpinning ? "y" : false, 0.55);
-      this.textContent = dockSpinning ? "Pause Docking Spin" : "Resume Docking Spin";
+      this.textContent = dockSpinning ? "Pause Spin" : "Resume Spin";
       this.classList.toggle("active", dockSpinning);
     });
     function updateDockUI(val) {
@@ -1166,7 +1179,7 @@
         st.textContent = "Optimal Productive Fit";
         st.style.color = "var(--green)";
       }
-      renderDockViewer();
+      applyDockOffsetInPlace();
     }
     let dockAutoTimer = null;
     let dockPhase = 0;
