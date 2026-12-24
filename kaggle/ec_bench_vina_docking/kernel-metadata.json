@@ -1,0 +1,13 @@
+{
+  "id": "atulshukla2072/aithyra-vina-docking",
+  "title": "AITHYRA Vina Docking",
+  "code_file": "run_vina_docking.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

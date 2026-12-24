@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "runtime_sec": 155.19,
+  "n_fixed_triad": 3,
+  "designs": [
+    {
+      "name": "WT_IsPETase",
+      "seq_len": 265,
+      "seq_identity_vs_wt": 1.0,
+      "triad_preserved": true,
+      "mean_plddt": 0.9332,
+      "triad_plddt": 0.963,
+      "triad_ca_rmsd_angstrom": 0.0
+    },
+    {
+      "name": "DeNovo_TriadScaffold_1",
+      "seq_len": 265,
+      "seq_identity_vs_wt": 0.4906,
+      "triad_preserved": true,
+      "mean_plddt": 0.9138,
+      "triad_plddt": 0.9486,
+      "triad_ca_rmsd_angstrom": 0.1309
+    },
+    {
+      "name": "DeNovo_TriadScaffold_2",
+      "seq_len": 265,
+      "seq_identity_vs_wt": 0.4792,
+      "triad_preserved": true,
+      "mean_plddt": 0.923,
+      "triad_plddt": 0.9434,
+      "triad_ca_rmsd_angstrom": 0.0946
+    },
+    {
+      "name": "DeNovo_TriadScaffold_3",
+      "seq_len": 265,
+      "seq_identity_vs_wt": 0.4943,
+      "triad_preserved": true,
+      "mean_plddt": 0.9162,
+      "triad_plddt": 0.93,
+      "triad_ca_rmsd_angstrom": 0.1407
+    }
+  ]
+}

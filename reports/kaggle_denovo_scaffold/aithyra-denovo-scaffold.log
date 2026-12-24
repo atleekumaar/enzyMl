@@ -1,0 +1,80 @@
+[{"stream_name":"stderr","time":36.215311694,"data":"Cloning into '/tmp/denovo_exp/ProteinMPNN'...\n"}
+,{"stream_name":"stdout","time":48.638328482,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.638364035,"data":"chain_id_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":48.638370086,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.638374134,"data":"pssm_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":48.638379285,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.638383595,"data":"omit_AA_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":48.638387389,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.638390965,"data":"bias_AA_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":48.638394728,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.638398408,"data":"tied_positions_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":48.638402061,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.638405743,"data":"bias by residue dictionary is not loaded, or not provided\n"}
+,{"stream_name":"stdout","time":48.638411363,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.63841716,"data":"discarded {'bad_chars': 0, 'too_long': 0, 'bad_seq_length': 0}\n"}
+,{"stream_name":"stdout","time":48.638431898,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":48.638436125,"data":"Number of edges: 48\n"}
+,{"stream_name":"stdout","time":48.638440178,"data":"Training noise level: 0.2A\n"}
+,{"stream_name":"stdout","time":48.638443931,"data":"Generating sequences for: 6EQE\n"}
+,{"stream_name":"stdout","time":48.638456997,"data":"3 sequences of length 265 generated in 3.5373 seconds\n"}
+,{"stream_name":"stderr","time":52.29007106,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":102.709830179,"data":"\rLoading weights:   0%|          | 0/4498 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 18/4498 [00:02\u003c08:34,  8.71it/s]\rLoading weights:   4%|▍         | 189/4498 [00:02\u003c00:36, 118.63it/s]\rLoading weights:  15%|█▍        | 653/4498 [00:02\u003c00:07, 500.67it/s]\rLoading weights:  24%|██▍       | 1098/4498 [00:02\u003c00:03, 926.00it/s]\rLoading weights:  61%|██████    | 2723/4498 [00:02\u003c00:00, 2969.21it/s]\rLoading weights: 100%|██████████| 4498/4498 [00:02\u003c00:00, 1775.60it/s]\n"}
+,{"stream_name":"stderr","time":102.846305315,"data":"[transformers] \u001b[1mEsmForProteinFolding LOAD REPORT\u001b[0m from: facebook/esmfold_v1\n"}
+,{"stream_name":"stderr","time":102.84634343,"data":"Key                                | Status  | \n"}
+,{"stream_name":"stderr","time":102.846350361,"data":"-----------------------------------+---------+-\n"}
+,{"stream_name":"stderr","time":102.846356355,"data":"esm.contact_head.regression.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":102.846362372,"data":"esm.contact_head.regression.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":102.84636855,"data":"\n"}
+,{"stream_name":"stderr","time":102.846374232,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":102.846380202,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":191.165618993,"data":"{\n"}
+,{"stream_name":"stdout","time":191.165661471,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":191.165680611,"data":"  \"runtime_sec\": 155.19,\n"}
+,{"stream_name":"stdout","time":191.165686518,"data":"  \"n_fixed_triad\": 3,\n"}
+,{"stream_name":"stdout","time":191.165694833,"data":"  \"designs\": [\n"}
+,{"stream_name":"stdout","time":191.165697515,"data":"    {\n"}
+,{"stream_name":"stdout","time":191.165699867,"data":"      \"name\": \"WT_IsPETase\",\n"}
+,{"stream_name":"stdout","time":191.165702509,"data":"      \"seq_len\": 265,\n"}
+,{"stream_name":"stdout","time":191.165704991,"data":"      \"seq_identity_vs_wt\": 1.0,\n"}
+,{"stream_name":"stdout","time":191.165707517,"data":"      \"triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":191.165709924,"data":"      \"mean_plddt\": 0.9332,\n"}
+,{"stream_name":"stdout","time":191.165712348,"data":"      \"triad_plddt\": 0.963,\n"}
+,{"stream_name":"stdout","time":191.165714861,"data":"      \"triad_ca_rmsd_angstrom\": 0.0\n"}
+,{"stream_name":"stdout","time":191.165717393,"data":"    },\n"}
+,{"stream_name":"stdout","time":191.165719668,"data":"    {\n"}
+,{"stream_name":"stdout","time":191.16572197,"data":"      \"name\": \"DeNovo_TriadScaffold_1\",\n"}
+,{"stream_name":"stdout","time":191.165724517,"data":"      \"seq_len\": 265,\n"}
+,{"stream_name":"stdout","time":191.165726967,"data":"      \"seq_identity_vs_wt\": 0.4906,\n"}
+,{"stream_name":"stdout","time":191.165729377,"data":"      \"triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":191.165731896,"data":"      \"mean_plddt\": 0.9138,\n"}
+,{"stream_name":"stdout","time":191.165734333,"data":"      \"triad_plddt\": 0.9486,\n"}
+,{"stream_name":"stdout","time":191.165736842,"data":"      \"triad_ca_rmsd_angstrom\": 0.1309\n"}
+,{"stream_name":"stdout","time":191.16573932,"data":"    },\n"}
+,{"stream_name":"stdout","time":191.16574162,"data":"    {\n"}
+,{"stream_name":"stdout","time":191.165743969,"data":"      \"name\": \"DeNovo_TriadScaffold_2\",\n"}
+,{"stream_name":"stdout","time":191.165746437,"data":"      \"seq_len\": 265,\n"}
+,{"stream_name":"stdout","time":191.165748776,"data":"      \"seq_identity_vs_wt\": 0.4792,\n"}
+,{"stream_name":"stdout","time":191.165751191,"data":"      \"triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":191.165753556,"data":"      \"mean_plddt\": 0.923,\n"}
+,{"stream_name":"stdout","time":191.165755938,"data":"      \"triad_plddt\": 0.9434,\n"}
+,{"stream_name":"stdout","time":191.16575833,"data":"      \"triad_ca_rmsd_angstrom\": 0.0946\n"}
+,{"stream_name":"stdout","time":191.165760728,"data":"    },\n"}
+,{"stream_name":"stdout","time":191.165762984,"data":"    {\n"}
+,{"stream_name":"stdout","time":191.165765264,"data":"      \"name\": \"DeNovo_TriadScaffold_3\",\n"}
+,{"stream_name":"stdout","time":191.165767664,"data":"      \"seq_len\": 265,\n"}
+,{"stream_name":"stdout","time":191.16577003,"data":"      \"seq_identity_vs_wt\": 0.4943,\n"}
+,{"stream_name":"stdout","time":191.165772384,"data":"      \"triad_preserved\": true,\n"}
+,{"stream_name":"stdout","time":191.165774751,"data":"      \"mean_plddt\": 0.9162,\n"}
+,{"stream_name":"stdout","time":191.16577711,"data":"      \"triad_plddt\": 0.93,\n"}
+,{"stream_name":"stdout","time":191.165779554,"data":"      \"triad_ca_rmsd_angstrom\": 0.1407\n"}
+,{"stream_name":"stdout","time":191.165782143,"data":"    }\n"}
+,{"stream_name":"stdout","time":191.165784478,"data":"  ]\n"}
+,{"stream_name":"stdout","time":191.165786757,"data":"}\n"}
+,{"stream_name":"stderr","time":197.656728666,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":197.656788335,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":197.908857651,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":197.908886441,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":198.689538054,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":199.724104232,"data":"[NbConvertApp] Writing 302947 bytes to __results__.html\n"}
+]

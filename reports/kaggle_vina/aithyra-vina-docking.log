@@ -1,0 +1,128 @@
+[{"stream_name":"stderr","time":42.210129681,"data":"W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)\n"}
+,{"stream_name":"stdout","time":48.358945757,"data":"(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 130198 files and directories currently installed.)\r\n"}
+,{"stream_name":"stdout","time":48.363585948,"data":"Preparing to unpack .../0-libboost-filesystem1.83-dev_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":48.386381369,"data":"Unpacking libboost-filesystem1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) over (1.83.0-2.1ubuntu3.2) ...\r\n"}
+,{"stream_name":"stdout","time":48.577291808,"data":"Preparing to unpack .../1-libboost-system1.83-dev_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":48.603027579,"data":"Unpacking libboost-system1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) over (1.83.0-2.1ubuntu3.2) ...\r\n"}
+,{"stream_name":"stdout","time":48.767480734,"data":"Preparing to unpack .../2-libboost-system1.83.0_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":48.802862962,"data":"Unpacking libboost-system1.83.0:amd64 (1.83.0-2.1ubuntu3.3) over (1.83.0-2.1ubuntu3.2) ...\r\n"}
+,{"stream_name":"stdout","time":48.97407709,"data":"Preparing to unpack .../3-libboost-atomic1.83-dev_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":49.001146451,"data":"Unpacking libboost-atomic1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) over (1.83.0-2.1ubuntu3.2) ...\r\n"}
+,{"stream_name":"stdout","time":49.173934231,"data":"Preparing to unpack .../4-libboost1.83-dev_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":49.203829775,"data":"Unpacking libboost1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) over (1.83.0-2.1ubuntu3.2) ...\r\n"}
+,{"stream_name":"stdout","time":160.071762168,"data":"Preparing to unpack .../5-libboost-filesystem1.83.0_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":160.111311566,"data":"Unpacking libboost-filesystem1.83.0:amd64 (1.83.0-2.1ubuntu3.3) over (1.83.0-2.1ubuntu3.2) ...\r\n"}
+,{"stream_name":"stdout","time":160.296883568,"data":"Preparing to unpack .../6-libboost-atomic1.83.0_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":160.330986565,"data":"Unpacking libboost-atomic1.83.0:amd64 (1.83.0-2.1ubuntu3.3) over (1.83.0-2.1ubuntu3.2) ...\r\n"}
+,{"stream_name":"stdout","time":160.462482702,"data":"Selecting previously unselected package libboost-program-options1.83.0:amd64.\r\n"}
+,{"stream_name":"stdout","time":160.476490088,"data":"Preparing to unpack .../7-libboost-program-options1.83.0_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":160.48564648,"data":"Unpacking libboost-program-options1.83.0:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.565751622,"data":"Selecting previously unselected package libboost-thread1.83.0:amd64.\r\n"}
+,{"stream_name":"stdout","time":160.578952056,"data":"Preparing to unpack .../8-libboost-thread1.83.0_1.83.0-2.1ubuntu3.3_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":160.588490428,"data":"Unpacking libboost-thread1.83.0:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.658572236,"data":"Selecting previously unselected package autodock-vina.\r\n"}
+,{"stream_name":"stdout","time":160.670874927,"data":"Preparing to unpack .../9-autodock-vina_1.2.5-2build1_amd64.deb ...\r\n"}
+,{"stream_name":"stdout","time":160.67621854,"data":"Unpacking autodock-vina (1.2.5-2build1) ...\r\n"}
+,{"stream_name":"stdout","time":160.808834191,"data":"Setting up libboost-program-options1.83.0:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.837452783,"data":"Setting up libboost1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.863336044,"data":"Setting up libboost-system1.83.0:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.888408729,"data":"Setting up libboost-thread1.83.0:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.914697224,"data":"Setting up libboost-filesystem1.83.0:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.942694326,"data":"Setting up libboost-atomic1.83.0:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":160.9747145,"data":"Setting up autodock-vina (1.2.5-2build1) ...\r\n"}
+,{"stream_name":"stdout","time":161.000352574,"data":"Setting up libboost-atomic1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":161.026399609,"data":"Setting up libboost-system1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":161.052094859,"data":"Setting up libboost-filesystem1.83-dev:amd64 (1.83.0-2.1ubuntu3.3) ...\r\n"}
+,{"stream_name":"stdout","time":161.081574658,"data":"Processing triggers for libc-bin (2.39-0ubuntu8.9) ...\r\n"}
+,{"stream_name":"stdout","time":161.374768197,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_5.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374793008,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.374797553,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374801995,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.374806125,"data":"/sbin/ldconfig.real: /usr/local/lib/libtcm.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374810336,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.374814142,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374818175,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.374913853,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_level_zero_v2.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374941762,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.374946286,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbbind_2_0.so.3 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374950532,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.374954796,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_loader.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374958502,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.37496202,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbb.so.12 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374966926,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.37497057,"data":"/sbin/ldconfig.real: /usr/local/lib/libumf.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.374974146,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.375001824,"data":"/sbin/ldconfig.real: /usr/local/lib/libur_adapter_opencl.so.0 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.37500803,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.37502574,"data":"/sbin/ldconfig.real: /usr/local/lib/libtcm_debug.so.1 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.375030127,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.375034153,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc_proxy.so.2 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.375038294,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.375091525,"data":"/sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.375098568,"data":"\r\n"}
+,{"stream_name":"stdout","time":161.375102834,"data":"/sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link\r\n"}
+,{"stream_name":"stdout","time":161.37510673,"data":"\r\n"}
+,{"stream_name":"stdout","time":162.435707055,"data":"Processing triggers for man-db (2.12.0-4build2) ...\r\n"}
+,{"stream_name":"stderr","time":164.628361567,"data":"Cloning into '/tmp/vina_exp/ProteinMPNN'...\n"}
+,{"stream_name":"stdout","time":175.896542978,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896571834,"data":"chain_id_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":175.896576223,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896584576,"data":"pssm_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":175.896588611,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896591092,"data":"omit_AA_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":175.896593305,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896595707,"data":"bias_AA_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":175.896597926,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896600134,"data":"tied_positions_jsonl is NOT loaded\n"}
+,{"stream_name":"stdout","time":175.896602401,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896604499,"data":"bias by residue dictionary is not loaded, or not provided\n"}
+,{"stream_name":"stdout","time":175.89660673,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896608892,"data":"discarded {'bad_chars': 0, 'too_long': 0, 'bad_seq_length': 0}\n"}
+,{"stream_name":"stdout","time":175.896611073,"data":"----------------------------------------\n"}
+,{"stream_name":"stdout","time":175.896613268,"data":"Number of edges: 48\n"}
+,{"stream_name":"stdout","time":175.896615396,"data":"Training noise level: 0.2A\n"}
+,{"stream_name":"stdout","time":175.896617513,"data":"Generating sequences for: 6EQE\n"}
+,{"stream_name":"stdout","time":175.896619681,"data":"3 sequences of length 265 generated in 3.3629 seconds\n"}
+,{"stream_name":"stderr","time":178.881823515,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":231.174028227,"data":"\rLoading weights:   0%|          | 0/4498 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 18/4498 [00:01\u003c07:35,  9.83it/s]\rLoading weights:   5%|▍         | 222/4498 [00:01\u003c00:27, 156.61it/s]\rLoading weights:  15%|█▌        | 677/4498 [00:02\u003c00:06, 567.71it/s]\rLoading weights:  35%|███▍      | 1560/4498 [00:02\u003c00:01, 1542.03it/s]\rLoading weights:  95%|█████████▌| 4294/4498 [00:02\u003c00:00, 5261.36it/s]\rLoading weights: 100%|██████████| 4498/4498 [00:02\u003c00:00, 2000.98it/s]\n"}
+,{"stream_name":"stderr","time":231.311991868,"data":"[transformers] \u001b[1mEsmForProteinFolding LOAD REPORT\u001b[0m from: facebook/esmfold_v1\n"}
+,{"stream_name":"stderr","time":231.312043644,"data":"Key                                | Status  | \n"}
+,{"stream_name":"stderr","time":231.312048929,"data":"-----------------------------------+---------+-\n"}
+,{"stream_name":"stderr","time":231.312052836,"data":"esm.contact_head.regression.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":231.31205662,"data":"esm.contact_head.regression.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":231.312060249,"data":"\n"}
+,{"stream_name":"stderr","time":231.312063957,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":231.312067618,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":493.361184139,"data":"{\n"}
+,{"stream_name":"stdout","time":493.361253068,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":493.361259719,"data":"  \"runtime_sec\": 459.87,\n"}
+,{"stream_name":"stdout","time":493.361264156,"data":"  \"docking\": [\n"}
+,{"stream_name":"stdout","time":493.361268309,"data":"    {\n"}
+,{"stream_name":"stdout","time":493.361272363,"data":"      \"name\": \"Native_WT\",\n"}
+,{"stream_name":"stdout","time":493.361276704,"data":"      \"BHET_kcal_mol\": 19.76,\n"}
+,{"stream_name":"stdout","time":493.361281024,"data":"      \"MHET_kcal_mol\": 14.08\n"}
+,{"stream_name":"stdout","time":493.36128518,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.361290979,"data":"    {\n"}
+,{"stream_name":"stdout","time":493.361297938,"data":"      \"name\": \"MPNN_Design_1\",\n"}
+,{"stream_name":"stdout","time":493.361300868,"data":"      \"BHET_kcal_mol\": 19.82,\n"}
+,{"stream_name":"stdout","time":493.361303644,"data":"      \"MHET_kcal_mol\": 15.64\n"}
+,{"stream_name":"stdout","time":493.361306409,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.361309184,"data":"    {\n"}
+,{"stream_name":"stdout","time":493.361323754,"data":"      \"name\": \"MPNN_Design_2\",\n"}
+,{"stream_name":"stdout","time":493.36132868,"data":"      \"BHET_kcal_mol\": 25.15,\n"}
+,{"stream_name":"stdout","time":493.361333499,"data":"      \"MHET_kcal_mol\": 20.65\n"}
+,{"stream_name":"stdout","time":493.361338506,"data":"    },\n"}
+,{"stream_name":"stdout","time":493.361343131,"data":"    {\n"}
+,{"stream_name":"stdout","time":493.361347136,"data":"      \"name\": \"MPNN_Design_3\",\n"}
+,{"stream_name":"stdout","time":493.361356602,"data":"      \"BHET_kcal_mol\": -1.164,\n"}
+,{"stream_name":"stdout","time":493.361361045,"data":"      \"MHET_kcal_mol\": -0.536\n"}
+,{"stream_name":"stdout","time":493.36136558,"data":"    }\n"}
+,{"stream_name":"stdout","time":493.361369519,"data":"  ]\n"}
+,{"stream_name":"stdout","time":493.361373513,"data":"}\n"}
+,{"stream_name":"stderr","time":499.721788399,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":499.721829829,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":499.983987804,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":499.98401534,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":500.779036589,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":501.898234843,"data":"[NbConvertApp] Writing 316723 bytes to __results__.html\n"}
+]

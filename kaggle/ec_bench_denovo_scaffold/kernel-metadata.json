@@ -1,0 +1,13 @@
+{
+  "id": "atulshukla2072/aithyra-denovo-scaffold",
+  "title": "AITHYRA DeNovo Scaffold",
+  "code_file": "run_denovo_scaffold.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

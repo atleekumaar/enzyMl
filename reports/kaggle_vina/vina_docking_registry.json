@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "runtime_sec": 459.87,
+  "docking": [
+    {
+      "name": "Native_WT",
+      "BHET_kcal_mol": 19.76,
+      "MHET_kcal_mol": 14.08
+    },
+    {
+      "name": "MPNN_Design_1",
+      "BHET_kcal_mol": 19.82,
+      "MHET_kcal_mol": 15.64
+    },
+    {
+      "name": "MPNN_Design_2",
+      "BHET_kcal_mol": 25.15,
+      "MHET_kcal_mol": 20.65
+    },
+    {
+      "name": "MPNN_Design_3",
+      "BHET_kcal_mol": -1.164,
+      "MHET_kcal_mol": -0.536
+    }
+  ]
+}

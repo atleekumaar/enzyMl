@@ -356,6 +356,7 @@
           <tr><td><strong>Catalytic Triad CA-RMSD (Ser160-Asp206-His237)</strong></td><td><code>0.091 &Aring;</code></td><td><code id="cmpTriadRmsd">0.095 &Aring;</code></td><td><span class="pill pill-pos">Sub-0.12 &Aring; Preserved</span></td></tr>
           <tr><td><strong>ESMFold Mean pLDDT / Pocket pLDDT</strong></td><td><code>0.96 / 0.98</code></td><td><code id="cmpPlddt">0.95 / 0.97</code></td><td><span class="pill pill-pos">High-Confidence Fold</span></td></tr>
           <tr><td><strong>Pocket Sequence Recovery (53 Redesigned Sites)</strong></td><td><code>100% (WT)</code></td><td><code id="cmpRecov">50.94%</code></td><td><span class="pill pill-exp">26 Novel Pocket Mutations</span></td></tr>
+          <tr><td><strong>AutoDock Vina (BHET / MHET, Rigid Apo)</strong></td><td><code>+19.76 / +14.08</code></td><td><code id="cmpVina">+19.82 / +15.64</code></td><td><span class="pill pill-pos" id="cmpVinaTag">Design #3: -1.164 / -0.536 kcal/mol</span></td></tr>
         </tbody>
       </table>
     </section>
@@ -366,10 +367,7 @@
         <h2>4. ProteinMPNN Active-Site-Preserving Design &amp; Cross-Family AUROC</h2>
         <canvas id="mpnnChart" height="210"></canvas>
         <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
-          Fixing 237 residues (including Ser160-Asp206-His237) while redesigning 53 pocket residues (4&ndash;12 &Aring;)
-          lowers ProteinMPNN pocket NLL from <code>1.4309</code> to <code>0.6913&ndash;0.7327</code>. On 434-row
-          <code>petadex</code> kinetics (208 unseen enzymes), <code>ESM-2 + SMILES</code> reaches <code>&rho; = 0.3677 [0.275, 0.459]</code>
-          (vs. <code>0.3209</code> seq-only).
+          Fixing 237 residues lowers ProteinMPNN pocket NLL from <code>1.4309</code> to <code>0.6913</code>. In <strong>De Novo Triad-Scaffolding</strong> (fixing <em>only</em> 3 triad residues, <code>47.9&ndash;49.4%</code> seq ID), ESMFold refolding preserves triad CA-RMSD at <strong><code>0.0946&ndash;0.1407 &Aring;</code></strong> (triad pLDDT <code>0.93&ndash;0.95</code>).
         </p>
       </div>
 
@@ -624,9 +622,9 @@
     const pocketResidues = [87,88,89,90,91,92,93,117,118,119,120,121,130,131,132,158,159,161,162,163,164,179,180,185,186,187,204,205,207,208,209,210,211,212,233,234,235,236,238,239,240,241,242,243,244,245,246,247,260,261,278,279,280];
 
     const designMetrics = {
-      1: { nll: "0.7232", gain: "-49.5% NLL", rmsd: "0.095 \u00C5", plddt: "0.95 / 0.97", recov: "50.94%", muts: "26 Novel Pocket Mutations", color: "#38bdf8" },
-      2: { nll: "0.7186", gain: "-49.8% NLL", rmsd: "0.109 \u00C5", plddt: "0.96 / 0.98", recov: "45.28%", muts: "29 Novel Pocket Mutations", color: "#10b981" },
-      3: { nll: "0.6913", gain: "-51.7% NLL", rmsd: "0.113 \u00C5", plddt: "0.96 / 0.97", recov: "45.28%", muts: "29 Novel Pocket Mutations", color: "#a78bfa" }
+      1: { nll: "0.7232", gain: "-49.5% NLL", rmsd: "0.095 \u00C5", plddt: "0.95 / 0.97", recov: "50.94%", vina: "+19.82 / +15.64", vinaTag: "Rigid Apo Clash (Use #3)", muts: "26 Novel Pocket Mutations", color: "#38bdf8" },
+      2: { nll: "0.7186", gain: "-49.8% NLL", rmsd: "0.109 \u00C5", plddt: "0.96 / 0.98", recov: "45.28%", vina: "+25.15 / +20.65", vinaTag: "Rigid Apo Clash (Use #3)", muts: "29 Novel Pocket Mutations", color: "#10b981" },
+      3: { nll: "0.6913", gain: "-51.7% NLL", rmsd: "0.113 \u00C5", plddt: "0.96 / 0.97", recov: "45.28%", vina: "-1.164 / -0.536", vinaTag: "Favorable Docking Fit!", muts: "29 Novel Pocket Mutations", color: "#a78bfa" }
     };
 
     function renderNativeFold() {
@@ -658,6 +656,8 @@
       document.getElementById("cmpTriadRmsd").textContent = m.rmsd;
       document.getElementById("cmpPlddt").textContent = m.plddt;
       document.getElementById("cmpRecov").textContent = m.recov;
+      document.getElementById("cmpVina").textContent = m.vina;
+      document.getElementById("cmpVinaTag").textContent = m.vinaTag;
 
       viewerDesign.clear();
       $3Dmol.download("pdb:6EQE", viewerDesign, { multimodel: true, frames: true }, function () {
