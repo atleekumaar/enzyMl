@@ -43,10 +43,34 @@ All heavy GPU experiments were executed on **Kaggle Tesla T4 GPUs** using **Hugg
 ## Interactive 3D Simulator (`docs/index.html`)
 
 Hosted directly from `/docs` on `main` at **[https://atleekumaar.github.io/enzyMl/](https://atleekumaar.github.io/enzyMl/)**:
-- **3D Pocket & Mutation Simulator (`6EQE`, `4EB0`, `4CG1`):** Click any variant (`S238F`, `R280A`, triad knockouts `S160A/H237A/D206A`) for instant in-place 3D zoom, dashed distance-to-triad Å lines, `Spectrum / B-Factor` modes, and theme-aware pocket surfaces (black in Light Mode, white in Dark Mode).
-- **Live Catalytic-Gated Optimization & CSV Export:** Toggle the catalytic gate, adjust pocket proximity weight (`1.00×–1.35×`), simulate Round 1 → Round 2 feedback, click any table row to sync 3D & Triage, and download `enzyml_ranked_candidates.csv`.
-- **Dual 3D Fold Comparison & 53-Site Selector:** Spin Native *Is*PETase beside `ProteinMPNN + ESMFold` Designs #1–#3, switch `Triad / B-Factor / Pocket Diff` coloring, and jump to any of the 53 pocket residues.
-- **`5XH3` In-Place Auto-Docking, Pareto Evolution, 434-Row Scatter & Mutant Triage:** Real-time `HEMT` PET-analog sliding (`▶ Auto-Docking`), `▶ Auto-Play` Pareto evolution, substrate-filtered `petadex` scatter (`n=434`), and instant variant triage (`PASS / ABSTAIN / BLOCKED`).
+
+| Module | Interactive Capability | Key Controls & Features |
+|---|---|---|
+| **1. 3D Catalytic Pocket** | Inspect *Is*PETase (`6EQE`), LCC (`4EB0`), TfCut2 (`4CG1`) | Instant PDB cache, `Spectrum / B-Factor` modes, dashed Å distance-to-triad, theme-aware pocket surface |
+| **2. Live Optimization Loop** | Catalytic-gated variant prioritization | `Triad Gate ON/OFF`, pocket weight slider (`1.00×–1.35×`), `R1 → R2` feedback, row-click 3D sync, CSV export |
+| **3. Dual 3D Fold Comparison** | Native vs. `ProteinMPNN + ESMFold` Designs #1–#3 | Side-by-side spinning folds, `Triad / B-Factor / Pocket Diff` coloring, 53-site pocket jump selector |
+| **4–6. Benchmarks & Abstention** | `EC-Bench`, `ProteinMPNN`, & Risk–Coverage | `test_ec` / `price-149` (`100%` vs `30%`), `ESM-2 35M vs 650M` tab, live Risk–Coverage threshold slider |
+| **7–8. Kinetics & `434`-Row Scatter** | `petadex` (`0.6211`), `30/50/70%` splits, `ProteinGym` | Substrate dropdown (`BHET`, `pNP-*`, etc.), `MLP` vs `Ridge` overlay, `30`-assay DMS bar chart |
+| **9–12. Docking, Pareto, Triage & *De Novo*** | `5XH3` `HEMT` docking, Evolution, Triage, `Vina` | Real-time `▶ Auto-Docking`, `▶ Auto-Play` Pareto, `1–290` scanner, `Vina` & *De Novo* RMSD explorer |
+
+---
+
+## Visual Summary (300 DPI Research Figures)
+
+### 1. EC-Bench Homology Drop (`100%` vs. `30%` Identity & `price-149`)
+![EC-Bench Homology Drop](reports/figures/fig1_ecbench_homology_drop.png)
+
+### 2. Calibrated Enzyme Gate (`AUROC 0.9829`) & Selective Abstention
+![Calibration and Abstention](reports/figures/fig2_calibration_and_abstention.png)
+
+### 3. Sequence vs. 3D Structure Fusion (`Leave-One-Family-Out`)
+![Sequence vs Structure Fusion](reports/figures/fig3_seq_struct_fusion.png)
+
+### 4. Kinetics Benchmark (`SaProt + 3D Contacts`) & Low-Homology Identity Splits
+![SOTA Kinetics and Identity Splits](reports/figures/fig4_sota_kinetics_and_splits.png)
+
+### 5. `AutoDock Vina` (`BHET / MHET`) & *De Novo* Triad-Scaffolding (`ESMFold`)
+![AutoDock Vina and De Novo Scaffolding](reports/figures/fig5_design_denovo_and_vina.png)
 
 ---
 
