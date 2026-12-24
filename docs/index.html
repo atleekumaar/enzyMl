@@ -228,6 +228,7 @@
     <a href="#sec9">9. 3D Docking</a>
     <a href="#sec10">10. Pareto</a>
     <a href="#sec11">11. Mutant Triage</a>
+    <a href="#sec12">12. De Novo &amp; Vina</a>
   </nav>
 
   <main>
@@ -509,6 +510,19 @@
         <div><span>AlphaFold pLDDT</span><strong id="trPlddt">98.69</strong></div>
         <div><span>ESM-2 650M PLL</span><strong id="trPll">+0.2812</strong></div>
       </div>
+    </section>
+
+    <!-- 12. De Novo Triad-Scaffolding & AutoDock Vina Binding Explorer -->
+    <section class="card" id="sec12">
+      <h2>12. <em>De Novo</em> Triad-Scaffolding &amp; <code>AutoDock Vina</code> Binding Explorer</h2>
+      <div class="controls" id="dnv-buttons">
+        <button class="active" data-dnv="vina">AutoDock Vina (BHET &amp; MHET, kcal/mol)</button>
+        <button data-dnv="denovo">De Novo Triad-Scaffolding (ESMFold RMSD &amp; pLDDT)</button>
+      </div>
+      <canvas id="dnvChart" height="115"></canvas>
+      <p id="dnvCaption" style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
+        Rigid <code>ESMFold</code> apo-pocket docking (20&times;20&times;20 &Aring; box centered on Ser160-Asp206-His237): <strong>MPNN Design #3</strong> is the only candidate achieving favorable negative binding energy for both <code>BHET (-1.164 kcal/mol)</code> and <code>MHET (-0.536 kcal/mol)</code>.
+      </p>
     </section>
   </main>
 
@@ -1419,6 +1433,47 @@
       const nextLight = !document.body.classList.contains("light-theme");
       localStorage.setItem("enzyml_theme", nextLight ? "light" : "dark");
       applyTheme(nextLight);
+    });
+
+    // 12. De Novo Triad-Scaffolding & AutoDock Vina Explorer
+    const dnvDatasets = {
+      vina: {
+        labels: ["Native WT", "MPNN Design #1", "MPNN Design #2", "MPNN Design #3 (Best)"],
+        ds: [
+          { label: "BHET (kcal/mol, Lower = Better)", data: [19.76, 19.82, 25.15, -1.164], backgroundColor: ["#64748b", "#f59e0b", "#ef4444", "#10b981"], borderRadius: 5 },
+          { label: "MHET (kcal/mol, Lower = Better)", data: [14.08, 15.64, 20.65, -0.536], backgroundColor: ["#94a3b8", "#fbbf24", "#f87171", "#38bdf8"], borderRadius: 5 }
+        ],
+        caption: "Rigid ESMFold apo-pocket docking (20\u00D720\u00D720 \u00C5 box centered on Ser160-Asp206-His237): MPNN Design #3 is the only candidate achieving favorable negative binding energy for both BHET (-1.164 kcal/mol) and MHET (-0.536 kcal/mol)."
+      },
+      denovo: {
+        labels: ["WT IsPETase", "DeNovo_Scaffold_1 (49.1% ID)", "DeNovo_Scaffold_2 (47.9% ID)", "DeNovo_Scaffold_3 (49.4% ID)"],
+        ds: [
+          { label: "Triad pLDDT", data: [0.9630, 0.9486, 0.9434, 0.9300], backgroundColor: "#10b981", borderRadius: 5 },
+          { label: "Mean pLDDT", data: [0.9332, 0.9138, 0.9230, 0.9162], backgroundColor: "#38bdf8", borderRadius: 5 },
+          { label: "Triad CA-RMSD (\u00C5)", data: [0.0, 0.1309, 0.0946, 0.1407], backgroundColor: "#a78bfa", borderRadius: 5 }
+        ],
+        caption: "De Novo Triad-Scaffolding (fixing ONLY 3 triad residues, redesigning 262/265 scaffold positions): ESMFold confirms 100% triad preservation with 0.0946\u20130.1407 \u00C5 CA-RMSD at <50% sequence identity."
+      }
+    };
+    const dnvChart = new Chart(document.getElementById("dnvChart"), {
+      type: "bar",
+      data: { labels: dnvDatasets.vina.labels, datasets: dnvDatasets.vina.ds },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "#9aa7c7" } } },
+        scales: { y: { grid: { color: "#25304f" }, ticks: { color: "#9aa7c7" } }, x: { grid: { display: false }, ticks: { color: "#9aa7c7" } } }
+      }
+    });
+    document.querySelectorAll("#dnv-buttons button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#dnv-buttons button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cfg = dnvDatasets[btn.dataset.dnv];
+        dnvChart.data.labels = cfg.labels;
+        dnvChart.data.datasets = cfg.ds;
+        dnvChart.update();
+        document.getElementById("dnvCaption").textContent = cfg.caption;
+      });
     });
   </script>
 </body>
