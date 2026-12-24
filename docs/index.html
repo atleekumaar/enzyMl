@@ -1124,6 +1124,10 @@
         dockLigAtoms[i].y = dockLigBase[i].y + dockOffset * 0.5;
         dockLigAtoms[i].z = dockLigBase[i].z + dockOffset * 0.6;
       }
+      viewerDock.setStyle({ hetflag: true, not: { resn: ["HOH", "SO4", "CL", "NA"] } }, {
+        stick: { colorscheme: "greenCarbon", radius: 0.46 },
+        sphere: { color: "#059669", radius: 0.48, opacity: 0.85 }
+      });
       viewerDock.render();
     }
 
