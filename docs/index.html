@@ -1410,8 +1410,8 @@
           v.render();
         }
       });
-      if (mainShowSurface) render3D(currentPdb, currentTriad, currentPdb === "6EQE" ? selectedMut.pos : null, selectedMut.isCat);
-      if (showSurface) { renderNativeFold(); renderDesignFold(activeDesignIdx); }
+      if (mainShowSurface) { mainLastSurfState = false; render3D(currentPdb, currentTriad, currentPdb === "6EQE" ? selectedMut.pos : null, selectedMut.isCat); }
+      if (showSurface) { nativeSurfState = false; designSurfState = false; renderNativeFold(); renderDesignFold(activeDesignIdx); }
       if (dockShowSurf) renderDockViewer();
     }
     if (localStorage.getItem("enzyml_theme") === "light") applyTheme(true);
