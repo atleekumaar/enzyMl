@@ -40,6 +40,28 @@ All heavy GPU experiments were executed on **Kaggle Tesla T4 GPUs** using **Hugg
 
 ---
 
+## Important Comparison Tables
+
+### A. Substrate-Conditioned Kinetics & Low-Homology Splits (`petadex`, `n=434`, `186/186` 3D Contact Maps)
+
+| Holdout Split (Clusters) | Ridge | `DLKcat`-Attn | `UniKP`-Tree | `ESM-2 + 3D Contacts` | `SaProt-650M` MLP | **Fused `3D + SaProt + ESM-2` MLP** |
+|---|---:|---:|---:|---:|---:|---:|
+| **Enzyme-Group (`208`)** | `0.4582` | `0.5935` | `0.5976` | `0.5898` | `0.6163` | **`0.6211 [0.5468, 0.6843]`** |
+| **70% Identity (`108`)** | `0.2507` | `0.4880` | `0.4661` | `0.4239` | **`0.4907`** | `0.4883` |
+| **30% Identity (`89`)** | `0.2543` | `0.2336` | `0.2652` | `0.2729` | **`0.2734`** | `0.2725` |
+
+### B. Pocket Redesign, *De Novo* Triad-Scaffolding & `AutoDock Vina` Docking
+
+| Candidate | Design Scope | Seq ID vs. WT | Triad CA-RMSD | Mean / Triad pLDDT | `BHET` / `MHET` Vina (kcal/mol) |
+|---|---|---:|---:|---:|---:|
+| **`Native_WT` (`6EQE`)** | Reference | `100.0%` | `0.091 Å` | `0.96 / 0.98` | `+19.76 / +14.08` (apo clash) |
+| **`MPNN_Design_1`** | `53` pocket (`237` fixed) | `50.94%` (pocket) | `0.095 Å` | `0.95 / 0.97` | `+19.82 / +15.64` (apo clash) |
+| **`MPNN_Design_2`** | `53` pocket (`237` fixed) | `45.28%` (pocket) | `0.109 Å` | `0.96 / 0.98` | `+25.15 / +20.65` (apo clash) |
+| **`MPNN_Design_3`** | `53` pocket (`237` fixed) | `45.28%` (pocket) | `0.113 Å` | `0.96 / 0.97` | **`-1.164 / -0.536` (Favorable)** |
+| **`DeNovo_TriadScaffold_2`** | `262` scaffold (**`3` triad fixed**) | `47.92%` (full) | **`0.0946 Å`** | `0.923 / 0.943` | — |
+
+---
+
 ## Interactive 3D Simulator (`docs/index.html`)
 
 Hosted directly from `/docs` on `main` at **[https://atleekumaar.github.io/enzyMl/](https://atleekumaar.github.io/enzyMl/)**:
