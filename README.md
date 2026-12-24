@@ -1,52 +1,68 @@
-# enzyMl: Mutation-Aware AI Enzyme Discovery & Engineering
+# enzyMl — Mutation-Aware AI Enzyme Discovery, Kinetics & 3D Engineering Platform
 
-A reproducible research codebase auditing and reproducing [EC-Bench](https://github.com/dsaeedeh/EC-Bench) (Davoudi et al., *Bioinformatics Advances*, 2026; MIT License), extended into a **mutation-aware, structure-guided enzyme engineering framework** integrating **Squidly 3B**, **AlphaFold 3D pocket geometry**, **ESM-2 650M**, **ProteinMPNN**, and **EnzymeEngineeringDB (EnzEngDB V6)** for PET hydrolase bioremediation.
+[![Live 3D Simulator](https://img.shields.io/badge/Live_Simulator-GitHub_Pages-10b981?style=flat-square)](https://atleekumaar.github.io/enzyMl/)
+[![Tests](https://img.shields.io/badge/Unit_Tests-19_Passed_(CPU)-38bdf8?style=flat-square)](tests/)
+[![Compute](https://img.shields.io/badge/Heavy_Compute-Kaggle_T4_GPU_%2B_HF_Streaming-a78bfa?style=flat-square)](kaggle/)
 
-> **Live Interactive 3D Simulator & Research Explorer:** Enable GitHub Pages on `/docs` (`https://atleekumaar.github.io/enzyMl/`) or open [docs/index.html](docs/index.html) to interactively inspect *Is*PETase (`6EQE`), LCC (`4EB0`), and TfCut2 (`4CG1`) in 3D, click mutations to zoom onto active-site pockets, and test the live **Module E Catalytic-Gated Iterative Optimization Loop**.
+**enzyMl** is a reproducible computational protein engineering framework that extends [EC-Bench](https://github.com/dsaeedeh/EC-Bench) (Davoudi et al., *Bioinformatics Advances*, 2026; MIT License) into an end-to-end **enzyme discovery, catalytic-site verification, substrate-conditioned kinetics, and active-site-preserving protein design** system, demonstrated on **PET hydrolase bioremediation**.
+
+> **Live 12-Module Interactive 3D Simulator:** **[https://atleekumaar.github.io/enzyMl/](https://atleekumaar.github.io/enzyMl/)**  
+> Inspect *Is*PETase (`6EQE`), LCC (`4EB0`), TfCut2 (`4CG1`), and PET-analog co-crystal (`5XH3`) in spinning 3D, run in-place `▶ Auto-Docking`, compare Native vs. `ProteinMPNN + ESMFold` folds side-by-side, filter `434` out-of-fold kinetics predictions, simulate `Triad-Gated` Pareto evolution, triage variants, and export ranked CSVs (with instant in-memory PDB caching and Dark/Light theme support).
 
 ---
 
-## Key Verified Findings (Kaggle Tesla T4 GPU & CPU)
+## Impact & What We Built
 
-| Component / Experiment | Baseline / Method | Verified Result | Report |
+1. **Exposed Homology & Evolution Failure Modes:** Quantified how EC predictors collapse under `30%` sequence-identity and `price-149` splits, and proved that zero-shot `ESM-2 650M` likelihood works on natural *Is*PETase variants (`ρ = 0.8076`) but fails on non-natural directed-evolution substrates in `EnzEngDB V6` (`ρ = -0.1759`).
+2. **Calibrated Screening & Abstention:** Built a temperature-scaled Enzyme Gate (`AUROC 0.9829`, ECE `-63%`) with selective risk–coverage abstention (`test_ec` L1 accuracy `0.7650 → 0.9468`).
+3. **Structure- & Substrate-Conditioned Kinetics (`ρ = 0.6211`):** Combined `186/186` `ESM-2` 3D contact maps + off-the-shelf `SaProt-650M` + `RDKit` Morgan/PhysChem features to beat `Ridge` (`0.4582`), `DLKcat`-style Cross-Attention (`0.5935`), and `UniKP`-style Tree Ensemble (`0.5976`) on `petadex` kinetics, and benchmarked true low-homology generalization (`30% / 50% / 70%` identity cluster holdouts).
+4. **Active-Site-Preserving & *De Novo* Design + Docking Validation:** Verified `100%` catalytic triad preservation across `ProteinMPNN` pocket redesigns (`0.095–0.113 Å` triad CA-RMSD), *de novo* triad-only scaffolding (`47.9–49.4%` identity, `0.0946–0.1407 Å` triad CA-RMSD), and `AutoDock Vina` (`BHET` `-1.164` / `MHET` `-0.536 kcal/mol` for `MPNN_Design_3`).
+
+---
+
+## Key Verified Findings & Provenance
+
+All heavy GPU experiments were executed on **Kaggle Tesla T4 GPUs** using **Hugging Face Hub streaming** (zero local dataset bloat), with raw JSON registries and logs archived under `reports/`.
+
+| Research Capability | Method / Dataset | Verified Result | Detailed Report |
 |---|---|---|---|
-| **EC-Bench 650M Scaling** | `ESM-2 650M` Centroid (80k HF stream) | `price-149` L4 wF1: `0.0274` (`35M`) &rarr; **`0.2461 [0.1756, 0.3146]`** | [REPRODUCIBILITY_REPORT.md](reports/REPRODUCIBILITY_REPORT.md) |
-| **Enzyme Screening & Abstention** | Calibrated Gate (`T=0.45`) + Cosine-Margin | Gate **AUROC `0.9829`**, ECE `-63%`; `test_ec` L1 **`0.765 -> 0.947`** | [EXTENSIONS_REPORT.md](reports/EXTENSIONS_REPORT.md) |
-| **Catalytic Triad Recovery** | `WRiegs/Squidly` (`esm2_t36_3B_UR50D`) | **9 / 9** exact catalytic triad matches vs. UniProt (`170.2s`) | [PART4_5_COMPLETION_REPORT.md](reports/PART4_5_COMPLETION_REPORT.md) |
-| **PETase Cross-Family Holdout** | Leave-One-Family-Out (`ESM-2` + 3D) | **AUROC `0.96–1.00`** (`Brier 0.0878` with 3D structure) | [PART4_5_COMPLETION_REPORT.md](reports/PART4_5_COMPLETION_REPORT.md) |
-| **New-to-Nature Evolution** | `EnzEngDB V6` (`n=36`, 15 scaffolds) | `ESM-2 650M PLL` **`Spearman ρ = -0.1759 [-0.4399, +0.1443]`** | [PART9_EVALUATION_REPORT.md](reports/PART9_EVALUATION_REPORT.md) |
-| **Active-Site-Preserving Design** | `ProteinMPNN` (`53` pocket, `237` fixed) | **100%** triad-preserved designs; pocket NLL `1.4309` &rarr; **`0.6913`** | [PART6_8_COMPLETION_REPORT.md](reports/PART6_8_COMPLETION_REPORT.md) |
-| **ESMFold Refolding Check** | `facebook/esmfold_v1` on Top 3 MPNN designs | **Triad CA-RMSD `0.095–0.113 Å`**, **Pocket pLDDT `0.97–0.98`** | [ESMFOLD_REFOLD_REPORT.md](reports/ESMFOLD_REFOLD_REPORT.md) |
-| ***De Novo* Triad-Scaffolding** | `ProteinMPNN` (only 3 triad residues fixed) + `ESMFold` | `47.9–49.4%` seq ID vs WT, **100% triad preserved (`0.095–0.141 Å`)** | [DENOVO_AND_VINA_REPORT.md](reports/DENOVO_AND_VINA_REPORT.md) |
-| **`AutoDock Vina` (`BHET/MHET`)** | Rigid apo `ESMFold` docking (`20×20×20 Å` box) | **`MPNN_Design_3`: `-1.164 / -0.536 kcal/mol`** (only non-clashing fit) | [DENOVO_AND_VINA_REPORT.md](reports/DENOVO_AND_VINA_REPORT.md) |
-| **Substrate-Conditioned Kinetics** | `petadex/petai-labels-kinetics` (`n=434`, 208 enzymes) | GroupKFold `ESM-2 + SMILES` Ridge **`ρ = 0.3677 [0.275, 0.459]`**; **Cross-Modal MLP (`ESM-2 + Morgan`) `ρ = 0.5776 [0.4975, 0.6467]`** | [PART2_TRAINABLE_KINETICS_REPORT.md](reports/PART2_TRAINABLE_KINETICS_REPORT.md) |
-| **Low-Homology Identity Splits** | Catalytic-Window (`GxSxG ±8aa`) + PhysChem MLP | Enzyme-Group **`ρ = 0.5772`**, 70% ID **`0.4043`**, 50% ID **`0.2530`**, **30% ID `0.3757 [0.288, 0.460]`** (vs `0.294` Ridge) | [PART3_CATALYTIC_SPLITS_REPORT.md](reports/PART3_CATALYTIC_SPLITS_REPORT.md) |
-| **SOTA Kinetics (`SaProt` + 3D)** | `UniKP`-Tree, `DLKcat`-Attn, `SaProt-650M` | **Fused `3D-Contacts + SaProt-650M` MLP `ρ = 0.6211 [0.547, 0.684]`** (vs `0.598` `UniKP`, `0.594` `DLKcat`); `30% ID`: **`0.2734`** | [SOTA_AND_30ASSAY_REPORT.md](reports/SOTA_AND_30ASSAY_REPORT.md) |
-| **30-Assay ProteinGym DMS** | `genbio-ai/ProteinGYM-DMS` (`n=3,600`, 30 assays) | `ESM-2 650M` Mean **`ρ = 0.2363`**, Mean **`Precision@10 = 0.4633`** | [SOTA_AND_30ASSAY_REPORT.md](reports/SOTA_AND_30ASSAY_REPORT.md) |
+| **EC-Bench Scaling (`80k` HF Stream)** | `ESM-2 650M` vs. `35M` Centroid | `price-149` L4 wF1: `0.0274` &rarr; **`0.2461 [0.1756, 0.3146]`** | [REPRODUCIBILITY_REPORT.md](reports/REPRODUCIBILITY_REPORT.md) |
+| **Calibrated Enzyme Gate** | Temperature Scaling (`T=0.45`) + Cosine Margin | **AUROC `0.9829`**, ECE `-63%`; `test_ec` L1 **`0.7650 → 0.9468`** | [EXTENSIONS_REPORT.md](reports/EXTENSIONS_REPORT.md) |
+| **Catalytic Triad Recovery** | `WRiegs/Squidly` (`esm2_t36_3B_UR50D`) | **`9 / 9`** exact catalytic triad matches vs. UniProt (`170.2 s`) | [PART4_5_COMPLETION_REPORT.md](reports/PART4_5_COMPLETION_REPORT.md) |
+| **PETase Cross-Family Holdout** | Leave-One-Family-Out (`ESM-2` + 3D) | **AUROC `0.96–1.00`**, **Brier `0.0878`** with 3D geometry | [PART4_5_COMPLETION_REPORT.md](reports/PART4_5_COMPLETION_REPORT.md) |
+| ***Is*PETase vs. New-to-Nature** | `ESM-2 650M PLL` (`6EQE` vs. `EnzEngDB V6`) | *Is*PETase **`ρ = 0.8076`** vs. `EnzEngDB` (`n=36`) **`ρ = -0.1759`** | [PART9_EVALUATION_REPORT.md](reports/PART9_EVALUATION_REPORT.md) |
+| **Large-Scale ProteinGym DMS** | `genbio-ai/ProteinGYM-DMS` (`30` assays, `n=3,600`) | Mean **`ρ = 0.2363`**, Mean **`Precision@10 = 0.4633`** (up to `0.80`) | [SOTA_AND_30ASSAY_REPORT.md](reports/SOTA_AND_30ASSAY_REPORT.md) |
+| **Kinetics (`SaProt` + 3D Contacts)** | `petadex` (`n=434`, `186/186` 3D contact maps) | **Fused `3D+SaProt` MLP `ρ = 0.6211 [0.547, 0.684]`** (vs `0.598` `UniKP`, `0.594` `DLKcat`) | [SOTA_AND_30ASSAY_REPORT.md](reports/SOTA_AND_30ASSAY_REPORT.md) |
+| **Low-Homology Identity Splits** | Catalytic `GxSxG ±8aa` + PhysChem MLP | Enzyme-Group **`0.5772`**, `70% ID` **`0.4991`**, `30% ID` **`0.2898–0.3757`** | [PART3_CATALYTIC_SPLITS_REPORT.md](reports/PART3_CATALYTIC_SPLITS_REPORT.md) |
+| **Pocket Design & ESMFold Refold** | `ProteinMPNN` (`53` pocket, `237` fixed) + `esmfold_v1` | Pocket NLL `1.4309` &rarr; **`0.6913`**, **Triad CA-RMSD `0.095–0.113 Å`**, pLDDT `0.97–0.98` | [ESMFOLD_REFOLD_REPORT.md](reports/ESMFOLD_REFOLD_REPORT.md) |
+| ***De Novo* Triad-Scaffolding** | `ProteinMPNN` (`3` triad fixed, `262` redesigned) | `47.9–49.4%` seq ID, **100% triad preserved (`0.0946–0.1407 Å`)** | [DENOVO_AND_VINA_REPORT.md](reports/DENOVO_AND_VINA_REPORT.md) |
+| **`AutoDock Vina` (`BHET / MHET`)** | Rigid apo `ESMFold` docking (`20×20×20 Å` box) | **`MPNN_Design_3`: `-1.164 / -0.536 kcal/mol`** (only non-clashing fit) | [DENOVO_AND_VINA_REPORT.md](reports/DENOVO_AND_VINA_REPORT.md) |
 
 ---
 
-## Visual Summary (300 DPI Paper Figures)
+## Interactive 3D Simulator (`docs/index.html`)
 
-### 1. EC-Bench Homology Drop (100% vs. 30% Identity & Price-149)
-![EC-Bench Homology Drop](reports/figures/fig1_ecbench_homology_drop.png)
-
-### 2. Calibrated Enzyme Gate & Selective Abstention Risk-Coverage
-![Calibration and Abstention](reports/figures/fig2_calibration_and_abstention.png)
-
-### 3. Sequence vs. Global 3D Structure vs. Concatenated Fusion
-![Sequence vs Structure Fusion](reports/figures/fig3_seq_struct_fusion.png)
+Hosted directly from `/docs` on `main` at **[https://atleekumaar.github.io/enzyMl/](https://atleekumaar.github.io/enzyMl/)**:
+- **3D Pocket & Mutation Simulator (`6EQE`, `4EB0`, `4CG1`):** Click any variant (`S238F`, `R280A`, triad knockouts `S160A/H237A/D206A`) for instant in-place 3D zoom, dashed distance-to-triad Å lines, `Spectrum / B-Factor` modes, and theme-aware pocket surfaces (black in Light Mode, white in Dark Mode).
+- **Live Catalytic-Gated Optimization & CSV Export:** Toggle the catalytic gate, adjust pocket proximity weight (`1.00×–1.35×`), simulate Round 1 → Round 2 feedback, click any table row to sync 3D & Triage, and download `enzyml_ranked_candidates.csv`.
+- **Dual 3D Fold Comparison & 53-Site Selector:** Spin Native *Is*PETase beside `ProteinMPNN + ESMFold` Designs #1–#3, switch `Triad / B-Factor / Pocket Diff` coloring, and jump to any of the 53 pocket residues.
+- **`5XH3` In-Place Auto-Docking, Pareto Evolution, 434-Row Scatter & Mutant Triage:** Real-time `HEMT` PET-analog sliding (`▶ Auto-Docking`), `▶ Auto-Play` Pareto evolution, substrate-filtered `petadex` scatter (`n=434`), and instant variant triage (`PASS / ABSTAIN / BLOCKED`).
 
 ---
 
-## Repository Structure
-- `docs/` — Phase A–F documentation + interactive GitHub Pages dashboard (`docs/index.html`)
-- `src/` — Modular, unit-tested Python package (`ecbench`, `gating`, `uncertainty`, `structure_features`, `fusion`, `bioremediation`)
-- `scripts/` — Verification & figure generation (`verify_bundled_baselines.py`, `generate_paper_figures.py`)
-- `tests/` — Unit tests (`test_metrics.py`, `test_extensions.py`)
-- `kaggle/` — Self-contained Kaggle GPU + Hugging Face streaming experiment kernels
-- `reports/` — Verified baseline CSVs, Kaggle GPU registries, 300 DPI figures, and reports
+## Repository Structure & Local Verification
 
-## Attribution & License
+- `src/` — Modular Python package (`ecbench`, `gating`, `uncertainty`, `structure_features`, `fusion`, `bioremediation`, `mutation`, `design`, `optimization`, `evaluation`)
+- `tests/` — CPU unit test suite (`19 passed in 21.22s`)
+- `kaggle/` — Self-contained Kaggle T4 GPU + Hugging Face streaming scripts
+- `reports/` — Raw Kaggle JSON registries, execution logs, 300 DPI figures, and experiment reports
+- `docs/` — Technical documentation + GitHub Pages simulator (`docs/index.html`, `docs/data/part2_oof_predictions.json`)
+- **[PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)** — Full step-by-step technical & scientific reference
+
+```powershell
+$env:PYTHONPATH="src"; pytest -q
+```
+
+## Attribution
 - Upstream benchmark reference: `dsaeedeh/EC-Bench` (MIT License, Copyright 2025 Saeedeh Davoudi).
-- All reproduced metrics and extensions are explicitly documented and separated from upstream reference code.
+- Integrated open-source tools & datasets: `WRiegs/Squidly`, `dauparas/ProteinMPNN`, `facebook/esm2_t33_650M_UR50D`, `facebook/esmfold_v1`, `westlake-repl/SaProt_650M_AF2`, `petadex/petai-labels-kinetics`, `genbio-ai/ProteinGYM-DMS`, and `fhalab/EnzymeEngineeringDB`.
