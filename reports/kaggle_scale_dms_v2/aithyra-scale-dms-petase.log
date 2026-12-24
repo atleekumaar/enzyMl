@@ -1,0 +1,261 @@
+[{"stream_name":"stderr","time":34.683259255,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":34.881018275,"data":"Repo card metadata block was not found. Setting CardData to empty.\n"}
+,{"stream_name":"stdout","time":35.846051397,"data":"[genbio-ai/ProteinGYM-DMS] keys=['sequences', 'labels', 'fold_id'], seq_type=str\n"}
+,{"stream_name":"stdout","time":41.479074337,"data":"ProteinGym (genbio-ai/ProteinGYM-DMS): 453 variants across 6 assays\n"}
+,{"stream_name":"stdout","time":41.479169889,"data":"Petadex kinetics: {\n"}
+,{"stream_name":"stdout","time":41.479208509,"data":"  \"dataset\": \"petadex/petai-labels-kinetics\",\n"}
+,{"stream_name":"stdout","time":41.479213906,"data":"  \"configs\": {\n"}
+,{"stream_name":"stdout","time":41.479217935,"data":"    \"labels\": {\n"}
+,{"stream_name":"stdout","time":41.479221276,"data":"      \"n_rows\": 500,\n"}
+,{"stream_name":"stdout","time":41.479224755,"data":"      \"keys\": [\n"}
+,{"stream_name":"stdout","time":41.479228331,"data":"        \"source_row_id\",\n"}
+,{"stream_name":"stdout","time":41.479232089,"data":"        \"seq_md5\",\n"}
+,{"stream_name":"stdout","time":41.479235842,"data":"        \"task\",\n"}
+,{"stream_name":"stdout","time":41.479239456,"data":"        \"variable\",\n"}
+,{"stream_name":"stdout","time":41.479243062,"data":"        \"unit\",\n"}
+,{"stream_name":"stdout","time":41.479246585,"data":"        \"substrate\",\n"}
+,{"stream_name":"stdout","time":41.479250651,"data":"        \"value\",\n"}
+,{"stream_name":"stdout","time":41.479254121,"data":"        \"is_negative\",\n"}
+,{"stream_name":"stdout","time":41.479258259,"data":"        \"ph\",\n"}
+,{"stream_name":"stdout","time":41.479261904,"data":"        \"temperature_c\",\n"}
+,{"stream_name":"stdout","time":41.479265656,"data":"        \"time_h\",\n"}
+,{"stream_name":"stdout","time":41.479269286,"data":"        \"ref\",\n"}
+,{"stream_name":"stdout","time":41.47927269,"data":"        \"curator\"\n"}
+,{"stream_name":"stdout","time":41.479275956,"data":"      ],\n"}
+,{"stream_name":"stdout","time":41.479279173,"data":"      \"sample\": [\n"}
+,{"stream_name":"stdout","time":41.479282432,"data":"        {\n"}
+,{"stream_name":"stdout","time":41.479287325,"data":"          \"source_row_id\": \"EX00001\",\n"}
+,{"stream_name":"stdout","time":41.479294827,"data":"          \"seq_md5\": \"f21de0ea2dcb603946ac9638d3076b59\",\n"}
+,{"stream_name":"stdout","time":41.479298971,"data":"          \"task\": \"quantitative\",\n"}
+,{"stream_name":"stdout","time":41.479301453,"data":"          \"variable\": \"kcat\",\n"}
+,{"stream_name":"stdout","time":41.479303874,"data":"          \"unit\": \"1/s\",\n"}
+,{"stream_name":"stdout","time":41.479306119,"data":"          \"substrate\": \"p-NP-C4\",\n"}
+,{"stream_name":"stdout","time":41.479308472,"data":"          \"value\": \"4.55\",\n"}
+,{"stream_name":"stdout","time":41.479311042,"data":"          \"is_negative\": \"False\",\n"}
+,{"stream_name":"stdout","time":41.479313423,"data":"          \"ph\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479315651,"data":"          \"temperature_c\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479317979,"data":"          \"time_h\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479320224,"data":"          \"ref\": \"10.1002/bit.25874\",\n"}
+,{"stream_name":"stdout","time":41.479322533,"data":"          \"curator\": \"None\"\n"}
+,{"stream_name":"stdout","time":41.479324701,"data":"        },\n"}
+,{"stream_name":"stdout","time":41.479336573,"data":"        {\n"}
+,{"stream_name":"stdout","time":41.479338944,"data":"          \"source_row_id\": \"EX00001\",\n"}
+,{"stream_name":"stdout","time":41.47934124,"data":"          \"seq_md5\": \"f21de0ea2dcb603946ac9638d3076b59\",\n"}
+,{"stream_name":"stdout","time":41.479343496,"data":"          \"task\": \"quantitative\",\n"}
+,{"stream_name":"stdout","time":41.479345691,"data":"          \"variable\": \"Km\",\n"}
+,{"stream_name":"stdout","time":41.479347872,"data":"          \"unit\": \"M\",\n"}
+,{"stream_name":"stdout","time":41.47935016,"data":"          \"substrate\": \"p-NP-C4\",\n"}
+,{"stream_name":"stdout","time":41.479352377,"data":"          \"value\": \"0.00085\",\n"}
+,{"stream_name":"stdout","time":41.479354596,"data":"          \"is_negative\": \"False\",\n"}
+,{"stream_name":"stdout","time":41.479356796,"data":"          \"ph\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479359104,"data":"          \"temperature_c\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479361282,"data":"          \"time_h\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479363476,"data":"          \"ref\": \"10.1002/bit.25874\",\n"}
+,{"stream_name":"stdout","time":41.479365677,"data":"          \"curator\": \"None\"\n"}
+,{"stream_name":"stdout","time":41.479368097,"data":"        }\n"}
+,{"stream_name":"stdout","time":41.479370182,"data":"      ]\n"}
+,{"stream_name":"stdout","time":41.479372289,"data":"    },\n"}
+,{"stream_name":"stdout","time":41.479374381,"data":"    \"source_table\": {\n"}
+,{"stream_name":"stdout","time":41.479376637,"data":"      \"n_rows\": 464,\n"}
+,{"stream_name":"stdout","time":41.479378787,"data":"      \"keys\": [\n"}
+,{"stream_name":"stdout","time":41.479381029,"data":"        \"Class\",\n"}
+,{"stream_name":"stdout","time":41.479383209,"data":"        \"Experiment_#\",\n"}
+,{"stream_name":"stdout","time":41.479385347,"data":"        \"Enzyme\",\n"}
+,{"stream_name":"stdout","time":41.479387476,"data":"        \"Species\",\n"}
+,{"stream_name":"stdout","time":41.479389631,"data":"        \"Uniprot\",\n"}
+,{"stream_name":"stdout","time":41.479391752,"data":"        \"GenBank\",\n"}
+,{"stream_name":"stdout","time":41.479393872,"data":"        \"AA_SEQ\",\n"}
+,{"stream_name":"stdout","time":41.479395984,"data":"        \"Substrate\",\n"}
+,{"stream_name":"stdout","time":41.479398342,"data":"        \"Substrate_SMILES\",\n"}
+,{"stream_name":"stdout","time":41.479400599,"data":"        \"Temperature\",\n"}
+,{"stream_name":"stdout","time":41.479402725,"data":"        \"pH\",\n"}
+,{"stream_name":"stdout","time":41.479404844,"data":"        \"Kcat_(/s)\",\n"}
+,{"stream_name":"stdout","time":41.479406962,"data":"        \"Km_(M)\",\n"}
+,{"stream_name":"stdout","time":41.479409076,"data":"        \"Kcat/Km_(/s/M)\",\n"}
+,{"stream_name":"stdout","time":41.479411234,"data":"        \"Paper_#\",\n"}
+,{"stream_name":"stdout","time":41.479413356,"data":"        \"Pubmed\",\n"}
+,{"stream_name":"stdout","time":41.479415563,"data":"        \"DOI\",\n"}
+,{"stream_name":"stdout","time":41.479417687,"data":"        \"Supplemental\"\n"}
+,{"stream_name":"stdout","time":41.479419842,"data":"      ],\n"}
+,{"stream_name":"stdout","time":41.479421915,"data":"      \"sample\": [\n"}
+,{"stream_name":"stdout","time":41.479424129,"data":"        {\n"}
+,{"stream_name":"stdout","time":41.479426228,"data":"          \"Class\": \"0.0-PET_WT \u0026 5.0-PBAT_WT\",\n"}
+,{"stream_name":"stdout","time":41.479429079,"data":"          \"Experiment_#\": \"EX00001\",\n"}
+,{"stream_name":"stdout","time":41.479433444,"data":"          \"Enzyme\": \"Cbotu_EstA\",\n"}
+,{"stream_name":"stdout","time":41.479435847,"data":"          \"Species\": \"Clostridium botulinum ATCC 3502\",\n"}
+,{"stream_name":"stdout","time":41.479438156,"data":"          \"Uniprot\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479440399,"data":"          \"GenBank\": \"KP859619\",\n"}
+,{"stream_name":"stdout","time":41.479443812,"data":"          \"AA_SEQ\": \"MAEPKAQGTQKVESSTTKKEVKDAEETIKIPTLEDIDNLIDSAEEVKSEEDINKMPPLKFPVEFPEVNTRSIIGGNNYPIVLVHGFMGFGRDELLGYKYWGGVVDLQEKLNASGHETYTA\",\n"}
+,{"stream_name":"stdout","time":41.479446428,"data":"          \"Substrate\": \"p-NP-C4\",\n"}
+,{"stream_name":"stdout","time":41.479448689,"data":"          \"Substrate_SMILES\": \"CCCC(=O)OC1=CC=C(C=C1)[N+](O)=O\",\n"}
+,{"stream_name":"stdout","time":41.479450981,"data":"          \"Temperature\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479453196,"data":"          \"pH\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479455402,"data":"          \"Kcat_(/s)\": \"4.55\",\n"}
+,{"stream_name":"stdout","time":41.479457609,"data":"          \"Km_(M)\": \"0.00085\",\n"}
+,{"stream_name":"stdout","time":41.479482021,"data":"          \"Kcat/Km_(/s/M)\": \"5350.0\",\n"}
+,{"stream_name":"stdout","time":41.479484408,"data":"          \"Paper_#\": \"1.0\",\n"}
+,{"stream_name":"stdout","time":41.479486631,"data":"          \"Pubmed\": \"26524601\",\n"}
+,{"stream_name":"stdout","time":41.479488859,"data":"          \"DOI\": \"https://doi.org/10.1002/bit.25874 \",\n"}
+,{"stream_name":"stdout","time":41.479491109,"data":"          \"Supplemental\": \"Table II\"\n"}
+,{"stream_name":"stdout","time":41.479493366,"data":"        },\n"}
+,{"stream_name":"stdout","time":41.479495494,"data":"        {\n"}
+,{"stream_name":"stdout","time":41.479497587,"data":"          \"Class\": \"0.0-PET_WT \u0026 5.0-PBAT_WT\",\n"}
+,{"stream_name":"stdout","time":41.479499857,"data":"          \"Experiment_#\": \"EX00002\",\n"}
+,{"stream_name":"stdout","time":41.479502047,"data":"          \"Enzyme\": \"Cbotu_EstA\",\n"}
+,{"stream_name":"stdout","time":41.479504242,"data":"          \"Species\": \"Clostridium botulinum ATCC 3502\",\n"}
+,{"stream_name":"stdout","time":41.479506512,"data":"          \"Uniprot\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479508687,"data":"          \"GenBank\": \"KP859619\",\n"}
+,{"stream_name":"stdout","time":41.479510959,"data":"          \"AA_SEQ\": \"MAEPKAQGTQKVESSTTKKEVKDAEETIKIPTLEDIDNLIDSAEEVKSEEDINKMPPLKFPVEFPEVNTRSIIGGNNYPIVLVHGFMGFGRDELLGYKYWGGVVDLQEKLNASGHETYTA\",\n"}
+,{"stream_name":"stdout","time":41.479513371,"data":"          \"Substrate\": \"p-NP-C2\",\n"}
+,{"stream_name":"stdout","time":41.47951556,"data":"          \"Substrate_SMILES\": \"CC(=O)OC1=CC=C(C=C1)[N+](O)=O\",\n"}
+,{"stream_name":"stdout","time":41.47951783,"data":"          \"Temperature\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479520073,"data":"          \"pH\": \"None\",\n"}
+,{"stream_name":"stdout","time":41.479522265,"data":"          \"Kcat_(/s)\": \"991.0\",\n"}
+,{"stream_name":"stdout","time":41.479524473,"data":"          \"Km_(M)\": \"0.0017\",\n"}
+,{"stream_name":"stdout","time":41.479526667,"data":"          \"Kcat/Km_(/s/M)\": \"583000.0\",\n"}
+,{"stream_name":"stdout","time":41.479528920999996,"data":"          \"Paper_#\": \"1.0\",\n"}
+,{"stream_name":"stdout","time":41.479531122,"data":"          \"Pubmed\": \"26524601\",\n"}
+,{"stream_name":"stdout","time":41.479533327,"data":"          \"DOI\": \"https://doi.org/10.1002/bit.25874 \",\n"}
+,{"stream_name":"stdout","time":41.47953594,"data":"          \"Supplemental\": \"Table II\"\n"}
+,{"stream_name":"stdout","time":41.479541912,"data":"        }\n"}
+,{"stream_name":"stdout","time":41.479545163,"data":"      ]\n"}
+,{"stream_name":"stdout","time":41.479548688,"data":"    }\n"}
+,{"stream_name":"stdout","time":41.479550832,"data":"  }\n"}
+,{"stream_name":"stdout","time":41.479552905,"data":"}\n"}
+,{"stream_name":"stderr","time":43.662930404,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":61.624752058,"data":"\rLoading weights:   0%|          | 0/539 [00:00\u003c?, ?it/s]\rLoading weights:   3%|▎         | 16/539 [00:00\u003c00:18, 28.57it/s]\rLoading weights: 100%|██████████| 539/539 [00:00\u003c00:00, 889.24it/s]\n"}
+,{"stream_name":"stdout","time":66.886594038,"data":"{\n"}
+,{"stream_name":"stdout","time":66.88663954,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":66.886643663,"data":"  \"runtime_sec\": 51.44,\n"}
+,{"stream_name":"stdout","time":66.88664644,"data":"  \"proteingym_source\": \"genbio-ai/ProteinGYM-DMS\",\n"}
+,{"stream_name":"stdout","time":66.886649173,"data":"  \"n_proteingym_variants\": 13,\n"}
+,{"stream_name":"stdout","time":66.8866515,"data":"  \"mean_spearman_rho\": null,\n"}
+,{"stream_name":"stdout","time":66.886653926,"data":"  \"proteingym_assays\": [],\n"}
+,{"stream_name":"stdout","time":66.886656266,"data":"  \"petadex_kinetics\": {\n"}
+,{"stream_name":"stdout","time":66.886658694,"data":"    \"dataset\": \"petadex/petai-labels-kinetics\",\n"}
+,{"stream_name":"stdout","time":66.886661198,"data":"    \"configs\": {\n"}
+,{"stream_name":"stdout","time":66.886663496,"data":"      \"labels\": {\n"}
+,{"stream_name":"stdout","time":66.886665802,"data":"        \"n_rows\": 500,\n"}
+,{"stream_name":"stdout","time":66.886668236,"data":"        \"keys\": [\n"}
+,{"stream_name":"stdout","time":66.886670492,"data":"          \"source_row_id\",\n"}
+,{"stream_name":"stdout","time":66.886672895,"data":"          \"seq_md5\",\n"}
+,{"stream_name":"stdout","time":66.886675187,"data":"          \"task\",\n"}
+,{"stream_name":"stdout","time":66.88667755,"data":"          \"variable\",\n"}
+,{"stream_name":"stdout","time":66.886679854,"data":"          \"unit\",\n"}
+,{"stream_name":"stdout","time":66.886682124,"data":"          \"substrate\",\n"}
+,{"stream_name":"stdout","time":66.886684424,"data":"          \"value\",\n"}
+,{"stream_name":"stdout","time":66.886686763,"data":"          \"is_negative\",\n"}
+,{"stream_name":"stdout","time":66.886689076,"data":"          \"ph\",\n"}
+,{"stream_name":"stdout","time":66.886691365,"data":"          \"temperature_c\",\n"}
+,{"stream_name":"stdout","time":66.886693655,"data":"          \"time_h\",\n"}
+,{"stream_name":"stdout","time":66.886695938,"data":"          \"ref\",\n"}
+,{"stream_name":"stdout","time":66.886698194,"data":"          \"curator\"\n"}
+,{"stream_name":"stdout","time":66.88670051,"data":"        ],\n"}
+,{"stream_name":"stdout","time":66.886702749,"data":"        \"sample\": [\n"}
+,{"stream_name":"stdout","time":66.886705074,"data":"          {\n"}
+,{"stream_name":"stdout","time":66.886707336,"data":"            \"source_row_id\": \"EX00001\",\n"}
+,{"stream_name":"stdout","time":66.886709751,"data":"            \"seq_md5\": \"f21de0ea2dcb603946ac9638d3076b59\",\n"}
+,{"stream_name":"stdout","time":66.886712216,"data":"            \"task\": \"quantitative\",\n"}
+,{"stream_name":"stdout","time":66.886714605,"data":"            \"variable\": \"kcat\",\n"}
+,{"stream_name":"stdout","time":66.886727024,"data":"            \"unit\": \"1/s\",\n"}
+,{"stream_name":"stdout","time":66.886729801,"data":"            \"substrate\": \"p-NP-C4\",\n"}
+,{"stream_name":"stdout","time":66.886732294,"data":"            \"value\": \"4.55\",\n"}
+,{"stream_name":"stdout","time":66.886734666,"data":"            \"is_negative\": \"False\",\n"}
+,{"stream_name":"stdout","time":66.886737046,"data":"            \"ph\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886739406,"data":"            \"temperature_c\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886741746,"data":"            \"time_h\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886744138,"data":"            \"ref\": \"10.1002/bit.25874\",\n"}
+,{"stream_name":"stdout","time":66.886746528,"data":"            \"curator\": \"None\"\n"}
+,{"stream_name":"stdout","time":66.886748886,"data":"          },\n"}
+,{"stream_name":"stdout","time":66.886751155,"data":"          {\n"}
+,{"stream_name":"stdout","time":66.886753395,"data":"            \"source_row_id\": \"EX00001\",\n"}
+,{"stream_name":"stdout","time":66.88675579,"data":"            \"seq_md5\": \"f21de0ea2dcb603946ac9638d3076b59\",\n"}
+,{"stream_name":"stdout","time":66.886758209,"data":"            \"task\": \"quantitative\",\n"}
+,{"stream_name":"stdout","time":66.886760582,"data":"            \"variable\": \"Km\",\n"}
+,{"stream_name":"stdout","time":66.886762932,"data":"            \"unit\": \"M\",\n"}
+,{"stream_name":"stdout","time":66.886765652,"data":"            \"substrate\": \"p-NP-C4\",\n"}
+,{"stream_name":"stdout","time":66.886768281,"data":"            \"value\": \"0.00085\",\n"}
+,{"stream_name":"stdout","time":66.886770684,"data":"            \"is_negative\": \"False\",\n"}
+,{"stream_name":"stdout","time":66.886773054,"data":"            \"ph\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886775423,"data":"            \"temperature_c\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886777842,"data":"            \"time_h\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886780234,"data":"            \"ref\": \"10.1002/bit.25874\",\n"}
+,{"stream_name":"stdout","time":66.886782588,"data":"            \"curator\": \"None\"\n"}
+,{"stream_name":"stdout","time":66.886784965,"data":"          }\n"}
+,{"stream_name":"stdout","time":66.886787295,"data":"        ]\n"}
+,{"stream_name":"stdout","time":66.88678955,"data":"      },\n"}
+,{"stream_name":"stdout","time":66.886791808,"data":"      \"source_table\": {\n"}
+,{"stream_name":"stdout","time":66.886794162,"data":"        \"n_rows\": 464,\n"}
+,{"stream_name":"stdout","time":66.886796553,"data":"        \"keys\": [\n"}
+,{"stream_name":"stdout","time":66.886798846,"data":"          \"Class\",\n"}
+,{"stream_name":"stdout","time":66.88680118,"data":"          \"Experiment_#\",\n"}
+,{"stream_name":"stdout","time":66.886803512,"data":"          \"Enzyme\",\n"}
+,{"stream_name":"stdout","time":66.886805894,"data":"          \"Species\",\n"}
+,{"stream_name":"stdout","time":66.886808199,"data":"          \"Uniprot\",\n"}
+,{"stream_name":"stdout","time":66.886810487,"data":"          \"GenBank\",\n"}
+,{"stream_name":"stdout","time":66.886812755,"data":"          \"AA_SEQ\",\n"}
+,{"stream_name":"stdout","time":66.886815062,"data":"          \"Substrate\",\n"}
+,{"stream_name":"stdout","time":66.886817362,"data":"          \"Substrate_SMILES\",\n"}
+,{"stream_name":"stdout","time":66.886819715,"data":"          \"Temperature\",\n"}
+,{"stream_name":"stdout","time":66.886822022,"data":"          \"pH\",\n"}
+,{"stream_name":"stdout","time":66.886824616,"data":"          \"Kcat_(/s)\",\n"}
+,{"stream_name":"stdout","time":66.886829221,"data":"          \"Km_(M)\",\n"}
+,{"stream_name":"stdout","time":66.886831653,"data":"          \"Kcat/Km_(/s/M)\",\n"}
+,{"stream_name":"stdout","time":66.886833998,"data":"          \"Paper_#\",\n"}
+,{"stream_name":"stdout","time":66.886836284,"data":"          \"Pubmed\",\n"}
+,{"stream_name":"stdout","time":66.886839722,"data":"          \"DOI\",\n"}
+,{"stream_name":"stdout","time":66.886842182,"data":"          \"Supplemental\"\n"}
+,{"stream_name":"stdout","time":66.886844504,"data":"        ],\n"}
+,{"stream_name":"stdout","time":66.886846724,"data":"        \"sample\": [\n"}
+,{"stream_name":"stdout","time":66.88684903,"data":"          {\n"}
+,{"stream_name":"stdout","time":66.88685128,"data":"            \"Class\": \"0.0-PET_WT \u0026 5.0-PBAT_WT\",\n"}
+,{"stream_name":"stdout","time":66.886854104,"data":"            \"Experiment_#\": \"EX00001\",\n"}
+,{"stream_name":"stdout","time":66.886856482,"data":"            \"Enzyme\": \"Cbotu_EstA\",\n"}
+,{"stream_name":"stdout","time":66.886858876,"data":"            \"Species\": \"Clostridium botulinum ATCC 3502\",\n"}
+,{"stream_name":"stdout","time":66.886861336,"data":"            \"Uniprot\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.88686372,"data":"            \"GenBank\": \"KP859619\",\n"}
+,{"stream_name":"stdout","time":66.886866164,"data":"            \"AA_SEQ\": \"MAEPKAQGTQKVESSTTKKEVKDAEETIKIPTLEDIDNLIDSAEEVKSEEDINKMPPLKFPVEFPEVNTRSIIGGNNYPIVLVHGFMGFGRDELLGYKYWGGVVDLQEKLNASGHETYTA\",\n"}
+,{"stream_name":"stdout","time":66.886868823,"data":"            \"Substrate\": \"p-NP-C4\",\n"}
+,{"stream_name":"stdout","time":66.886871205,"data":"            \"Substrate_SMILES\": \"CCCC(=O)OC1=CC=C(C=C1)[N+](O)=O\",\n"}
+,{"stream_name":"stdout","time":66.886873656,"data":"            \"Temperature\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886876021,"data":"            \"pH\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.88687836,"data":"            \"Kcat_(/s)\": \"4.55\",\n"}
+,{"stream_name":"stdout","time":66.886880735,"data":"            \"Km_(M)\": \"0.00085\",\n"}
+,{"stream_name":"stdout","time":66.886883087,"data":"            \"Kcat/Km_(/s/M)\": \"5350.0\",\n"}
+,{"stream_name":"stdout","time":66.886885489,"data":"            \"Paper_#\": \"1.0\",\n"}
+,{"stream_name":"stdout","time":66.886887827,"data":"            \"Pubmed\": \"26524601\",\n"}
+,{"stream_name":"stdout","time":66.886890188,"data":"            \"DOI\": \"https://doi.org/10.1002/bit.25874 \",\n"}
+,{"stream_name":"stdout","time":66.886892592,"data":"            \"Supplemental\": \"Table II\"\n"}
+,{"stream_name":"stdout","time":66.886894978,"data":"          },\n"}
+,{"stream_name":"stdout","time":66.886897246,"data":"          {\n"}
+,{"stream_name":"stdout","time":66.886899475,"data":"            \"Class\": \"0.0-PET_WT \u0026 5.0-PBAT_WT\",\n"}
+,{"stream_name":"stdout","time":66.886901894,"data":"            \"Experiment_#\": \"EX00002\",\n"}
+,{"stream_name":"stdout","time":66.886904353,"data":"            \"Enzyme\": \"Cbotu_EstA\",\n"}
+,{"stream_name":"stdout","time":66.886906756,"data":"            \"Species\": \"Clostridium botulinum ATCC 3502\",\n"}
+,{"stream_name":"stdout","time":66.886909154,"data":"            \"Uniprot\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886911494,"data":"            \"GenBank\": \"KP859619\",\n"}
+,{"stream_name":"stdout","time":66.886913882,"data":"            \"AA_SEQ\": \"MAEPKAQGTQKVESSTTKKEVKDAEETIKIPTLEDIDNLIDSAEEVKSEEDINKMPPLKFPVEFPEVNTRSIIGGNNYPIVLVHGFMGFGRDELLGYKYWGGVVDLQEKLNASGHETYTA\",\n"}
+,{"stream_name":"stdout","time":66.886921476,"data":"            \"Substrate\": \"p-NP-C2\",\n"}
+,{"stream_name":"stdout","time":66.886924047,"data":"            \"Substrate_SMILES\": \"CC(=O)OC1=CC=C(C=C1)[N+](O)=O\",\n"}
+,{"stream_name":"stdout","time":66.886926509,"data":"            \"Temperature\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.88692889,"data":"            \"pH\": \"None\",\n"}
+,{"stream_name":"stdout","time":66.886931194,"data":"            \"Kcat_(/s)\": \"991.0\",\n"}
+,{"stream_name":"stdout","time":66.886933572,"data":"            \"Km_(M)\": \"0.0017\",\n"}
+,{"stream_name":"stdout","time":66.886935925,"data":"            \"Kcat/Km_(/s/M)\": \"583000.0\",\n"}
+,{"stream_name":"stdout","time":66.886938333,"data":"            \"Paper_#\": \"1.0\",\n"}
+,{"stream_name":"stdout","time":66.886940652,"data":"            \"Pubmed\": \"26524601\",\n"}
+,{"stream_name":"stdout","time":66.886942993,"data":"            \"DOI\": \"https://doi.org/10.1002/bit.25874 \",\n"}
+,{"stream_name":"stdout","time":66.886945418,"data":"            \"Supplemental\": \"Table II\"\n"}
+,{"stream_name":"stdout","time":66.886947788,"data":"          }\n"}
+,{"stream_name":"stdout","time":66.886950047,"data":"        ]\n"}
+,{"stream_name":"stdout","time":66.886952287,"data":"      }\n"}
+,{"stream_name":"stdout","time":66.886954552,"data":"    }\n"}
+,{"stream_name":"stdout","time":66.88695679,"data":"  }\n"}
+,{"stream_name":"stdout","time":66.886959021,"data":"}\n"}
+,{"stream_name":"stderr","time":73.332663028,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":73.332696082,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":73.578777482,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":73.578806081,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":74.352910242,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":75.402314345,"data":"[NbConvertApp] Writing 320400 bytes to __results__.html\n"}
+]

@@ -1,0 +1,32 @@
+[{"stream_name":"stderr","time":35.073117667,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":35.316305748,"data":"HF stream note (OATML-Markslab/ProteinGym_v1): No (supported) data files found in OATML-Markslab/ProteinGym_v1\n"}
+,{"stream_name":"stderr","time":35.388959028,"data":"Repo card metadata block was not found. Setting CardData to empty.\n"}
+,{"stream_name":"stdout","time":36.55765153,"data":"[genbio-ai/ProteinGYM-DMS] sample keys: ['sequences', 'labels', 'fold_id']\n"}
+,{"stream_name":"stdout","time":450.13812023,"data":"ProteinGym (none): 0 variants across 0 assays\n"}
+,{"stream_name":"stdout","time":450.138176005,"data":"Petadex kinetics: {\n"}
+,{"stream_name":"stdout","time":450.13817981,"data":"  \"dataset\": \"petadex/petai-labels-kinetics\",\n"}
+,{"stream_name":"stdout","time":450.13818311,"data":"  \"n_rows\": 0,\n"}
+,{"stream_name":"stdout","time":450.138185981,"data":"  \"keys\": [],\n"}
+,{"stream_name":"stdout","time":450.138188917,"data":"  \"error\": \"Config name is missing.\\nPlease pick one among the available configs: ['labels', 'source_table']\\nExample of usage:\\n\\t`load_dataset('petadex/petai-labels-kinetics', 'labels')`\"\n"}
+,{"stream_name":"stdout","time":450.138198404,"data":"}\n"}
+,{"stream_name":"stdout","time":450.138464215,"data":"{\n"}
+,{"stream_name":"stdout","time":450.138475148,"data":"  \"seed\": 42,\n"}
+,{"stream_name":"stdout","time":450.1384782,"data":"  \"runtime_sec\": 434.9,\n"}
+,{"stream_name":"stdout","time":450.138481223,"data":"  \"proteingym_source\": \"none\",\n"}
+,{"stream_name":"stdout","time":450.138484225,"data":"  \"n_proteingym_variants\": 0,\n"}
+,{"stream_name":"stdout","time":450.138487088,"data":"  \"mean_spearman_rho\": null,\n"}
+,{"stream_name":"stdout","time":450.138490052,"data":"  \"proteingym_assays\": [],\n"}
+,{"stream_name":"stdout","time":450.1384929,"data":"  \"petadex_kinetics\": {\n"}
+,{"stream_name":"stdout","time":450.138495736,"data":"    \"dataset\": \"petadex/petai-labels-kinetics\",\n"}
+,{"stream_name":"stdout","time":450.13849866,"data":"    \"n_rows\": 0,\n"}
+,{"stream_name":"stdout","time":450.138501449,"data":"    \"keys\": [],\n"}
+,{"stream_name":"stdout","time":450.138504381,"data":"    \"error\": \"Config name is missing.\\nPlease pick one among the available configs: ['labels', 'source_table']\\nExample of usage:\\n\\t`load_dataset('petadex/petai-labels-kinetics', 'labels')`\"\n"}
+,{"stream_name":"stdout","time":450.138522711,"data":"  }\n"}
+,{"stream_name":"stdout","time":450.138527563,"data":"}\n"}
+,{"stream_name":"stderr","time":455.771755609,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":455.771789431,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":456.016638788,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":456.016666898,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":456.807265091,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":457.857606907,"data":"[NbConvertApp] Writing 317734 bytes to __results__.html\n"}
+]

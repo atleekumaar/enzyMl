@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "runtime_sec": 434.9,
+  "proteingym_source": "none",
+  "n_proteingym_variants": 0,
+  "mean_spearman_rho": null,
+  "proteingym_assays": [],
+  "petadex_kinetics": {
+    "dataset": "petadex/petai-labels-kinetics",
+    "n_rows": 0,
+    "keys": [],
+    "error": "Config name is missing.\nPlease pick one among the available configs: ['labels', 'source_table']\nExample of usage:\n\t`load_dataset('petadex/petai-labels-kinetics', 'labels')`"
+  }
+}

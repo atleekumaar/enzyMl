@@ -1,4 +1,4 @@
-# AITHYRA Bioremediation Extensions: *De Novo* Triad-Scaffolding & `AutoDock Vina` Docking
+# Bioremediation Extensions: *De Novo* Triad-Scaffolding & `AutoDock Vina` Docking
 
 ## 1. *De Novo* Sequence Scaffolding (Only Catalytic Triad Fixed)
 

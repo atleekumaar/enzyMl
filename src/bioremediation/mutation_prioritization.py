@@ -1,4 +1,4 @@
-"""Mechanistically Constrained Mutation Prioritization (AITHYRA / Ariane Mora alignment).
+"""Mechanistically Constrained Mutation Prioritization.
 
 Combines:
 1. Catalytic-site preservation gate (penalizes/abstains on catalytic triad / GxSxG hits)

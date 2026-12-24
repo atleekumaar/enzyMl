@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>enzyMl — AITHYRA-Aligned AI Enzyme Engineering &amp; 3D Mutation Simulator</title>
+  <title>enzyMl — Mutation-Aware AI Enzyme Engineering &amp; 3D Simulator</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
   <style>
@@ -514,7 +514,7 @@
 
   <footer>
     <div class="cite-grid">
-      <div class="cite-card"><strong>Core Framework</strong><br/><a href="https://github.com/atleekumaar/enzyMl">atleekumaar/enzyMl</a><br/>AITHYRA-Aligned Pipeline</div>
+      <div class="cite-card"><strong>Core Framework</strong><br/><a href="https://github.com/atleekumaar/enzyMl">atleekumaar/enzyMl</a><br/>Mutation-Aware Pipeline</div>
       <div class="cite-card"><strong>EC Benchmark</strong><br/><a href="https://github.com/dsaeedeh/EC-Bench">dsaeedeh/EC-Bench</a><br/>Davoudi et al., 2026 (MIT)</div>
       <div class="cite-card"><strong>Catalytic Residues</strong><br/><a href="https://github.com/WRiegs/Squidly">WRiegs/Squidly</a><br/>ESM-2 3B Active-Site Pred.</div>
       <div class="cite-card"><strong>Sequence Design</strong><br/><a href="https://github.com/dauparas/ProteinMPNN">dauparas/ProteinMPNN</a><br/>Pocket-Conditioned Design</div>
@@ -523,7 +523,7 @@
   </footer>
 
   <script>
-    // Verified IsPETase variant data from reports/kaggle_aithyra_v2/aithyra_mutation_registry.json
+    // Verified IsPETase variant data from mutation registry
     const variants = [
       { mut: "R280A", pos: 280, label: 1, tag: "Beneficial (Stability)", isCat: false, dist: 15.02, plddt: 98.44, pll: 1.4123 },
       { mut: "S238F", pos: 238, label: 1, tag: "Beneficial (Activity)", isCat: false, dist: 3.88, plddt: 98.69, pll: 0.2812 },

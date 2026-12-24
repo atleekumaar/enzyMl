@@ -1,0 +1,128 @@
+{
+  "seed": 42,
+  "runtime_sec": 51.44,
+  "proteingym_source": "genbio-ai/ProteinGYM-DMS",
+  "n_proteingym_variants": 13,
+  "mean_spearman_rho": null,
+  "proteingym_assays": [],
+  "petadex_kinetics": {
+    "dataset": "petadex/petai-labels-kinetics",
+    "configs": {
+      "labels": {
+        "n_rows": 500,
+        "keys": [
+          "source_row_id",
+          "seq_md5",
+          "task",
+          "variable",
+          "unit",
+          "substrate",
+          "value",
+          "is_negative",
+          "ph",
+          "temperature_c",
+          "time_h",
+          "ref",
+          "curator"
+        ],
+        "sample": [
+          {
+            "source_row_id": "EX00001",
+            "seq_md5": "f21de0ea2dcb603946ac9638d3076b59",
+            "task": "quantitative",
+            "variable": "kcat",
+            "unit": "1/s",
+            "substrate": "p-NP-C4",
+            "value": "4.55",
+            "is_negative": "False",
+            "ph": "None",
+            "temperature_c": "None",
+            "time_h": "None",
+            "ref": "10.1002/bit.25874",
+            "curator": "None"
+          },
+          {
+            "source_row_id": "EX00001",
+            "seq_md5": "f21de0ea2dcb603946ac9638d3076b59",
+            "task": "quantitative",
+            "variable": "Km",
+            "unit": "M",
+            "substrate": "p-NP-C4",
+            "value": "0.00085",
+            "is_negative": "False",
+            "ph": "None",
+            "temperature_c": "None",
+            "time_h": "None",
+            "ref": "10.1002/bit.25874",
+            "curator": "None"
+          }
+        ]
+      },
+      "source_table": {
+        "n_rows": 464,
+        "keys": [
+          "Class",
+          "Experiment_#",
+          "Enzyme",
+          "Species",
+          "Uniprot",
+          "GenBank",
+          "AA_SEQ",
+          "Substrate",
+          "Substrate_SMILES",
+          "Temperature",
+          "pH",
+          "Kcat_(/s)",
+          "Km_(M)",
+          "Kcat/Km_(/s/M)",
+          "Paper_#",
+          "Pubmed",
+          "DOI",
+          "Supplemental"
+        ],
+        "sample": [
+          {
+            "Class": "0.0-PET_WT & 5.0-PBAT_WT",
+            "Experiment_#": "EX00001",
+            "Enzyme": "Cbotu_EstA",
+            "Species": "Clostridium botulinum ATCC 3502",
+            "Uniprot": "None",
+            "GenBank": "KP859619",
+            "AA_SEQ": "MAEPKAQGTQKVESSTTKKEVKDAEETIKIPTLEDIDNLIDSAEEVKSEEDINKMPPLKFPVEFPEVNTRSIIGGNNYPIVLVHGFMGFGRDELLGYKYWGGVVDLQEKLNASGHETYTA",
+            "Substrate": "p-NP-C4",
+            "Substrate_SMILES": "CCCC(=O)OC1=CC=C(C=C1)[N+](O)=O",
+            "Temperature": "None",
+            "pH": "None",
+            "Kcat_(/s)": "4.55",
+            "Km_(M)": "0.00085",
+            "Kcat/Km_(/s/M)": "5350.0",
+            "Paper_#": "1.0",
+            "Pubmed": "26524601",
+            "DOI": "https://doi.org/10.1002/bit.25874 ",
+            "Supplemental": "Table II"
+          },
+          {
+            "Class": "0.0-PET_WT & 5.0-PBAT_WT",
+            "Experiment_#": "EX00002",
+            "Enzyme": "Cbotu_EstA",
+            "Species": "Clostridium botulinum ATCC 3502",
+            "Uniprot": "None",
+            "GenBank": "KP859619",
+            "AA_SEQ": "MAEPKAQGTQKVESSTTKKEVKDAEETIKIPTLEDIDNLIDSAEEVKSEEDINKMPPLKFPVEFPEVNTRSIIGGNNYPIVLVHGFMGFGRDELLGYKYWGGVVDLQEKLNASGHETYTA",
+            "Substrate": "p-NP-C2",
+            "Substrate_SMILES": "CC(=O)OC1=CC=C(C=C1)[N+](O)=O",
+            "Temperature": "None",
+            "pH": "None",
+            "Kcat_(/s)": "991.0",
+            "Km_(M)": "0.0017",
+            "Kcat/Km_(/s/M)": "583000.0",
+            "Paper_#": "1.0",
+            "Pubmed": "26524601",
+            "DOI": "https://doi.org/10.1002/bit.25874 ",
+            "Supplemental": "Table II"
+          }
+        ]
+      }
+    }
+  }
+}
