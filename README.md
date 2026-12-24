@@ -9,6 +9,8 @@
 > **Live 12-Module Interactive 3D Simulator:** **[https://atleekumaar.github.io/enzyMl/](https://atleekumaar.github.io/enzyMl/)**  
 > Inspect *Is*PETase (`6EQE`), LCC (`4EB0`), TfCut2 (`4CG1`), and PET-analog co-crystal (`5XH3`) in spinning 3D, run in-place `▶ Auto-Docking`, compare Native vs. `ProteinMPNN + ESMFold` folds side-by-side, filter `434` out-of-fold kinetics predictions, simulate `Triad-Gated` Pareto evolution, triage variants, and export ranked CSVs (with instant in-memory PDB caching and Dark/Light theme support).
 
+[![enzyMl 3D Spinning Simulator Preview](reports/figures/simulator_3d_preview.gif)](https://atleekumaar.github.io/enzyMl/)
+
 ---
 
 ## Impact & What We Built
